@@ -201,6 +201,129 @@ def _cell(v, j, t) -> str:
     return f'<td class="{" ".join(c for c in cls if c)}">{html.escape(s)}</td>'
 
 
+def _commit() -> str:
+    import os
+    import subprocess
+    sha = os.environ.get("GITHUB_SHA", "")
+    if not sha:
+        try:
+            sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=model.ROOT, capture_output=True, text=True).stdout.strip()
+        except Exception:
+            sha = ""
+    return sha[:7]
+
+
+def _versions() -> str:
+    import numpy
+    import openpyxl
+    import platform
+    import QuantLib
+    return f"Python {platform.python_version()} · QuantLib {QuantLib.__version__} · NumPy {numpy.__version__} · openpyxl {openpyxl.__version__}"
+
+
+def metrics(history: list[dict]) -> dict:
+    """전체 기록에서 계산한 검증 지표(모두 실제 기록에서 나온 값)."""
+    import numpy as np
+    H = [h for h in history if h["status"] == "완료"]
+    res, noise, chg, pred, act = [], [], [], [], []
+    for h in H:
+        for r in h["products"].values():
+            if r.get("value") is None or r["status"] != "평가":
+                continue
+            res.append(abs(r["unexplained"]))
+            if r.get("crn"):
+                noise.append(abs(r["crn"]["noise"]))
+                chg.append(abs(r["crn"]["same"]))
+            if r.get("predict"):
+                pred.append(r["predict"]["total"])
+                act.append(r["value"] - r["prev_recalc"])
+    pred, act = np.array(pred), np.array(act)
+    r2 = float(1 - ((act - pred) ** 2).sum() / ((act - act.mean()) ** 2).sum()) if len(act) > 2 else float("nan")
+    n_chk = sum(len(h["checks"]) for h in H)
+    n_pass = sum(h["pass_count"] for h in H)
+    fails = {}
+    for h in H:
+        for c in h["checks"]:
+            if not c["pass"]:
+                fails.setdefault(c["item"], []).append(h["date"])
+    tests = sum(t.read_text(encoding="utf-8").count("\ndef test_") for t in (model.ROOT / "tests").glob("test_*.py"))
+    return dict(days=len(H), rows=len(res), resid_max=max(res, default=0.0), r2=r2,
+                mae=float(np.mean(np.abs(act - pred))) if len(act) else float("nan"),
+                noise=float(np.mean(noise)) if noise else float("nan"), chg=float(np.mean(chg)) if chg else float("nan"),
+                n_chk=n_chk, n_pass=n_pass, fails=fails, sec=float(np.mean([h["seconds"] for h in H])), tests=tests,
+                pairs=list(zip(pred.tolist(), act.tolist())))
+
+
+def _scatter(m: dict) -> str:
+    """전일 그릭스 테일러 예측(가로) vs 전체 재평가 실제 변동(세로)."""
+    pts = m["pairs"]
+    if len(pts) < 3:
+        return ""
+    W, H, P = 420, 300, 40
+    lim = max(max(abs(a), abs(b)) for a, b in pts)
+    lim = (int(lim) + 1)
+    X = lambda v: P + (W - 2 * P) * (v + lim) / (2 * lim)  # noqa: E731
+    Y = lambda v: H - P - (H - 2 * P) * (v + lim) / (2 * lim)  # noqa: E731
+    g = [f'<svg viewBox="0 0 {W} {H}" width="100%" style="max-width:{W}px" role="img" aria-label="그릭스 예측 대 실제 변동">',
+         f'<rect x="{P}" y="{P}" width="{W - 2 * P}" height="{H - 2 * P}" fill="none" stroke="#d0d7de"/>',
+         f'<line x1="{X(-lim)}" y1="{Y(-lim)}" x2="{X(lim)}" y2="{Y(lim)}" stroke="#9ca3af" stroke-dasharray="4 3"/>',
+         f'<line x1="{X(0)}" y1="{P}" x2="{X(0)}" y2="{H - P}" stroke="#eef0f3"/><line x1="{P}" y1="{Y(0)}" x2="{W - P}" y2="{Y(0)}" stroke="#eef0f3"/>']
+    for v in (-lim, 0, lim):
+        g.append(f'<text x="{X(v)}" y="{H - P + 14}" font-size="10" text-anchor="middle" fill="#6b7280">{v:+d}</text>')
+        g.append(f'<text x="{P - 6}" y="{Y(v) + 3}" font-size="10" text-anchor="end" fill="#6b7280">{v:+d}</text>')
+    g += [f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="2.2" fill="#2563eb" fill-opacity=".45"/>' for a, b in pts]
+    g.append(f'<text x="{W / 2}" y="{H - 6}" font-size="11" text-anchor="middle" fill="#374151">전일 그릭스 예측 ΔV</text>')
+    g.append(f'<text x="12" y="{H / 2}" font-size="11" text-anchor="middle" fill="#374151" transform="rotate(-90 12 {H / 2})">전체 재평가 ΔV</text>')
+    g.append(f'<text x="{P + 8}" y="{P + 16}" font-size="11" fill="#0a2540">R² = {m["r2"]:.3f} · n = {len(pts)}</text></svg>')
+    return "".join(g)
+
+
+PIPELINE = [
+    ("DART 공시", "tools/setup_products.py", "평가일·상환 조건·상환금액·낙인 파싱"),
+    ("시장데이터", "els_daily/data.py", "KRX 코스피200·VKOSPI·배당, ECOS 국고3년"),
+    ("입력 점검", "run_daily.py · 1~5", "수집·기준일·범위·이상치·교차 확인"),
+    ("MC 엔진", "els_daily/engine.py", "GBM 10,000경로 · antithetic · 공통 난수"),
+    ("변동 분해", "els_daily/model.py", "순차 재평가 + 그릭스 테일러 비교"),
+    ("결과 점검", "run_daily.py · 6~9", "해석해 대조·상태 일관성·범위·재현성"),
+    ("산출물", "els_daily/report.py", "xlsx(조건부 서식) · JSON · HTML"),
+    ("배포", ".github/workflows/daily.yml", "Actions 평일 18:40 → GitHub Pages"),
+]
+
+SPEC = [
+    ("과정", "위험중립 기하 브라운 운동 dS/S = (r − q)dt + σdW, 로그 정확 이산화"),
+    ("시간 격자", "1영업일 = 1/252년, 한국거래소 발표 휴장일 달력(2026~2028)"),
+    ("경로 수", "10,000 (antithetic 5,000쌍), seed 20261110"),
+    ("분산 감소", "antithetic + 공통 난수(난수 열을 '결정일 후 n번째 영업일'에 고정)"),
+    ("경로 의존", "낙인: 매일 종가 최솟값, 조기상환: 평가일 종가 ≥ 행사가격. 상태는 날짜 간 이어 붙임"),
+    ("그릭스", "공통 난수 중앙 차분: delta ±1%, gamma ±5%, vega +1%p, rho +1bp, theta +1영업일"),
+    ("변동 분해", "S → σ → (r, q) → t 순차 치환, 잔차 = 전일 기록과의 차이(재현성 점검)"),
+    ("할인·배당", "국고3년(반기 복리 → 연속 복리), KRX 코스피200 배당수익률(연속)"),
+]
+
+
+def _eng_sections(e: dict, history: list[dict], m: dict) -> str:
+    pipe = "".join(f'<div class="stage"><div class="sn">{i + 1:02d}</div><b>{html.escape(a)}</b><code>{html.escape(b)}</code><span>{html.escape(c)}</span></div>'
+                    for i, (a, b, c) in enumerate(PIPELINE))
+    spec = "".join(f"<tr><th>{html.escape(a)}</th><td>{html.escape(b)}</td></tr>" for a, b in SPEC)
+    fails = " · ".join(f"{k} {len(v)}회({', '.join(d[5:] for d in v)})" for k, v in m["fails"].items()) or "없음"
+    ratio = m["noise"] / m["chg"] if m["chg"] else float("nan")
+    tiles = [
+        ("변동 분해 잔차 최대", f"{m['resid_max']:.1e}", f"{m['rows']}개 상품·일, 기준 < 0.005"),
+        ("그릭스 예측 vs 재평가", f"R² {m['r2']:.3f}", f"평균 절대오차 {m['mae']:.2f} (원금 100 기준)"),
+        ("공통 난수가 없앤 잡음", f"{ratio:.0%}", f"다른 난수면 평균 |잡음| {m['noise']:.2f} / 평균 |하루 변동| {m['chg']:.2f}"),
+        ("점검 통과", f"{m['n_pass']:,}/{m['n_chk']:,}", f"실패: {fails}"),
+        ("단위 테스트", f"{m['tests']}개", "엔진=원본 일치, 분해 합, 난수 정렬, 공시 조건, 달력"),
+        ("평균 실행 시간", f"{m['sec']:.1f}초", "5개 상품 재평가 + 그릭스 + 점검 9개"),
+    ]
+    tiles_h = "".join(f'<div class="tile"><span>{html.escape(a)}</span><b>{html.escape(b)}</b><small>{html.escape(c)}</small></div>' for a, b, c in tiles)
+    return f"""
+<section><h2><span class="h-no">§1</span> 파이프라인</h2><div class="pipe">{pipe}</div></section>
+<section><h2><span class="h-no">§2</span> 검증 지표 <small>전체 기록 {m['days']}영업일 기준, 매 실행마다 다시 계산</small></h2>
+<div class="eng2"><div class="tiles">{tiles_h}</div><div class="card sc"><p class="small" style="margin:0 0 4px">그릭스 테일러 예측과 전체 재평가 비교(상품·일 단위)</p>{_scatter(m)}</div></div></section>
+<section><h2><span class="h-no">§3</span> 모형 사양</h2><div class="card" style="padding:0"><table class="spec">{spec}</table></div></section>
+"""
+
+
 def write_html(history: list[dict], runs: list[dict]) -> None:
     e = next(h for h in reversed(history) if h["status"] == "완료")
     T = tables(e, history)
@@ -226,6 +349,14 @@ def write_html(history: list[dict], runs: list[dict]) -> None:
     last_backfill = bf[-1] if bf else "–"
     chart = _chart(history)
     latest_file = f"runs/{e['date']}/{runs[-1]['file']}"
+    m = metrics(history)
+    eng = _eng_sections(e, history, m)
+    ok_all = e["pass_count"] == 9
+    sha = _commit()
+    status = (f'<div class="status"><span class="dot {"g" if ok_all else "r"}"></span><b>{"PASS" if ok_all else "CHECK"} {e["pass_count"]}/9</b>'
+              f'<span>평가일 {e["date"]}</span><span>실행 {html.escape(e["run_at"])}</span><span>{html.escape(e["where"])}</span>'
+              f'<span>{e["seconds"]}s</span>' + (f'<span>commit <a href="{REPO_URL}/commit/{sha}" target="_blank" rel="noopener">{sha}</a></span>' if sha else "")
+              + f'<span class="ver">{html.escape(_versions())}</span></div>')
     page = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
 <title>ELS 일일 재평가 시트 — 정하림</title>
 <meta name="description" content="삼성증권이 공모한 코스피200 ELS 5종을 매일 장 마감 뒤 다시 평가하고, 전일 대비 변동을 기초자산·변동성·금리·시간 효과로 나누는 자동 평가 시트">
@@ -254,8 +385,22 @@ tbody{{counter-reset:r}}tbody tr{{counter-increment:r}}tbody td.rn::before{{cont
 section{{margin-top:28px}}h2{{font-size:1.1rem;margin:0 0 10px}}.card{{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px}}
 .card p{{margin:.4em 0}}.charts svg{{display:block}}.small{{font-size:.82rem;color:var(--mut)}}.alert{{background:#fde2e1;color:#7f1d1d;border-radius:6px;padding:8px 12px;margin-bottom:12px}}
 code{{background:var(--bg);padding:1px 5px;border-radius:4px}}
+.status{{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0a2540;color:#cbd5e1;border-radius:8px;padding:9px 14px;margin:0 0 18px}}
+.status b{{color:#fff}}.status a{{color:#93c5fd}}.status .ver{{margin-left:auto;color:#94a3b8}}.dot{{width:9px;height:9px;border-radius:50%;display:inline-block}}.dot.g{{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}}.dot.r{{background:#ef4444}}
+.mono,.kpi b,td.n,.tile b,code,.stage .sn{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}
+h2 small{{font-weight:400;color:var(--mut);font-size:.78rem;margin-left:8px}}.h-no{{font-family:ui-monospace,Menlo,monospace;color:#1d6f42;margin-right:6px}}
+.pipe{{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}}@media(max-width:800px){{.pipe{{grid-template-columns:repeat(2,1fr)}}}}
+.stage{{position:relative;background:var(--card);border:1px solid var(--line);border-top:3px solid #1d6f42;border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;font-size:.78rem}}
+.stage b{{font-size:.86rem}}.stage code{{font-size:.68rem;color:#1d4ed8;background:#eff6ff;padding:1px 4px;border-radius:3px;align-self:flex-start;word-break:break-all}}.stage span{{color:var(--mut);line-height:1.35}}.stage .sn{{color:#9ca3af;font-size:.7rem}}.stage:not(:last-child)::after{{content:'→';position:absolute;right:-9px;top:42%;color:#9ca3af;font-size:.8rem;background:var(--bg);line-height:1}}
+.arrow{{display:flex;align-items:center;padding:0 4px;color:#9ca3af}}
+.eng2{{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}}@media(max-width:900px){{.eng2{{grid-template-columns:1fr}}}}
+.tiles{{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}}.tile{{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}}
+.tile span{{font-size:.76rem;color:var(--mut)}}.tile b{{font-size:1.3rem}}.tile small{{font-size:.72rem;color:var(--mut);line-height:1.35}}
+.sc{{display:flex;flex-direction:column;align-items:center}}
+table.spec th{{position:static;background:var(--bg);color:var(--fg);width:150px;font-weight:600}}table.spec td{{white-space:normal}}
 </style></head><body><div class="wrap">
 <p class="small"><a href="/">← 블로그</a></p>
+{status}
 <h1>ELS 일일 재평가 시트</h1>
 <p class="sub">삼성증권이 2026년 6~7월 공모한 <b>코스피200 ELS 5종(DART 공시 조건 그대로)</b>을 매일 장 마감 뒤 다시 평가하고, 전일 대비 변동을 <b>기초자산·변동성·금리·시간 효과</b>로 나눕니다. GitHub Actions가 평일 18:40(KST)에 실행하고 결과를 엑셀로 남깁니다.</p>
 {"".join(f'<div class="alert">점검 실패: {html.escape(c["item"])} — {html.escape(str(c["value"]))}</div>' for c in fails)}
@@ -270,7 +415,8 @@ code{{background:var(--bg);padding:1px 5px;border-radius:4px}}
 <div class="book">{"".join(panes)}<div class="tabs">{"".join(tabs)}</div></div>
 <p class="small">실행 {html.escape(e['run_at'])} · {html.escape(e['where'])} · 소요 {e['seconds']}초 · 단위: 원금 100 기준. 숫자는 모두 실제 실행 결과이고, 가정은 '가정' 시트에 적었습니다. 투자 권유가 아닙니다.</p>
 
-<section><h2>계산 방법</h2><div class="card">
+{eng}
+<section><h2><span class="h-no">§4</span> 계산 방법</h2><div class="card">
 <p><b>0. 상품</b> DART 일괄신고추가서류에서 평가일·상환 조건·상환금액·낙인 수준을 그대로 읽어 넣었습니다(상품 탭에 공시 주소). 최초기준가격은 결정일의 실제 코스피200 종가입니다.</p>\n<p><b>1. 입력</b> 한국거래소 지수 사이트에서 코스피200 종가·배당수익률과 VKOSPI, 한국은행 ECOS에서 국고채 3년을 받고 출처와 받은 시각을 남깁니다.</p>
 <p><b>2. 재평가</b> 기하 브라운 운동 몬테카를로(경로 10,000개, 하루 1단계)로 상품마다 오늘 가치를 다시 매깁니다. 낙인과 조기상환은 매일 종가로 확인해 다음 날로 이어 붙입니다.</p>
 <p><b>3. 변동 분해</b> 어제 입력에서 시작해 기초자산 → 변동성 → 금리·배당 → 시간 순서로 하나씩 오늘 값으로 바꿔 다시 평가합니다. 바꿀 때마다 생긴 차이가 그 입력의 효과입니다.</p>
@@ -278,7 +424,7 @@ code{{background:var(--bg);padding:1px 5px;border-radius:4px}}
 <p><b>5. 점검 9개</b> 수집·기준일·값 범위·하루 변동 한도·두 출처 교차 확인(데이터), 경로 생성기 vs QuantLib 해석해·상품 상태 일관성(모형·상품), 가격 범위·표준오차, 분해 합·재현성(결과)을 통과/실패로 찍습니다.</p>\n<p><b>6. 기록</b> {first_day} ~ {last_backfill}은 과거 종가로 날짜마다 다시 계산한 기록이고, 그 뒤는 GitHub Actions가 매일 실행한 기록입니다. 실행 로그 탭과 아래 표에 구분이 있습니다.</p>
 </div></section>
 
-<section><h2>날짜별 기록</h2><div class="charts">{chart}</div><div class="card grid" style="max-height:420px;padding:0"><table><thead><tr><th>평가일</th><th>실행 위치</th><th>점검</th><th>파일</th><th>실행 기록</th></tr></thead><tbody>{archive}</tbody></table></div></section>
+<section><h2><span class="h-no">§5</span> 날짜별 기록</h2><div class="charts">{chart}</div><div class="card grid" style="max-height:420px;padding:0"><table><thead><tr><th>평가일</th><th>실행 위치</th><th>점검</th><th>파일</th><th>실행 기록</th></tr></thead><tbody>{archive}</tbody></table></div></section>
 </div>
 <script>document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on')}})</script>
 </body></html>"""
@@ -345,5 +491,8 @@ def write_all(history: list[dict], cal, rewrite_all: bool = False) -> None:
               "products": [{"id": r["short"], "value": r.get("value"), "prev": r.get("prev_value"), "change": r.get("change"),
                             "underlying": r.get("underlying"), "vol": r.get("vol"), "rate": r.get("rate"), "time": r.get("time"),
                             "unexplained": r.get("unexplained"), "flags": r.get("flags", [r.get("status")])} for r in e["products"].values()]}
+    mm = metrics(history)
+    latest["metrics"] = {"r2": round(mm["r2"], 4), "resid_max": mm["resid_max"], "n_pass": mm["n_pass"], "n_chk": mm["n_chk"],
+                         "crn_cut": round(mm["noise"] / mm["chg"], 3) if mm["chg"] else None, "tests": mm["tests"]}
     (DOCS / "latest.json").write_text(json.dumps(latest, ensure_ascii=False, indent=1), encoding="utf-8")
     write_html(history, runs)
