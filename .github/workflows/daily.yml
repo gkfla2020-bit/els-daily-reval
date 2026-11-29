@@ -2,7 +2,9 @@ name: ELS 일일 재평가
 
 on:
   schedule:
-    - cron: "40 9 * * 1-5"      # 평일 18:40 KST (09:40 UTC). 한국거래소 휴장일은 코드에서 건너뜀
+    - cron: "40 9 * * 1-5"      # 평일 18:40 KST (09:40 UTC)
+    - cron: "10 13 * * 1-5"     # 22:10 KST 예비 실행(앞 실행이 밀렸거나 실패했을 때)
+    - cron: "20 23 * * 0-4"     # 다음 날 08:20 KST 예비 실행. 이미 기록이 있으면 코드에서 건너뜀
   workflow_dispatch:
 
 permissions:

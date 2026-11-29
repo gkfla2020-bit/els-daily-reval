@@ -3,7 +3,7 @@
 결과: state/history.json(날짜별 기록), docs/runs/<날짜>/ 엑셀, docs/index.html(웹 화면), docs/latest.json.
 
 사용법
-  python run_daily.py                          # 매일 실행(오늘, 장 마감 15:45 KST 뒤)
+  python run_daily.py                          # 매일 실행: 종가가 나온 가장 최근 영업일을 평가(이미 기록이 있으면 건너뜀)
   python run_daily.py --backfill 2026-06-12 2026-11-27
                                                # 과거 종가로 날짜마다 다시 계산('과거 데이터 재계산'으로 기록)
 """
@@ -272,17 +272,20 @@ def main() -> int:
         report.write_all(history, cal, rewrite_all=True)
         return 0
     now = data.now_kst()
-    today = now.date().isoformat()
-    if not cal.isBusinessDay(model.qd(today)):
-        print(f"{today}: 한국거래소 휴장일이라 평가하지 않음")
+    # 평가 대상 = 종가가 나온 가장 최근 한국거래소 영업일. 예약 실행이 늦어져 자정을 넘겨도 그날을 놓치지 않는다
+    d = model.qd(now.date())
+    if not cal.isBusinessDay(d) or (now.hour, now.minute) < (15, 45):
+        d = cal.advance(d, -1, ql.Days) if cal.isBusinessDay(d) else cal.adjust(d, ql.Preceding)
+    today = model.iso(d)
+    done = next((h for h in history if h["date"] == today and h["status"] == "완료"), None)
+    if done:
+        print(f"{today}: 이미 기록이 있음({done['where']}, {done['run_at']}), 건너뜀")
         return 0
-    if (now.hour, now.minute) < (15, 45):
-        print("장 마감(15:45 KST) 전입니다.")
-        return 1
     run_url = ""
     if os.environ.get("GITHUB_RUN_ID"):
         run_url = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
-    mh = data.MarketHistory(now.date() - timedelta(days=40), now.date(), cross="yahoo")
+    end = date.fromisoformat(today)
+    mh = data.MarketHistory(end - timedelta(days=40), end, cross="yahoo")
     history = [h for h in history if h["date"] != today]
     prev = next((h for h in reversed(history) if h["date"] < today and h["status"] == "완료"), None)
     e = revalue(today, mh, prev, cal, products, z, z_alt, a.where, False, run_url)
