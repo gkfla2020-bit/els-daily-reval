@@ -1,31 +1,37 @@
 """시장데이터 수집. 공식 출처를 먼저 쓰고, 받은 주소·시각·기준일을 같이 남긴다.
 
-- 코스피200, VKOSPI: 한국거래소 지수 사이트(index.krx.co.kr) '주가지수' 화면 조회
-- 코스피200 교차 확인용: Yahoo Finance ^KS200
-- HSCEI 종가와 실현변동성: Yahoo Finance ^HSCE (무료 공식 시계열이 없어 대신 씀 → 가정 시트에 적음)
-- 국고채 3년: 한국은행 ECOS Open API(공개 sample 키, 10행까지)
+- 코스피200 종가·배당수익률, VKOSPI 종가: 한국거래소 지수 사이트(index.krx.co.kr) 개별지수 '데이터' 화면(일별)
+- 국고채 3년: 한국은행 ECOS Open API(공개 sample 키, 한 번에 10행)
+- 교차 확인: 매일 실행은 Yahoo Finance ^KS200, 과거 재계산은 네이버 금융 차트(KPI200)
 """
 from __future__ import annotations
 
 import json
+import re
 import time
 import urllib.parse
 import urllib.request
-from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
-HKT = timezone(timedelta(hours=8))
 UA = {"User-Agent": "Mozilla/5.0 (els-daily-reval; personal study)"}
 
-KRX_IDX_PAGE = "https://index.krx.co.kr/contents/MKD/03/0304/03040200/MKD03040200.jsp"
+KRX_IDX_DATA_PAGE = "https://index.krx.co.kr/contents/MKD/03/0304/03040101/MKD03040101T2.jsp"
 KRX_HOLIDAY_PAGE = "https://open.krx.co.kr/contents/MKD/01/0110/01100305/MKD01100305.jsp"
-ECOS_URL = "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/817Y002/D/{start}/{end}/010200000"
+ECOS_URL = "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/{a}/{b}/817Y002/D/{start}/{end}/010200000"
 YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range={rng}&interval=1d"
+NAVER_URL = "https://fchart.stock.naver.com/sise.nhn?symbol=KPI200&timeframe=day&count={n}&requestType=0"
+
+# KRX 개별지수 코드(지수 사이트 화면의 ind_tp_cd, idx_ind_cd, idx_cd)
+KRX_INDEX = {"k200": ("1", "028", "1028", "코스피 200"), "vkospi": ("1", "300", "1300", "코스피 200 변동성지수")}
 
 
 def now_kst() -> datetime:
     return datetime.now(KST)
+
+
+def stamp() -> str:
+    return now_kst().strftime("%Y-%m-%d %H:%M:%S KST")
 
 
 def _get(url: str, data: bytes | None = None, headers: dict | None = None, tries: int = 3) -> bytes:
@@ -35,126 +41,61 @@ def _get(url: str, data: bytes | None = None, headers: dict | None = None, tries
             req = urllib.request.Request(url, data=data, headers={**UA, **(headers or {})})
             with urllib.request.urlopen(req, timeout=40) as r:
                 return r.read()
-        except Exception as e:  # 네트워크 일시 오류는 잠깐 쉬고 다시
+        except Exception as e:  # 일시 오류는 잠깐 쉬고 다시
             last = e
             time.sleep(3 * (i + 1))
     raise RuntimeError(f"{url} 받기 실패: {last}")
 
 
-@dataclass
-class Quote:
-    name: str                 # 화면에 보일 이름
-    value: float | None       # 값(지수는 포인트, 금리는 %)
-    asof: str | None          # 기준일 YYYY-MM-DD
-    source: str
-    url: str
-    fetched_at: str
-    note: str = ""
-    prev_value: float | None = None
-    prev_asof: str | None = None
-    error: str = ""
-    extra: dict = field(default_factory=dict)
-
-    def to_dict(self) -> dict:
-        return asdict(self)
+def _num(s: str) -> float:
+    return float(str(s).replace(",", ""))
 
 
-def krx_indices(today: date) -> dict[str, Quote]:
-    """KRX 지수 사이트에서 코스피200(대표지수 목록)과 VKOSPI(옵션지수 목록)의 현재가와 전일 대비."""
-    out: dict[str, Quote] = {}
-    want = {"코스피 200": ("01", "02", "코스피200 종가"), "코스피 200 변동성지수": ("02", "02", "VKOSPI 종가")}
-    for idx_nm, (up, mid, label) in want.items():
-        at = now_kst().strftime("%Y-%m-%d %H:%M:%S KST")
-        try:
-            otp = _get("https://index.krx.co.kr/contents/COM/GenerateOTP.jspx?" +
-                       urllib.parse.urlencode({"bld": "/IDX/03/0304/03040100/mkd03040100", "name": "grid"}),
-                       headers={"Referer": KRX_IDX_PAGE})
-            params = {"idx_upclss_cd": up, "idx_midclss_cd": mid, "lang": "ko", "bz_dd": today.strftime("%Y%m%d")}
-            body = _get("https://index.krx.co.kr/contents/IDX/99/IDX99000001.jspx",
-                        data=urllib.parse.urlencode({**params, "code": otp.decode()}).encode(),
-                        headers={"Referer": KRX_IDX_PAGE})
-            rows = json.loads(body)["output"]
-            row = next(r for r in rows if r["idx_nm"] == idx_nm)
-            v = float(row["prsnt_prc"].replace(",", ""))
-            chg = float(row["cmpprevdd"].replace(",", ""))
-            sign = {"1": 1, "2": -1, "3": 0, "4": 1, "5": -1}.get(row["idx_fluc_tp_cd"], 1)
-            out[label] = Quote(label, v, today.isoformat(), "한국거래소 지수 사이트", KRX_IDX_PAGE, at,
-                               note=f"'{idx_nm}' 현재가(장 마감 뒤 조회 = 종가), 전일 대비 {sign * chg:+.2f}",
-                               prev_value=round(v - sign * chg, 4),
-                               extra={"fluc_tp_cd": row["idx_fluc_tp_cd"], "cmpprevdd": chg})
-        except Exception as e:
-            out[label] = Quote(label, None, None, "한국거래소 지수 사이트", KRX_IDX_PAGE, at, error=str(e))
-    return out
+def krx_index_history(key: str, start: date, end: date) -> list[dict]:
+    """한국거래소 지수 사이트 개별지수 '데이터' 화면의 일별 시세. [{date, close, div}] (오래된 날짜부터)."""
+    tp, ind, cd, _ = KRX_INDEX[key]
+    bld = "/IDX/03/0304/03040101/mkd03040101T2_02"
+    otp = _get("https://index.krx.co.kr/contents/COM/GenerateOTP.jspx?" + urllib.parse.urlencode({"bld": bld, "name": "form"}),
+               headers={"Referer": KRX_IDX_DATA_PAGE}).decode()
+    params = {"ind_tp_cd": tp, "idx_ind_cd": ind, "idx_cd": cd, "add_data_yn": "", "fromdate": start.strftime("%Y%m%d"),
+              "todate": end.strftime("%Y%m%d"), "chartType": "line", "chartStandard": "srate",
+              "pagePath": "/contents/MKD/03/0304/03040101/MKD03040101T2.jsp", "code": otp}
+    body = _get("https://index.krx.co.kr/contents/IDX/99/IDX99000001.jspx", data=urllib.parse.urlencode(params).encode(),
+                headers={"Referer": KRX_IDX_DATA_PAGE})
+    rows = json.loads(body)["output"]
+    out = [{"date": r["trd_dd"].replace("/", "-"), "close": _num(r["clsprc_idx"]), "div": _num(r.get("div_yd", "0") or 0)} for r in rows]
+    return sorted(out, key=lambda r: r["date"])
 
 
-def yahoo_series(sym: str, rng: str = "1y") -> tuple[list[tuple[str, float]], dict]:
-    """(기준일, 종가) 목록과 meta. 기준일은 거래소 현지 날짜."""
-    url = YAHOO_URL.format(sym=urllib.parse.quote(sym), rng=rng)
-    j = json.loads(_get(url))["chart"]["result"][0]
-    off = j["meta"].get("gmtoffset", 0)
-    tz = timezone(timedelta(seconds=off))
-    closes = j["indicators"]["quote"][0].get("close") or []
-    rows = [(datetime.fromtimestamp(t, tz).date().isoformat(), float(c))
-            for t, c in zip(j.get("timestamp", []), closes) if c is not None]
-    return rows, j["meta"]
+def ecos_ktb3y_history(start: date, end: date) -> list[tuple[str, float]]:
+    """국고채 3년 일별(연 %). 공개 sample 키는 한 번에 10행이라 나눠 받는다."""
+    s, e = start.strftime("%Y%m%d"), end.strftime("%Y%m%d")
+    total = int(json.loads(_get(ECOS_URL.format(a=1, b=1, start=s, end=e)))["StatisticSearch"]["list_total_count"])
+    rows = []
+    for a in range(1, total + 1, 10):
+        rows += json.loads(_get(ECOS_URL.format(a=a, b=min(a + 9, total), start=s, end=e)))["StatisticSearch"]["row"]
+    f = lambda x: f"{x[:4]}-{x[4:6]}-{x[6:]}"  # noqa: E731
+    return sorted((f(r["TIME"]), float(r["DATA_VALUE"])) for r in rows)
 
 
-def hscei(today: date, window: int = 60) -> tuple[Quote, Quote]:
-    """HSCEI 종가와 60영업일 실현변동성(연율, 로그수익률 표준편차 × √252). 각각 전일 값도 같이."""
-    at = now_kst().strftime("%Y-%m-%d %H:%M:%S KST")
-    url = YAHOO_URL.format(sym="%5EHSCE", rng="1y")
+def ecos_url(start: date, end: date) -> str:
+    return ECOS_URL.format(a=1, b=10, start=start.strftime("%Y%m%d"), end=end.strftime("%Y%m%d"))
+
+
+def yahoo_ks200() -> tuple[float | None, str | None, str]:
+    """(값, 기준일, 오류). 매일 실행 때 KRX 종가와 비교만 한다."""
     try:
-        rows, meta = yahoo_series("^HSCE", "1y")
-        rows = [r for r in rows if r[0] <= today.isoformat()]
-        # 홍콩 장중이면 마지막 값이 확정 종가가 아닐 수 있다 → 장 마감(16:10 HKT) 전 조회면 오늘 값은 버린다
-        hk_now = datetime.now(HKT)
-        if rows and rows[-1][0] == hk_now.date().isoformat() and (hk_now.hour, hk_now.minute) < (16, 20):
-            rows = rows[:-1]
-        import numpy as np
-        px = np.array([c for _, c in rows])
-        lr = np.diff(np.log(px))
-        vol = float(lr[-window:].std(ddof=1) * np.sqrt(252))
-        vol_prev = float(lr[-window - 1:-1].std(ddof=1) * np.sqrt(252))
-        close = Quote("HSCEI 종가", rows[-1][1], rows[-1][0], "Yahoo Finance (^HSCE)", url, at,
-                      note="HSCEI 무료 공식 시계열 대신 사용", prev_value=rows[-2][1], prev_asof=rows[-2][0])
-        vq = Quote("HSCEI 변동성(60일 실현)", vol * 100, rows[-1][0], "Yahoo Finance (^HSCE)에서 계산", url, at,
-                   note=f"최근 {window}개 로그수익률 표준편차 × √252 (내재변동성 대신 쓰는 가정)",
-                   prev_value=vol_prev * 100, prev_asof=rows[-2][0])
-        close.extra["rows"] = rows[-(window + 15):]      # 기준일별 값을 다시 찾을 때만 쓴다(저장하지 않음)
-        return close, vq
+        meta = json.loads(_get(YAHOO_URL.format(sym="%5EKS200", rng="5d")))["chart"]["result"][0]["meta"]
+        return float(meta["regularMarketPrice"]), datetime.fromtimestamp(meta["regularMarketTime"], KST).date().isoformat(), ""
     except Exception as e:
-        bad = Quote("HSCEI 종가", None, None, "Yahoo Finance (^HSCE)", url, at, error=str(e))
-        return bad, Quote("HSCEI 변동성(60일 실현)", None, None, "Yahoo Finance (^HSCE)에서 계산", url, at, error=str(e))
+        return None, None, str(e)
 
 
-def yahoo_ks200(today: date) -> Quote:
-    at = now_kst().strftime("%Y-%m-%d %H:%M:%S KST")
-    url = YAHOO_URL.format(sym="%5EKS200", rng="5d")
-    try:
-        _, meta = yahoo_series("^KS200", "5d")
-        d = datetime.fromtimestamp(meta["regularMarketTime"], KST).date().isoformat()
-        return Quote("코스피200 (교차 확인)", float(meta["regularMarketPrice"]), d, "Yahoo Finance (^KS200)", url, at,
-                     note="KRX 값과 비교만 하고 평가에는 쓰지 않음")
-    except Exception as e:
-        return Quote("코스피200 (교차 확인)", None, None, "Yahoo Finance (^KS200)", url, at, error=str(e))
-
-
-def ktb3y(today: date) -> Quote:
-    at = now_kst().strftime("%Y-%m-%d %H:%M:%S KST")
-    start = (today - timedelta(days=30)).strftime("%Y%m%d")
-    url = ECOS_URL.format(start=start, end=today.strftime("%Y%m%d"))
-    try:
-        # 공개 sample 키는 한 번에 10행까지라, 전체 행 수를 먼저 보고 마지막 10행을 받는다
-        total = int(json.loads(_get(url.replace("/1/10/", "/1/1/")))["StatisticSearch"]["list_total_count"])
-        url = url.replace("/1/10/", f"/{max(1, total - 9)}/{total}/")
-        rows = json.loads(_get(url))["StatisticSearch"]["row"]
-        rows = sorted((r["TIME"], float(r["DATA_VALUE"])) for r in rows)
-        f = lambda s: f"{s[:4]}-{s[4:6]}-{s[6:]}"  # noqa: E731
-        return Quote("국고채 3년", rows[-1][1], f(rows[-1][0]), "한국은행 ECOS (817Y002 / 010200000)", url, at,
-                     note="시장금리(일별) 국고채(3년), 연 %, 반기 복리", prev_value=rows[-2][1], prev_asof=f(rows[-2][0]),
-                     extra={"rows": [(f(d), v) for d, v in rows]})
-    except Exception as e:
-        return Quote("국고채 3년", None, None, "한국은행 ECOS (817Y002 / 010200000)", url, at, error=str(e))
+def naver_k200_history(n: int = 400) -> dict[str, float]:
+    """과거 재계산 때 교차 확인용 코스피200 종가."""
+    body = _get(NAVER_URL.format(n=n)).decode("euc-kr", "ignore")
+    rows = re.findall(r'data="(\d{8})\|[^|]*\|[^|]*\|[^|]*\|([\d.]+)\|', body)
+    return {f"{d[:4]}-{d[4:6]}-{d[6:]}": float(c) for d, c in rows}
 
 
 def krx_holidays(year: int) -> list[str]:
@@ -166,3 +107,36 @@ def krx_holidays(year: int) -> list[str]:
     body = _get("https://open.krx.co.kr/contents/OPN/99/OPN99000001.jspx",
                 data=urllib.parse.urlencode({**params, "code": otp.decode()}).encode(), headers={"Referer": KRX_HOLIDAY_PAGE})
     return [r["calnd_dd"] for r in json.loads(body)["block1"]]
+
+
+class MarketHistory:
+    """평가에 필요한 일별 시계열을 한 번에 받아 두고 날짜로 꺼낸다(원자료는 저장소에 남기지 않는다)."""
+
+    def __init__(self, start: date, end: date, cross: str = "yahoo"):
+        self.fetched_at = stamp()
+        self.errors: dict[str, str] = {}
+        self.k200, self.vk, self.ktb = {}, {}, []
+        try:
+            self.k200 = {r["date"]: r for r in krx_index_history("k200", start, end)}
+        except Exception as e:
+            self.errors["코스피200"] = str(e)
+        try:
+            self.vk = {r["date"]: r for r in krx_index_history("vkospi", start, end)}
+        except Exception as e:
+            self.errors["VKOSPI"] = str(e)
+        try:
+            self.ktb = ecos_ktb3y_history(start - timedelta(days=20), end)
+        except Exception as e:
+            self.errors["국고채 3년"] = str(e)
+        self.ecos_url = ecos_url(start - timedelta(days=20), end)
+        self.cross_mode = cross
+        self.naver: dict[str, float] = {}
+        if cross == "naver":
+            try:
+                self.naver = naver_k200_history()
+            except Exception as e:
+                self.errors["교차 확인(네이버)"] = str(e)
+
+    def ktb_asof(self, d: str) -> tuple[str | None, float | None]:
+        ok = [r for r in self.ktb if r[0] <= d]
+        return ok[-1] if ok else (None, None)
