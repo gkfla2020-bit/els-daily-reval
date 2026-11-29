@@ -17,7 +17,7 @@ DOCS = model.ROOT / "docs"
 REPO_URL = "https://github.com/gkfla2020-bit/els-daily-reval"
 
 ASSUMPTIONS = [
-    ("상품", "삼성증권이 2026년 6~7월 공모한 코스피200 단일 기초자산 ELS 5종. 조건(평가일·상환 조건·상환금액·낙인)은 DART 일괄신고추가서류 원문 그대로이고, 최초기준가격은 결정일 실제 종가다. '상품' 시트에 공시 주소가 있다."),
+    ("상품", "삼성증권이 2026년 공모한 코스피200 단일 기초자산 ELS 전부(DART에서 찾은 목록, tools/find_products.py). 조건(평가일·상환 조건·상환금액·낙인)은 DART 일괄신고추가서류 원문 그대로이고, 최초기준가격은 결정일 실제 종가다. '상품' 시트에 공시 주소가 있다."),
     ("모형", "위험중립 기하 브라운 운동, 하루 1단계(연 252단계), 경로 10,000개(antithetic 5,000쌍). 경로 생성과 난수는 ELS 헤지 프로젝트(quantlib-st-portfolio, notebooks/els.py)와 같고, 지급 구조만 공시 조건을 그대로 넣을 수 있게 넓혔다(els_daily/engine.py)."),
     ("낙인", "기초자산이 매일 종가로 낙인 수준 아래로 내려간 적이 있으면 낙인 발생. 상태는 날짜별 기록에 이어 붙인다. 낙인이 없는 상품은 만기 조건 미달이면 곧바로 손실 구간이다."),
     ("달력", "한국거래소가 발표한 휴장일(2026~2028)로 영업일을 센다. 최초기준가격 결정일 후 지난 영업일 수로 평가 시점을 정한다."),
@@ -250,13 +250,16 @@ def metrics(history: list[dict]) -> dict:
     return dict(days=len(H), rows=len(res), resid_max=max(res, default=0.0), r2=r2,
                 mae=float(np.mean(np.abs(act - pred))) if len(act) else float("nan"),
                 noise=float(np.mean(noise)) if noise else float("nan"), chg=float(np.mean(chg)) if chg else float("nan"),
-                n_chk=n_chk, n_pass=n_pass, fails=fails, sec=float(np.mean([h["seconds"] for h in H])), tests=tests,
+                n_chk=n_chk, n_pass=n_pass, fails=fails, sec=float(H[-1]["seconds"]) if H else 0.0, n_prod=len(H[-1]["products"]) if H else 0, tests=tests,
                 pairs=list(zip(pred.tolist(), act.tolist())))
 
 
 def _scatter(m: dict) -> str:
     """전일 그릭스 테일러 예측(가로) vs 전체 재평가 실제 변동(세로)."""
     pts = m["pairs"]
+    n_all = len(pts)
+    if n_all > 1500:                                   # 그림만 고르게 줄여 그린다(R²는 전체로 계산)
+        pts = pts[:: n_all // 1500 + 1]
     if len(pts) < 3:
         return ""
     W, H, P = 420, 300, 40
@@ -274,7 +277,7 @@ def _scatter(m: dict) -> str:
     g += [f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="2.2" fill="#2563eb" fill-opacity=".45"/>' for a, b in pts]
     g.append(f'<text x="{W / 2}" y="{H - 6}" font-size="11" text-anchor="middle" fill="#374151">전일 그릭스 예측 ΔV</text>')
     g.append(f'<text x="12" y="{H / 2}" font-size="11" text-anchor="middle" fill="#374151" transform="rotate(-90 12 {H / 2})">전체 재평가 ΔV</text>')
-    g.append(f'<text x="{P + 8}" y="{P + 16}" font-size="11" fill="#0a2540">R² = {m["r2"]:.3f} · n = {len(pts)}</text></svg>')
+    g.append(f'<text x="{P + 8}" y="{P + 16}" font-size="11" fill="#0a2540">R² = {m["r2"]:.3f} · n = {n_all:,}</text></svg>')
     return "".join(g)
 
 
@@ -313,7 +316,7 @@ def _eng_sections(e: dict, history: list[dict], m: dict) -> str:
         ("공통 난수가 없앤 잡음", f"{ratio:.0%}", f"다른 난수면 평균 |잡음| {m['noise']:.2f} / 평균 |하루 변동| {m['chg']:.2f}"),
         ("점검 통과", f"{m['n_pass']:,}/{m['n_chk']:,}", f"실패: {fails}"),
         ("단위 테스트", f"{m['tests']}개", "엔진=원본 일치, 분해 합, 난수 정렬, 공시 조건, 달력"),
-        ("평균 실행 시간", f"{m['sec']:.1f}초", "5개 상품 재평가 + 그릭스 + 점검 9개"),
+        ("실행 시간", f"{m['sec']:.1f}초", f"상품 {m['n_prod']}종 재평가 + 그릭스 + 점검 9개(최근 실행)"),
     ]
     tiles_h = "".join(f'<div class="tile"><span>{html.escape(a)}</span><b>{html.escape(b)}</b><small>{html.escape(c)}</small></div>' for a, b, c in tiles)
     return f"""
@@ -351,6 +354,8 @@ def write_html(history: list[dict], runs: list[dict]) -> None:
     latest_file = f"runs/{e['date']}/{runs[-1]['file']}"
     m = metrics(history)
     eng = _eng_sections(e, history, m)
+    cnt = counts(e)
+    n_prod = cnt["total"]
     ok_all = e["pass_count"] == 9
     sha = _commit()
     status = (f'<div class="status"><span class="dot {"g" if ok_all else "r"}"></span><b>{"PASS" if ok_all else "CHECK"} {e["pass_count"]}/9</b>'
@@ -359,7 +364,7 @@ def write_html(history: list[dict], runs: list[dict]) -> None:
               + f'<span class="ver">{html.escape(_versions())}</span></div>')
     page = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
 <title>ELS 일일 재평가 시트 — 정하림</title>
-<meta name="description" content="삼성증권이 공모한 코스피200 ELS 5종을 매일 장 마감 뒤 다시 평가하고, 전일 대비 변동을 기초자산·변동성·금리·시간 효과로 나누는 자동 평가 시트">
+<meta name="description" content="삼성증권이 공모한 코스피200 ELS {n_prod}종을 매일 장 마감 뒤 다시 평가하고, 전일 대비 변동을 기초자산·변동성·금리·시간 효과로 나누는 자동 평가 시트">
 <style>
 :root{{color-scheme:light;--bg:#f6f8fa;--fg:#0a2540;--mut:#6b7280;--line:#d0d7de;--head:#0a2540;--card:#fff;--acc:#2563eb}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}}
@@ -383,7 +388,7 @@ td.ok{{background:#e6f4ea;color:#14532d}}td.bad{{background:#fde2e1;color:#7f1d1
 tbody{{counter-reset:r}}tbody tr{{counter-increment:r}}tbody td.rn::before{{content:counter(r)}}
 #p7 td:nth-child(3){{white-space:normal;min-width:520px}}
 section{{margin-top:28px}}h2{{font-size:1.1rem;margin:0 0 10px}}.card{{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px}}
-.card p{{margin:.4em 0}}.charts svg{{display:block}}.small{{font-size:.82rem;color:var(--mut)}}.alert{{background:#fde2e1;color:#7f1d1d;border-radius:6px;padding:8px 12px;margin-bottom:12px}}
+.card p{{margin:.4em 0}}.charts svg{{display:block}}.legend{{margin-left:10px}}.legend span{{margin-right:12px;white-space:nowrap}}.legend i{{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}}.small{{font-size:.82rem;color:var(--mut)}}.alert{{background:#fde2e1;color:#7f1d1d;border-radius:6px;padding:8px 12px;margin-bottom:12px}}
 code{{background:var(--bg);padding:1px 5px;border-radius:4px}}
 .status{{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0a2540;color:#cbd5e1;border-radius:8px;padding:9px 14px;margin:0 0 18px}}
 .status b{{color:#fff}}.status a{{color:#93c5fd}}.status .ver{{margin-left:auto;color:#94a3b8}}.dot{{width:9px;height:9px;border-radius:50%;display:inline-block}}.dot.g{{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}}.dot.r{{background:#ef4444}}
@@ -402,11 +407,12 @@ table.spec th{{position:static;background:var(--bg);color:var(--fg);width:150px;
 <p class="small"><a href="/">← 블로그</a></p>
 {status}
 <h1>ELS 일일 재평가 시트</h1>
-<p class="sub">삼성증권이 2026년 6~7월 공모한 <b>코스피200 ELS 5종(DART 공시 조건 그대로)</b>을 매일 장 마감 뒤 다시 평가하고, 전일 대비 변동을 <b>기초자산·변동성·금리·시간 효과</b>로 나눕니다. GitHub Actions가 평일 18:40(KST)에 실행하고 결과를 엑셀로 남깁니다.</p>
+<p class="sub">삼성증권이 2026년 공모한 <b>코스피200 단일 기초자산 ELS {n_prod}종(DART 공시 조건 그대로)</b>을 매일 장 마감 뒤 다시 평가하고, 전일 대비 변동을 <b>기초자산·변동성·금리·시간 효과</b>로 나눕니다. GitHub Actions가 평일 18:40(KST)에 실행하고 결과를 엑셀로 남깁니다.</p>
 {"".join(f'<div class="alert">점검 실패: {html.escape(c["item"])} — {html.escape(str(c["value"]))}</div>' for c in fails)}
 <div class="kpis">
 <div class="kpi"><span>최신 평가일</span><b>{e['date']}</b></div>
 <div class="kpi"><span>점검</span><b>{e['pass_count']}/9 통과</b></div>
+<div class="kpi"><span>상품</span><b>{n_prod}종</b><span>평가 중 {cnt['live']} · 조기상환 {cnt['redeemed']} · 낙인 {cnt['ki']}</span></div>
 <div class="kpi"><span>기록</span><b>{n_days}영업일</b><span>{first_day} 부터 · 매일 실행 {n_live}일</span></div>
 <div class="kpi"><span>코스피200 · VKOSPI</span><b>{e['inputs']['k200']:,.2f} · {e['inputs']['vkospi']:.2f}</b></div>
 <div class="kpi"><span>국고 3년 · 배당수익률</span><b>{e['inputs']['ktb3y']:.3f}% · {e['inputs']['div']:.2f}%</b></div>
@@ -431,38 +437,57 @@ table.spec th{{position:static;background:var(--bg);color:var(--fg);width:150px;
     (DOCS / "index.html").write_text(page, encoding="utf-8")
 
 
+def counts(e: dict) -> dict:
+    P = e.get("products", {}).values()
+    return {"total": len(P), "live": sum(1 for r in P if r.get("value") is not None and r["status"] == "평가"),
+            "redeemed": sum(1 for r in P if r["state"].get("redeemed")),
+            "ki": sum(1 for r in P if r["state"].get("ki_hit") and not r["state"].get("redeemed")),
+            "near": sum(1 for r in P if "낙인 근접" in r.get("flags", []))}
+
+
 def _chart(history: list[dict]) -> str:
-    """상품별 평가값 추이(SVG). 외부 라이브러리 없이 그린다."""
+    """상품별 평가값 추이(SVG). 상품이 많아 선은 가늘게, 색은 최신 상태(평가 중·조기상환·낙인)로 칠하고 평가 중 상품의 중앙값을 굵게 그린다."""
+    import numpy as np
     hs = [h for h in history if h["status"] == "완료"]
     if len(hs) < 2:
         return ""
-    specs = json.loads((model.STATE / "products.json").read_text(encoding="utf-8"))["products"]
-    W, H, L, R, Tp, B = 1100, 300, 46, 150, 14, 28
+    last = hs[-1]["products"]
+    ids = list(last)
+    W, H, L, R, Tp, B = 1100, 320, 46, 20, 14, 28
     xs = {h["date"]: i for i, h in enumerate(hs)}
     vals = [r["value"] for h in hs for r in h["products"].values() if r.get("value") is not None]
-    lo, hi = min(vals), max(vals)
-    lo, hi = (lo // 10) * 10, (hi // 10 + 1) * 10
+    lo, hi = (min(vals) // 10) * 10, (max(vals) // 10 + 1) * 10
     X = lambda i: L + (W - L - R) * i / (len(hs) - 1)  # noqa: E731
     Y = lambda v: Tp + (H - Tp - B) * (hi - v) / (hi - lo)  # noqa: E731
-    colors = ["#2563eb", "#dc2626", "#059669", "#d97706", "#7c3aed"]
+    col = {"live": "#93c5fd", "red": "#cbd5e1", "ki": "#fca5a5"}
     parts = [f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="상품별 평가값 추이">']
     for v in range(int(lo), int(hi) + 1, 10):
-        parts.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#e5e7eb"/><text x="{L - 6}" y="{Y(v) + 4:.1f}" font-size="11" text-anchor="end" fill="#6b7280">{v}</text>')
+        parts.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#eef0f3"/><text x="{L - 6}" y="{Y(v) + 4:.1f}" font-size="11" text-anchor="end" fill="#6b7280">{v}</text>')
+    step = max(1, len(hs) // 8)
+    for i in range(0, len(hs), step):
+        parts.append(f'<text x="{X(i):.1f}" y="{H - 8}" font-size="11" text-anchor="middle" fill="#6b7280">{hs[i]["date"][5:]}</text>')
+    for pid in ids:
+        st = last[pid]["state"]
+        c = col["red"] if st.get("redeemed") else col["ki"] if st.get("ki_hit") else col["live"]
+        pts = [(X(xs[h["date"]]), Y(h["products"][pid]["value"])) for h in hs
+               if pid in h["products"] and h["products"][pid].get("value") is not None]
+        if len(pts) > 1:
+            parts.append(f'<polyline fill="none" stroke="{c}" stroke-width="1" stroke-opacity=".8" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}"/>')
+    med = []
+    for h in hs:
+        v = [r["value"] for r in h["products"].values() if r.get("value") is not None and r["status"] == "평가"]
+        if v:
+            med.append((X(xs[h["date"]]), Y(float(np.median(v)))))
+    parts.append(f'<polyline fill="none" stroke="#0a2540" stroke-width="2.4" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in med)}"/>')
     live0 = next((h["date"] for h in hs if not h.get("backfill")), None)
     if live0:
         parts.append(f'<line x1="{X(xs[live0]):.1f}" x2="{X(xs[live0]):.1f}" y1="{Tp}" y2="{H - B}" stroke="#1d6f42" stroke-dasharray="4 3"/>'
                      f'<text x="{X(xs[live0]) + 4:.1f}" y="{Tp + 10}" font-size="11" fill="#1d6f42">매일 실행 시작</text>')
-    step = max(1, len(hs) // 8)
-    for i in range(0, len(hs), step):
-        parts.append(f'<text x="{X(i):.1f}" y="{H - 8}" font-size="11" text-anchor="middle" fill="#6b7280">{hs[i]["date"][5:]}</text>')
-    for c, s in zip(colors, specs):
-        pts = [(X(xs[h["date"]]), Y(h["products"][s["id"]]["value"])) for h in hs
-               if s["id"] in h["products"] and h["products"][s["id"]].get("value") is not None]
-        if len(pts) > 1:
-            parts.append(f'<polyline fill="none" stroke="{c}" stroke-width="1.8" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}"/>')
-            parts.append(f'<text x="{pts[-1][0] + 6:.1f}" y="{pts[-1][1] + 4:.1f}" font-size="11" fill="{c}">{s["short"]}</text>')
     parts.append("</svg>")
-    return '<div class="card" style="margin-bottom:12px"><p class="small" style="margin:0 0 6px">상품별 평가값 추이(원금 100 기준)</p>' + "".join(parts) + "</div>"
+    legend = ('<span><i style="background:#0a2540"></i>평가 중 상품 중앙값</span><span><i style="background:#93c5fd"></i>평가 중</span>'
+              '<span><i style="background:#fca5a5"></i>낙인 발생</span><span><i style="background:#cbd5e1"></i>조기상환 완료</span>')
+    return (f'<div class="card" style="margin-bottom:12px"><p class="small" style="margin:0 0 6px">상품 {len(ids)}종 평가값 추이(원금 100 기준) '
+            f'<span class="legend">{legend}</span></p>' + "".join(parts) + "</div>")
 
 
 def write_all(history: list[dict], cal, rewrite_all: bool = False) -> None:
@@ -491,6 +516,7 @@ def write_all(history: list[dict], cal, rewrite_all: bool = False) -> None:
               "products": [{"id": r["short"], "value": r.get("value"), "prev": r.get("prev_value"), "change": r.get("change"),
                             "underlying": r.get("underlying"), "vol": r.get("vol"), "rate": r.get("rate"), "time": r.get("time"),
                             "unexplained": r.get("unexplained"), "flags": r.get("flags", [r.get("status")])} for r in e["products"].values()]}
+    latest["counts"] = counts(e)
     mm = metrics(history)
     latest["metrics"] = {"r2": round(mm["r2"], 4), "resid_max": mm["resid_max"], "n_pass": mm["n_pass"], "n_chk": mm["n_chk"],
                          "crn_cut": round(mm["noise"] / mm["chg"], 3) if mm["chg"] else None, "tests": mm["tests"]}

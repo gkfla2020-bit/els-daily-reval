@@ -31,8 +31,26 @@ def load_history() -> list[dict]:
     return json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else []
 
 
+def _round(o, nd=6):
+    if isinstance(o, float):
+        return round(o, nd)
+    if isinstance(o, dict):
+        return {k: _round(v, nd) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_round(v, nd) for v in o]
+    return o
+
+
 def save_history(h: list[dict]) -> None:
-    HISTORY.write_text(json.dumps(sorted(h, key=lambda x: x["date"]), ensure_ascii=False, indent=0), encoding="utf-8")
+    """전일 그릭스 원값(greeks_raw)은 다음 날 예측에만 쓰므로 마지막 기록에만 남긴다. 숫자는 소수 6자리(원금 100 기준 1e-6)."""
+    h = sorted(h, key=lambda x: x["date"])
+    last = max((x["date"] for x in h if x["status"] == "완료"), default=None)
+    out = []
+    for x in h:
+        if x["date"] != last:
+            x = {**x, "products": {k: {kk: vv for kk, vv in r.items() if kk != "greeks_raw"} for k, r in x.get("products", {}).items()}}
+        out.append(x)
+    HISTORY.write_text(json.dumps(_round(out), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def inputs_on(mh: data.MarketHistory, d: str) -> Inputs | None:
@@ -47,6 +65,43 @@ def compact_greeks(g: dict, p: model.Product, x: Inputs) -> dict:
     pf = model.perf(p, x)[0]
     return {"delta": g["delta"][0], "gamma": g["gamma"][0], "vega": g["vega"][0], "rho": g["rho"], "theta": g["theta"],
             "delta_pct": g["delta"][0] * pf * 0.01}
+
+
+G: dict = {}
+WORKERS = 1
+
+
+def _eval(job) -> dict:
+    """상품 하나의 재평가·분해·그릭스(병렬 실행 단위). 난수는 fork로 물려받은 G에서 읽는다."""
+    p, pp, row, st0, st1, x0p, x1, e0, e1, started_today, day = job
+    z, z_alt = G["z"], G["z_alt"]
+    pf = row["perf"]
+    recorded_prev = pp["value"] if pp and pp.get("value") is not None else None
+    if day in p.obs_dates and pf >= p.terms.barriers[p.obs_dates.index(day)] - 1e-12:
+        k = p.obs_dates.index(day)
+        amt = p.terms.amounts[k]
+        v0 = model.value(p, x0p, e0, st0["ki_hit"], z)[0]
+        st1["redeemed"] = {"date": day, "k": k, "amount": amt}
+        att = dict(prev=v0, prev_se=0.0, today=amt, today_se=0.0, underlying=amt - v0, vol=0.0, rate=0.0, time=0.0)
+        row["status"] = f"{k + 1}차 조기상환"
+    else:
+        att = model.attribution(p, x0p, e0, st0["ki_hit"], x1, e1, st1["ki_hit"], z)
+        row["status"] = "평가"
+    prev_shown = recorded_prev if recorded_prev is not None else att["prev"]
+    eff = att["underlying"] + att["vol"] + att["rate"] + att["time"]
+    row.update(value=att["today"], se=att["today_se"], prev_value=prev_shown, prev_recalc=att["prev"], change=att["today"] - prev_shown,
+               underlying=att["underlying"], vol=att["vol"], rate=att["rate"], time=att["time"],
+               unexplained=(att["today"] - prev_shown) - eff, started_today=started_today)
+    if row["status"] == "평가":
+        g1 = model.greeks(p, x1, e1, st1["ki_hit"], z)
+        g0 = pp["greeks_raw"] if pp and pp.get("greeks_raw") else model.greeks(p, x0p, e0, st0["ki_hit"], z)
+        row["greeks"] = compact_greeks(g1, p, x1)
+        row["greeks_raw"] = {"delta": list(g1["delta"]), "gamma": list(g1["gamma"]), "vega": list(g1["vega"]),
+                             "rho": g1["rho"], "theta": g1["theta"], "cross": g1["cross"], "value": g1["value"]}
+        row["predict"] = model.greek_predict(g0, p, x0p, x1, e1 - e0)
+        v_alt = model.value(p, x1, e1, st1["ki_hit"], z_alt)[0]
+        row["crn"] = {"same": att["today"] - att["prev"], "indep": v_alt - att["prev"], "noise": v_alt - att["today"]}
+    return row
 
 
 def revalue(day: str, mh: data.MarketHistory, prev: dict | None, cal: ql.Calendar, products: list[model.Product],
@@ -87,7 +142,7 @@ def revalue(day: str, mh: data.MarketHistory, prev: dict | None, cal: ql.Calenda
         x0, prev_from = inputs_on(mh, prev_date), "첫 기록이라 같은 출처의 전일 값으로 구성"
     entry.update(inputs=asdict(x1), prev_inputs=asdict(x0), prev_from=prev_from)
 
-    res = {}
+    res, jobs = {}, []
     for p in products:
         if p.initial_date >= day:
             continue
@@ -107,31 +162,16 @@ def revalue(day: str, mh: data.MarketHistory, prev: dict | None, cal: ql.Calenda
             row.update(status="상환 완료", value=None, flags=[f"{st0['redeemed']['k'] + 1}차 상환 완료({st0['redeemed']['date']})"])
             res[p.id] = row
             continue
-        recorded_prev = pp["value"] if pp and pp.get("value") is not None else None
-        if day in p.obs_dates and pf >= p.terms.barriers[p.obs_dates.index(day)] - 1e-12:
-            k = p.obs_dates.index(day)
-            amt = p.terms.amounts[k]
-            v0 = model.value(p, x0p, e0, st0["ki_hit"], z)[0]
-            st1["redeemed"] = {"date": day, "k": k, "amount": amt}
-            att = dict(prev=v0, prev_se=0.0, today=amt, today_se=0.0, underlying=amt - v0, vol=0.0, rate=0.0, time=0.0)
-            row["status"] = f"{k + 1}차 조기상환"
-        else:
-            att = model.attribution(p, x0p, e0, st0["ki_hit"], x1, e1, st1["ki_hit"], z)
-            row["status"] = "평가"
-        prev_shown = recorded_prev if recorded_prev is not None else att["prev"]
-        eff = att["underlying"] + att["vol"] + att["rate"] + att["time"]
-        row.update(value=att["today"], se=att["today_se"], prev_value=prev_shown, prev_recalc=att["prev"], change=att["today"] - prev_shown,
-                   underlying=att["underlying"], vol=att["vol"], rate=att["rate"], time=att["time"],
-                   unexplained=(att["today"] - prev_shown) - eff, started_today=started_today)
-        if row["status"] == "평가":
-            g1 = model.greeks(p, x1, e1, st1["ki_hit"], z)
-            g0 = pp["greeks_raw"] if pp and pp.get("greeks_raw") else model.greeks(p, x0p, e0, st0["ki_hit"], z)
-            row["greeks"] = compact_greeks(g1, p, x1)
-            row["greeks_raw"] = {"delta": list(g1["delta"]), "gamma": list(g1["gamma"]), "vega": list(g1["vega"]),
-                                 "rho": g1["rho"], "theta": g1["theta"], "cross": g1["cross"], "value": g1["value"]}
-            row["predict"] = model.greek_predict(g0, p, x0p, x1, e1 - e0)
-            v_alt = model.value(p, x1, e1, st1["ki_hit"], z_alt)[0]
-            row["crn"] = {"same": att["today"] - att["prev"], "indep": v_alt - att["prev"], "noise": v_alt - att["today"]}
+        jobs.append((p, pp, row, st0, st1, x0p, e0, e1, started_today))
+    G["z"], G["z_alt"] = z, z_alt
+    if WORKERS > 1 and len(jobs) > 1:
+        import multiprocessing as mp
+        with mp.get_context("fork").Pool(WORKERS) as pool:
+            done = pool.map(_eval, [(j[0], j[1], j[2], j[3], j[4], j[5], x1, j[6], j[7], j[8], day) for j in jobs])
+    else:
+        done = [_eval((j[0], j[1], j[2], j[3], j[4], j[5], x1, j[6], j[7], j[8], day)) for j in jobs]
+    for (p, *_), row in zip(jobs, done):
+        st1, pf = row["state"], row["perf"]
         flags = []
         if row["status"].endswith("조기상환"):
             flags.append(row["status"])
@@ -147,7 +187,7 @@ def revalue(day: str, mh: data.MarketHistory, prev: dict | None, cal: ql.Calenda
             flags.append("잡음 큼")
         row["flags"] = flags or ["통과"]
         res[p.id] = row
-    entry["products"] = res
+    entry["products"] = {p.id: res[p.id] for p in products if p.id in res}
     entry["checks"] = checks(entry, mh, x0, x1, prev, products, z, cal)
     entry["pass_count"] = sum(c["pass"] for c in entry["checks"])
     entry["status"] = "완료"
@@ -247,8 +287,11 @@ def show(e: dict) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--backfill", nargs=2, metavar=("START", "END"))
+    ap.add_argument("--workers", type=int, default=1, help="상품별 병렬 실행 프로세스 수")
     ap.add_argument("--where", default="GitHub Actions" if os.environ.get("GITHUB_ACTIONS") else "로컬")
     a = ap.parse_args()
+    global WORKERS
+    WORKERS = a.workers
     cal, products, z, z_alt = setup()
     history = load_history()
     if a.backfill:

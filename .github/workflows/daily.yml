@@ -33,7 +33,7 @@ jobs:
           TZ: Asia/Seoul
         run: |
           set +e
-          python run_daily.py
+          python run_daily.py --workers 4
           echo "code=$?" >> "$GITHUB_OUTPUT"
       - name: 결과 커밋
         run: |

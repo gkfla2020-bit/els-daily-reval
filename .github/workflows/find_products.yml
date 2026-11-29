@@ -1,0 +1,42 @@
+name: 상품 찾기(DART)
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "공시 검색 시작일 (YYYY-MM-DD)"
+        default: "2026-06-01"
+      end:
+        description: "공시 검색 종료일 (YYYY-MM-DD)"
+        default: "2026-11-25"
+
+permissions:
+  contents: write
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: DART에서 코스피200 단일 기초자산 ELS 찾기
+        env:
+          TZ: Asia/Seoul
+        run: python tools/find_products.py "${{ inputs.start }}" "${{ inputs.end }}"
+      - name: 공시 조건 읽어 상품 목록 만들기
+        env:
+          TZ: Asia/Seoul
+        run: python tools/setup_products.py
+      - name: 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/dart_index.json state/products.json state/krx_holidays.json
+          git diff --cached --quiet && exit 0
+          git commit -m "상품 목록 갱신(DART ${{ inputs.start }} ~ ${{ inputs.end }})"
+          git push
