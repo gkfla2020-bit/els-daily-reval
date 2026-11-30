@@ -12,7 +12,7 @@ from els_daily import els, engine, model  # noqa: E402
 
 CAL = model.krx_calendar()
 PRODUCTS = model.load_products(CAL)
-P = PRODUCTS[1]                                             # 삼성증권 31105회
+P = next(p for p in PRODUCTS if p.spec["no"] == "31105")       # 삼성증권 31105회
 X0 = model.Inputs(k200=900.0, vkospi=40.0, div=1.2, ktb3y=3.0)
 X1 = model.Inputs(k200=920.0, vkospi=42.0, div=1.25, ktb3y=3.05)
 

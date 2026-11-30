@@ -1,17 +1,15 @@
 # ELS 일일 재평가 시트
 
-삼성증권이 2026년 6~7월 공모한 **코스피200 ELS 5종(DART 공시 조건 그대로)**을 **매일 장 마감 뒤 다시 평가**하고, 전일 대비 변동을 **기초자산·변동성·금리·시간 효과**로 나눠 엑셀 파일 하나로 남깁니다.
+삼성증권이 2026년 공모한 **코스피200 단일 기초자산 ELS 91종(DART 공시 조건 그대로)**을 **매일 장 마감 뒤 다시 평가**하고, 전일 대비 변동을 **기초자산·변동성·금리·시간 효과**로 나눠 엑셀 파일 하나로 남깁니다.
 GitHub Actions가 평일 18:40(KST)에 실행하고, 결과는 웹 화면과 날짜별 엑셀로 쌓입니다.
 
 기록: 2026-06-12 ~ 2026-11-27은 과거 종가로 날짜마다 다시 계산한 기록(`--backfill`), 2026-11-30부터는 매일 자동 실행 기록입니다. 실행 로그에 구분이 남습니다.
 
-| 상품 | 최초기준가격 결정일 | 구조 | 공시 |
-|---|---|---|---|
-| 삼성증권 31048회 | 2026-06-11 | 3개월마다 조기상환, 낙인 없음, 연 15.4% | [DART](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260602000134) |
-| 삼성증권 31105회 | 2026-06-25 | 3개월마다 조기상환, 낙인 20%, 연 15% | [DART](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260617000265) |
-| 삼성증권 31109회 | 2026-06-25 | 3개월마다 조기상환, 낙인 40%, 연 26.44% | [DART](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260617000265) |
-| 삼성증권 31144회 | 2026-07-02 | 6개월마다 조기상환, 낙인 45%, 연 23.2% | [DART](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260624000250) |
-| 삼성증권 31279회 | 2026-07-30 | 3개월마다 조기상환, 낙인 45%, 연 26% (2026-10-30 1차 조기상환) | [DART](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260722000411) |
+상품은 `tools/find_products.py`가 DART 공시서류검색에서 삼성증권 '일괄신고추가서류(파생결합증권-주가연계증권)'를 모두 찾고, 기초자산이 코스피200 하나인 상품만 골라 만듭니다(2026-06-01 ~ 11-25 공시, 최초기준가격 결정일 6/11 ~ 11/13).
+
+- 91종: 3개월마다 조기상환 51종, 6개월마다 40종 / 낙인 없음 19종, 낙인 20~50% 72종
+- 제외: 평가일·행사가격·상환금액 개수가 맞지 않는 다른 구조 5종(31543·31564·31590·31614·31639), 최초기준가격 결정일이 아직 오지 않은 3종
+- 상품별 조건과 DART 주소는 엑셀·웹의 '상품' 시트에 있습니다. DART가 요청이 몰리면 연결을 끊기 때문에 검색은 Actions 작업('상품 찾기(DART)')으로도 돌릴 수 있습니다.
 
 - 결과 화면: https://gkfla2020-bit.github.io/els-daily-reval/
 - 최신 엑셀: https://gkfla2020-bit.github.io/els-daily-reval/latest.xlsx
@@ -58,7 +56,7 @@ GitHub Actions가 평일 18:40(KST)에 실행하고, 결과는 웹 화면과 날
 ```
 python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest -q tests/
-.venv/bin/python run_daily.py              # 장 마감(15:45 KST) 뒤
+.venv/bin/python run_daily.py --workers 4  # 가장 최근 영업일(장 마감 15:45 KST 뒤), 상품별 병렬
 ```
 
-상품을 바꾸려면 `tools/setup_products.py`의 `RCP`(상품 번호 → DART 접수번호)에 넣고 `python tools/setup_products.py <번호 ...>`를 돌린 뒤 `python run_daily.py --backfill <시작일> <종료일>`로 기록을 다시 만듭니다.
+상품을 늘리려면 `python tools/find_products.py <시작일> <종료일>` → `python tools/setup_products.py` → `python run_daily.py --backfill 2026-06-12 <종료일> --workers 8` 순서로 돌립니다.
