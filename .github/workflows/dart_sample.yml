@@ -29,3 +29,4 @@ jobs:
           name: dart-cache
           path: .cache/
           retention-days: 3
+          include-hidden-files: true
