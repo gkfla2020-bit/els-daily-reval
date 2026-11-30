@@ -570,6 +570,36 @@ def _chart(history: list[dict]) -> str:
             f'<span class="legend">{legend}</span></p>' + "".join(parts) + "</div>")
 
 
+def write_summary(history: list[dict], done: list[dict], e: dict, latest: dict) -> None:
+    """블로그 첫 화면용 작은 요약(docs/summary.json): 숫자·발행사·기초자산·날짜별 분포·오늘 변동 큰 상품."""
+    import numpy as np
+    from collections import Counter
+    series = []
+    for h in done:
+        v = [r["value"] for r in h["products"].values() if r.get("value") is not None and r["status"] == "평가"]
+        if v:
+            q10, q50, q90 = np.percentile(v, [10, 50, 90])
+            series.append({"d": h["date"], "p10": round(float(q10), 2), "p50": round(float(q50), 2), "p90": round(float(q90), 2),
+                           "n": len(h["products"]), "bf": bool(h.get("backfill"))})
+    sp = SPECS()
+    P = e["products"]
+    iss = Counter(sp.get(i, {}).get("issuer", "?") for i in P)
+    ast = Counter(a for i in P for a in sp.get(i, {}).get("assets", []))
+    live = [(i, r) for i, r in P.items() if r.get("value") is not None and r.get("change") is not None and r["status"] == "평가"]
+    top = sorted(live, key=lambda ir: -abs(ir[1]["change"]))[:6]
+    near = sorted([(i, r) for i, r in live if "낙인 근접" in r.get("flags", [])], key=lambda ir: ir[1].get("worst", 1))[:5]
+    row = lambda i, r: {"id": r.get("short") or sp.get(i, {}).get("short", i), "issuer": sp.get(i, {}).get("issuer", ""),  # noqa: E731
+                        "assets": sp.get(i, {}).get("assets", []), "value": r["value"], "change": r["change"], "underlying": r["underlying"],
+                        "vol": r["vol"], "rate": r["rate"], "time": r["time"], "worst": r.get("worst"), "ki": sp.get(i, {}).get("ki"),
+                        "flags": r.get("flags", [])}
+    out = {"date": e["date"], "run_at": e["run_at"], "pass_count": e["pass_count"], "days": latest["days"], "first_day": latest["first_day"],
+           "live_days": latest["live_days"], "counts": latest["counts"], "metrics": latest.get("metrics", {}),
+           "inputs": {k: e["inputs"][k] for k in ("k200", "vkospi", "ktb3y", "div")},
+           "issuers": iss.most_common(), "assets": ast.most_common(12), "series": series,
+           "top": [row(i, r) for i, r in top], "near_ki": [row(i, r) for i, r in near]}
+    (DOCS / "summary.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def write_all(history: list[dict], cal, rewrite_all: bool = False) -> None:
     DOCS.mkdir(exist_ok=True)
     (DOCS / ".nojekyll").write_text("")
@@ -604,5 +634,6 @@ def write_all(history: list[dict], cal, rewrite_all: bool = False) -> None:
     mm = metrics(history)
     latest["metrics"] = {"r2": round(mm["r2"], 4), "resid_max": mm["resid_max"], "n_pass": mm["n_pass"], "n_chk": mm["n_chk"],
                          "crn_cut": round(mm["noise"] / mm["chg"], 3) if mm["chg"] else None, "tests": mm["tests"]}
+    write_summary(history, done, e, latest)
     (DOCS / "latest.json").write_text(json.dumps(latest, ensure_ascii=False, indent=1), encoding="utf-8")
     write_html(history, runs)
