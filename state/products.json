@@ -4145,114 +4145,6 @@
    "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260617000265&dcmNo=11435999&eleId=323&offset=3969734&length=43147&dtd=dart4.xsd"
   },
   {
-   "id": "삼성증권 ELS 31133회",
-   "short": "삼성 31133회",
-   "no": "31133",
-   "issuer": "삼성증권",
-   "assets": [
-    "KOSPI200",
-    "EUROSTOXX50",
-    "S&P500"
-   ],
-   "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
-   "initial": [
-    1293.13,
-    6398.009765625,
-    7537.43017578125
-   ],
-   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
-   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
-   "raw_assets": [
-    "KOSPI200",
-    "EUROSTOXX50",
-    "S&P500"
-   ],
-   "initial_date": "2026-07-06",
-   "obs_dates": [
-    "2027-01-04",
-    "2027-07-02",
-    "2028-01-04",
-    "2028-07-03",
-    "2029-01-03"
-   ],
-   "strikes": [
-    0.65,
-    0.65,
-    0.65,
-    0.65,
-    0.6
-   ],
-   "amounts": [
-    108.5,
-    117.0,
-    125.5,
-    134.0,
-    142.5
-   ],
-   "final_date": "2029-07-03",
-   "final_strike": 0.5,
-   "final_amount": 151.0,
-   "ki": null,
-   "ki_free_amount": null,
-   "annual": "17%",
-   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260617000289",
-   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260617000289&dcmNo=11436070&eleId=11&offset=54496&length=42754&dtd=dart4.xsd"
-  },
-  {
-   "id": "삼성증권 ELS 31134회",
-   "short": "삼성 31134회",
-   "no": "31134",
-   "issuer": "삼성증권",
-   "assets": [
-    "KOSPI200",
-    "EUROSTOXX50",
-    "S&P500"
-   ],
-   "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
-   "initial": [
-    1293.13,
-    6398.009765625,
-    7537.43017578125
-   ],
-   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
-   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
-   "raw_assets": [
-    "KOSPI200",
-    "EUROSTOXX50",
-    "S&P500"
-   ],
-   "initial_date": "2026-07-06",
-   "obs_dates": [
-    "2027-01-04",
-    "2027-07-02",
-    "2028-01-04",
-    "2028-07-03",
-    "2029-01-03"
-   ],
-   "strikes": [
-    0.65,
-    0.65,
-    0.65,
-    0.65,
-    0.6
-   ],
-   "amounts": [
-    108.65,
-    117.3,
-    125.95,
-    134.6,
-    143.25
-   ],
-   "final_date": "2029-07-03",
-   "final_strike": 0.5,
-   "final_amount": 151.9,
-   "ki": null,
-   "ki_free_amount": null,
-   "annual": "17.3%",
-   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260617000289",
-   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260617000289&dcmNo=11436070&eleId=24&offset=200977&length=42804&dtd=dart4.xsd"
-  },
-  {
    "id": "삼성증권 ELS 31139회",
    "short": "삼성 31139회",
    "no": "31139",
@@ -5594,6 +5486,114 @@
    "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260624000250&dcmNo=11444981&eleId=310&offset=3812804&length=42975&dtd=dart4.xsd"
   },
   {
+   "id": "삼성증권 ELS 31133회",
+   "short": "삼성 31133회",
+   "no": "31133",
+   "issuer": "삼성증권",
+   "assets": [
+    "KOSPI200",
+    "EUROSTOXX50",
+    "S&P500"
+   ],
+   "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
+   "initial": [
+    1293.13,
+    6398.009765625,
+    7537.43017578125
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "raw_assets": [
+    "KOSPI200",
+    "EUROSTOXX50",
+    "S&P500"
+   ],
+   "initial_date": "2026-07-06",
+   "obs_dates": [
+    "2027-01-04",
+    "2027-07-02",
+    "2028-01-04",
+    "2028-07-03",
+    "2029-01-03"
+   ],
+   "strikes": [
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.6
+   ],
+   "amounts": [
+    108.5,
+    117.0,
+    125.5,
+    134.0,
+    142.5
+   ],
+   "final_date": "2029-07-03",
+   "final_strike": 0.5,
+   "final_amount": 151.0,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "17%",
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260617000289",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260617000289&dcmNo=11436070&eleId=11&offset=54496&length=42754&dtd=dart4.xsd"
+  },
+  {
+   "id": "삼성증권 ELS 31134회",
+   "short": "삼성 31134회",
+   "no": "31134",
+   "issuer": "삼성증권",
+   "assets": [
+    "KOSPI200",
+    "EUROSTOXX50",
+    "S&P500"
+   ],
+   "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
+   "initial": [
+    1293.13,
+    6398.009765625,
+    7537.43017578125
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "raw_assets": [
+    "KOSPI200",
+    "EUROSTOXX50",
+    "S&P500"
+   ],
+   "initial_date": "2026-07-06",
+   "obs_dates": [
+    "2027-01-04",
+    "2027-07-02",
+    "2028-01-04",
+    "2028-07-03",
+    "2029-01-03"
+   ],
+   "strikes": [
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.6
+   ],
+   "amounts": [
+    108.65,
+    117.3,
+    125.95,
+    134.6,
+    143.25
+   ],
+   "final_date": "2029-07-03",
+   "final_strike": 0.5,
+   "final_amount": 151.9,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "17.3%",
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260617000289",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260617000289&dcmNo=11436070&eleId=24&offset=200977&length=42804&dtd=dart4.xsd"
+  },
+  {
    "id": "삼성증권 ELS 31172회",
    "short": "삼성 31172회",
    "no": "31172",
@@ -6741,114 +6741,6 @@
    "annual": "18%",
    "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260701000429",
    "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260701000429&dcmNo=11458345&eleId=11&offset=43748&length=42754&dtd=dart4.xsd"
-  },
-  {
-   "id": "삼성증권 ELS 31197회",
-   "short": "삼성 31197회",
-   "no": "31197",
-   "issuer": "삼성증권",
-   "assets": [
-    "KOSPI200",
-    "EUROSTOXX50",
-    "S&P500"
-   ],
-   "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
-   "initial": [
-    1032.52,
-    6227.39990234375,
-    7443.27978515625
-   ],
-   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
-   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
-   "raw_assets": [
-    "KOSPI200",
-    "EUROSTOXX50",
-    "S&P500"
-   ],
-   "initial_date": "2026-07-20",
-   "obs_dates": [
-    "2027-01-15",
-    "2027-07-15",
-    "2028-01-18",
-    "2028-07-18",
-    "2029-01-17"
-   ],
-   "strikes": [
-    0.6,
-    0.6,
-    0.6,
-    0.6,
-    0.6
-   ],
-   "amounts": [
-    109.0,
-    118.0,
-    127.0,
-    136.0,
-    145.0
-   ],
-   "final_date": "2029-07-18",
-   "final_strike": 0.5,
-   "final_amount": 154.0,
-   "ki": null,
-   "ki_free_amount": null,
-   "annual": "18%",
-   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260701000560",
-   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260701000560&dcmNo=11458841&eleId=11&offset=54584&length=42751&dtd=dart4.xsd"
-  },
-  {
-   "id": "삼성증권 ELS 31198회",
-   "short": "삼성 31198회",
-   "no": "31198",
-   "issuer": "삼성증권",
-   "assets": [
-    "KOSPI200",
-    "EUROSTOXX50",
-    "S&P500"
-   ],
-   "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
-   "initial": [
-    1032.52,
-    6227.39990234375,
-    7443.27978515625
-   ],
-   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
-   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
-   "raw_assets": [
-    "KOSPI200",
-    "EUROSTOXX50",
-    "S&P500"
-   ],
-   "initial_date": "2026-07-20",
-   "obs_dates": [
-    "2027-01-15",
-    "2027-07-15",
-    "2028-01-18",
-    "2028-07-18",
-    "2029-01-17"
-   ],
-   "strikes": [
-    0.75,
-    0.7,
-    0.7,
-    0.7,
-    0.6
-   ],
-   "amounts": [
-    110.6,
-    121.2,
-    131.8,
-    142.4,
-    153.0
-   ],
-   "final_date": "2029-07-18",
-   "final_strike": 0.5,
-   "final_amount": 163.6,
-   "ki": null,
-   "ki_free_amount": null,
-   "annual": "21.2%",
-   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260701000560",
-   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260701000560&dcmNo=11458841&eleId=24&offset=201061&length=42818&dtd=dart4.xsd"
   },
   {
    "id": "삼성증권 ELS 31202회",
@@ -8099,9 +7991,9 @@
    "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260708000241&dcmNo=11467970&eleId=349&offset=4244783&length=43014&dtd=dart4.xsd"
   },
   {
-   "id": "삼성증권 ELS 31235회",
-   "short": "삼성 31235회",
-   "no": "31235",
+   "id": "삼성증권 ELS 31197회",
+   "short": "삼성 31197회",
+   "no": "31197",
    "issuer": "삼성증권",
    "assets": [
     "KOSPI200",
@@ -8110,9 +8002,9 @@
    ],
    "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
    "initial": [
-    1055.58,
-    6280.93994140625,
-    7411.97998046875
+    1032.52,
+    6227.39990234375,
+    7443.27978515625
    ],
    "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
    "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
@@ -8121,13 +8013,67 @@
     "EUROSTOXX50",
     "S&P500"
    ],
-   "initial_date": "2026-07-24",
+   "initial_date": "2026-07-20",
    "obs_dates": [
-    "2027-01-20",
-    "2027-07-21",
-    "2028-01-20",
-    "2028-07-20",
-    "2029-01-22"
+    "2027-01-15",
+    "2027-07-15",
+    "2028-01-18",
+    "2028-07-18",
+    "2029-01-17"
+   ],
+   "strikes": [
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+   ],
+   "amounts": [
+    109.0,
+    118.0,
+    127.0,
+    136.0,
+    145.0
+   ],
+   "final_date": "2029-07-18",
+   "final_strike": 0.5,
+   "final_amount": 154.0,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "18%",
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260701000560",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260701000560&dcmNo=11458841&eleId=11&offset=54584&length=42751&dtd=dart4.xsd"
+  },
+  {
+   "id": "삼성증권 ELS 31198회",
+   "short": "삼성 31198회",
+   "no": "31198",
+   "issuer": "삼성증권",
+   "assets": [
+    "KOSPI200",
+    "EUROSTOXX50",
+    "S&P500"
+   ],
+   "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
+   "initial": [
+    1032.52,
+    6227.39990234375,
+    7443.27978515625
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "raw_assets": [
+    "KOSPI200",
+    "EUROSTOXX50",
+    "S&P500"
+   ],
+   "initial_date": "2026-07-20",
+   "obs_dates": [
+    "2027-01-15",
+    "2027-07-15",
+    "2028-01-18",
+    "2028-07-18",
+    "2029-01-17"
    ],
    "strikes": [
     0.75,
@@ -8137,224 +8083,20 @@
     0.6
    ],
    "amounts": [
-    110.5,
-    121.0,
-    131.5,
-    142.0,
-    152.5
+    110.6,
+    121.2,
+    131.8,
+    142.4,
+    153.0
    ],
-   "final_date": "2029-07-20",
+   "final_date": "2029-07-18",
    "final_strike": 0.5,
-   "final_amount": 163.0,
+   "final_amount": 163.6,
    "ki": null,
    "ki_free_amount": null,
-   "annual": "21%",
-   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260708000310",
-   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260708000310&dcmNo=11468203&eleId=11&offset=86666&length=42782&dtd=dart4.xsd"
-  },
-  {
-   "id": "삼성증권 ELS 31236회",
-   "short": "삼성 31236회",
-   "no": "31236",
-   "issuer": "삼성증권",
-   "assets": [
-    "KOSPI200",
-    "EUROSTOXX50",
-    "S&P500"
-   ],
-   "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
-   "initial": [
-    1055.58,
-    6280.93994140625,
-    7411.97998046875
-   ],
-   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
-   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
-   "raw_assets": [
-    "KOSPI200",
-    "EUROSTOXX50",
-    "S&P500"
-   ],
-   "initial_date": "2026-07-24",
-   "obs_dates": [
-    "2027-01-20",
-    "2027-07-21",
-    "2028-01-20",
-    "2028-07-20",
-    "2029-01-22"
-   ],
-   "strikes": [
-    0.85,
-    0.7,
-    0.7,
-    0.7,
-    0.6
-   ],
-   "amounts": [
-    110.2,
-    120.4,
-    130.6,
-    140.8,
-    151.0
-   ],
-   "final_date": "2029-07-20",
-   "final_strike": 0.4,
-   "final_amount": 161.2,
-   "ki": null,
-   "ki_free_amount": null,
-   "annual": "20.4%",
-   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260708000310",
-   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260708000310&dcmNo=11468203&eleId=24&offset=229711&length=42814&dtd=dart4.xsd"
-  },
-  {
-   "id": "삼성증권 ELS 31237회",
-   "short": "삼성 31237회",
-   "no": "31237",
-   "issuer": "삼성증권",
-   "assets": [
-    "KOSPI200",
-    "EUROSTOXX50",
-    "S&P500"
-   ],
-   "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
-   "initial": [
-    1055.58,
-    6280.93994140625,
-    7411.97998046875
-   ],
-   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
-   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
-   "raw_assets": [
-    "KOSPI200",
-    "EUROSTOXX50",
-    "S&P500"
-   ],
-   "initial_date": "2026-07-24",
-   "obs_dates": [
-    "2027-01-20",
-    "2027-07-21",
-    "2028-01-20",
-    "2028-07-20",
-    "2029-01-22"
-   ],
-   "strikes": [
-    0.85,
-    0.7,
-    0.7,
-    0.7,
-    0.6
-   ],
-   "amounts": [
-    110.35,
-    120.7,
-    131.05,
-    141.4,
-    151.75
-   ],
-   "final_date": "2029-07-20",
-   "final_strike": 0.4,
-   "final_amount": 162.1,
-   "ki": null,
-   "ki_free_amount": null,
-   "annual": "20.7%",
-   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260708000310",
-   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260708000310&dcmNo=11468203&eleId=37&offset=372789&length=42834&dtd=dart4.xsd"
-  },
-  {
-   "id": "삼성증권 ELS 31238회",
-   "short": "삼성 31238회",
-   "no": "31238",
-   "issuer": "삼성증권",
-   "assets": [
-    "KOSPI200"
-   ],
-   "underlying": "KOSPI200",
-   "initial": [
-    1055.58
-   ],
-   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
-   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
-   "raw_assets": [
-    "KOSPI200"
-   ],
-   "initial_date": "2026-07-24",
-   "obs_dates": [
-    "2027-01-25",
-    "2027-07-26",
-    "2028-01-24",
-    "2028-07-24",
-    "2029-01-24"
-   ],
-   "strikes": [
-    0.6,
-    0.6,
-    0.6,
-    0.6,
-    0.6
-   ],
-   "amounts": [
-    108.55,
-    117.1,
-    125.65,
-    134.2,
-    142.75
-   ],
-   "final_date": "2029-07-24",
-   "final_strike": 0.5,
-   "final_amount": 151.3,
-   "ki": null,
-   "ki_free_amount": null,
-   "annual": "17.1%",
-   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260708000310",
-   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260708000310&dcmNo=11468203&eleId=50&offset=514841&length=41111&dtd=dart4.xsd"
-  },
-  {
-   "id": "삼성증권 ELS 31239회",
-   "short": "삼성 31239회",
-   "no": "31239",
-   "issuer": "삼성증권",
-   "assets": [
-    "KOSPI200"
-   ],
-   "underlying": "KOSPI200",
-   "initial": [
-    1055.58
-   ],
-   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
-   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
-   "raw_assets": [
-    "KOSPI200"
-   ],
-   "initial_date": "2026-07-24",
-   "obs_dates": [
-    "2027-01-25",
-    "2027-07-26",
-    "2028-01-24",
-    "2028-07-24",
-    "2029-01-24"
-   ],
-   "strikes": [
-    0.65,
-    0.65,
-    0.65,
-    0.65,
-    0.6
-   ],
-   "amounts": [
-    109.05,
-    118.1,
-    127.15,
-    136.2,
-    145.25
-   ],
-   "final_date": "2029-07-24",
-   "final_strike": 0.5,
-   "final_amount": 154.3,
-   "ki": null,
-   "ki_free_amount": null,
-   "annual": "18.1%",
-   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260708000310",
-   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260708000310&dcmNo=11468203&eleId=63&offset=648610&length=41111&dtd=dart4.xsd"
+   "annual": "21.2%",
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260701000560",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260701000560&dcmNo=11458841&eleId=24&offset=201061&length=42818&dtd=dart4.xsd"
   },
   {
    "id": "삼성증권 ELS 31242회",
@@ -9591,6 +9333,264 @@
    "annual": "11.48%",
    "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260714000275",
    "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260714000275&dcmNo=11476195&eleId=310&offset=3738285&length=43010&dtd=dart4.xsd"
+  },
+  {
+   "id": "삼성증권 ELS 31235회",
+   "short": "삼성 31235회",
+   "no": "31235",
+   "issuer": "삼성증권",
+   "assets": [
+    "KOSPI200",
+    "EUROSTOXX50",
+    "S&P500"
+   ],
+   "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
+   "initial": [
+    1055.58,
+    6280.93994140625,
+    7411.97998046875
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "raw_assets": [
+    "KOSPI200",
+    "EUROSTOXX50",
+    "S&P500"
+   ],
+   "initial_date": "2026-07-24",
+   "obs_dates": [
+    "2027-01-20",
+    "2027-07-21",
+    "2028-01-20",
+    "2028-07-20",
+    "2029-01-22"
+   ],
+   "strikes": [
+    0.75,
+    0.7,
+    0.7,
+    0.7,
+    0.6
+   ],
+   "amounts": [
+    110.5,
+    121.0,
+    131.5,
+    142.0,
+    152.5
+   ],
+   "final_date": "2029-07-20",
+   "final_strike": 0.5,
+   "final_amount": 163.0,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "21%",
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260708000310",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260708000310&dcmNo=11468203&eleId=11&offset=86666&length=42782&dtd=dart4.xsd"
+  },
+  {
+   "id": "삼성증권 ELS 31236회",
+   "short": "삼성 31236회",
+   "no": "31236",
+   "issuer": "삼성증권",
+   "assets": [
+    "KOSPI200",
+    "EUROSTOXX50",
+    "S&P500"
+   ],
+   "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
+   "initial": [
+    1055.58,
+    6280.93994140625,
+    7411.97998046875
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "raw_assets": [
+    "KOSPI200",
+    "EUROSTOXX50",
+    "S&P500"
+   ],
+   "initial_date": "2026-07-24",
+   "obs_dates": [
+    "2027-01-20",
+    "2027-07-21",
+    "2028-01-20",
+    "2028-07-20",
+    "2029-01-22"
+   ],
+   "strikes": [
+    0.85,
+    0.7,
+    0.7,
+    0.7,
+    0.6
+   ],
+   "amounts": [
+    110.2,
+    120.4,
+    130.6,
+    140.8,
+    151.0
+   ],
+   "final_date": "2029-07-20",
+   "final_strike": 0.4,
+   "final_amount": 161.2,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "20.4%",
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260708000310",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260708000310&dcmNo=11468203&eleId=24&offset=229711&length=42814&dtd=dart4.xsd"
+  },
+  {
+   "id": "삼성증권 ELS 31237회",
+   "short": "삼성 31237회",
+   "no": "31237",
+   "issuer": "삼성증권",
+   "assets": [
+    "KOSPI200",
+    "EUROSTOXX50",
+    "S&P500"
+   ],
+   "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
+   "initial": [
+    1055.58,
+    6280.93994140625,
+    7411.97998046875
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "raw_assets": [
+    "KOSPI200",
+    "EUROSTOXX50",
+    "S&P500"
+   ],
+   "initial_date": "2026-07-24",
+   "obs_dates": [
+    "2027-01-20",
+    "2027-07-21",
+    "2028-01-20",
+    "2028-07-20",
+    "2029-01-22"
+   ],
+   "strikes": [
+    0.85,
+    0.7,
+    0.7,
+    0.7,
+    0.6
+   ],
+   "amounts": [
+    110.35,
+    120.7,
+    131.05,
+    141.4,
+    151.75
+   ],
+   "final_date": "2029-07-20",
+   "final_strike": 0.4,
+   "final_amount": 162.1,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "20.7%",
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260708000310",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260708000310&dcmNo=11468203&eleId=37&offset=372789&length=42834&dtd=dart4.xsd"
+  },
+  {
+   "id": "삼성증권 ELS 31238회",
+   "short": "삼성 31238회",
+   "no": "31238",
+   "issuer": "삼성증권",
+   "assets": [
+    "KOSPI200"
+   ],
+   "underlying": "KOSPI200",
+   "initial": [
+    1055.58
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "raw_assets": [
+    "KOSPI200"
+   ],
+   "initial_date": "2026-07-24",
+   "obs_dates": [
+    "2027-01-25",
+    "2027-07-26",
+    "2028-01-24",
+    "2028-07-24",
+    "2029-01-24"
+   ],
+   "strikes": [
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+   ],
+   "amounts": [
+    108.55,
+    117.1,
+    125.65,
+    134.2,
+    142.75
+   ],
+   "final_date": "2029-07-24",
+   "final_strike": 0.5,
+   "final_amount": 151.3,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "17.1%",
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260708000310",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260708000310&dcmNo=11468203&eleId=50&offset=514841&length=41111&dtd=dart4.xsd"
+  },
+  {
+   "id": "삼성증권 ELS 31239회",
+   "short": "삼성 31239회",
+   "no": "31239",
+   "issuer": "삼성증권",
+   "assets": [
+    "KOSPI200"
+   ],
+   "underlying": "KOSPI200",
+   "initial": [
+    1055.58
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "raw_assets": [
+    "KOSPI200"
+   ],
+   "initial_date": "2026-07-24",
+   "obs_dates": [
+    "2027-01-25",
+    "2027-07-26",
+    "2028-01-24",
+    "2028-07-24",
+    "2029-01-24"
+   ],
+   "strikes": [
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.6
+   ],
+   "amounts": [
+    109.05,
+    118.1,
+    127.15,
+    136.2,
+    145.25
+   ],
+   "final_date": "2029-07-24",
+   "final_strike": 0.5,
+   "final_amount": 154.3,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "18.1%",
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260708000310",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260708000310&dcmNo=11468203&eleId=63&offset=648610&length=41111&dtd=dart4.xsd"
   },
   {
    "id": "삼성증권 ELS 31271회",
@@ -10853,54 +10853,6 @@
    "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260722000411&dcmNo=11489846&eleId=323&offset=3918461&length=43010&dtd=dart4.xsd"
   },
   {
-   "id": "삼성증권 ELS 31304회",
-   "short": "삼성 31304회",
-   "no": "31304",
-   "issuer": "삼성증권",
-   "assets": [
-    "KOSPI200"
-   ],
-   "underlying": "KOSPI200",
-   "initial": [
-    974.73
-   ],
-   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
-   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
-   "raw_assets": [
-    "KOSPI200"
-   ],
-   "initial_date": "2026-08-07",
-   "obs_dates": [
-    "2027-02-03",
-    "2027-08-04",
-    "2028-02-03",
-    "2028-08-03",
-    "2029-02-05"
-   ],
-   "strikes": [
-    0.65,
-    0.65,
-    0.65,
-    0.6,
-    0.5
-   ],
-   "amounts": [
-    107.15,
-    114.3,
-    121.45,
-    128.6,
-    135.75
-   ],
-   "final_date": "2029-08-03",
-   "final_strike": 0.4,
-   "final_amount": 142.9,
-   "ki": null,
-   "ki_free_amount": null,
-   "annual": "14.3%",
-   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260722000465",
-   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260722000465&dcmNo=11490084&eleId=11&offset=42672&length=41115&dtd=dart4.xsd"
-  },
-  {
    "id": "삼성증권 ELS 31308회",
    "short": "삼성 31308회",
    "no": "31308",
@@ -11957,29 +11909,29 @@
    "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260729000133&dcmNo=11498971&eleId=297&offset=3591783&length=42982&dtd=dart4.xsd"
   },
   {
-   "id": "삼성증권 ELS 31333회",
-   "short": "삼성 31333회",
-   "no": "31333",
+   "id": "삼성증권 ELS 31304회",
+   "short": "삼성 31304회",
+   "no": "31304",
    "issuer": "삼성증권",
    "assets": [
     "KOSPI200"
    ],
    "underlying": "KOSPI200",
    "initial": [
-    1071.24
+    974.73
    ],
    "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
    "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
    "raw_assets": [
     "KOSPI200"
    ],
-   "initial_date": "2026-08-13",
+   "initial_date": "2026-08-07",
    "obs_dates": [
-    "2027-02-10",
-    "2027-08-11",
-    "2028-02-09",
-    "2028-08-09",
-    "2029-02-07"
+    "2027-02-03",
+    "2027-08-04",
+    "2028-02-03",
+    "2028-08-03",
+    "2029-02-05"
    ],
    "strikes": [
     0.65,
@@ -11989,20 +11941,20 @@
     0.5
    ],
    "amounts": [
-    106.2,
-    112.4,
-    118.6,
-    124.8,
-    131.0
+    107.15,
+    114.3,
+    121.45,
+    128.6,
+    135.75
    ],
-   "final_date": "2029-08-09",
+   "final_date": "2029-08-03",
    "final_strike": 0.4,
-   "final_amount": 137.2,
+   "final_amount": 142.9,
    "ki": null,
    "ki_free_amount": null,
-   "annual": "12.4%",
-   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000216",
-   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260729000216&dcmNo=11499359&eleId=11&offset=42652&length=41095&dtd=dart4.xsd"
+   "annual": "14.3%",
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260722000465",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260722000465&dcmNo=11490084&eleId=11&offset=42672&length=41115&dtd=dart4.xsd"
   },
   {
    "id": "삼성증권 ELS 31339회",
@@ -13107,6 +13059,54 @@
    "annual": "8.8%",
    "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260804000303",
    "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260804000303&dcmNo=11508469&eleId=297&offset=3606200&length=43173&dtd=dart4.xsd"
+  },
+  {
+   "id": "삼성증권 ELS 31333회",
+   "short": "삼성 31333회",
+   "no": "31333",
+   "issuer": "삼성증권",
+   "assets": [
+    "KOSPI200"
+   ],
+   "underlying": "KOSPI200",
+   "initial": [
+    1071.24
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "raw_assets": [
+    "KOSPI200"
+   ],
+   "initial_date": "2026-08-13",
+   "obs_dates": [
+    "2027-02-10",
+    "2027-08-11",
+    "2028-02-09",
+    "2028-08-09",
+    "2029-02-07"
+   ],
+   "strikes": [
+    0.65,
+    0.65,
+    0.65,
+    0.6,
+    0.5
+   ],
+   "amounts": [
+    106.2,
+    112.4,
+    118.6,
+    124.8,
+    131.0
+   ],
+   "final_date": "2029-08-09",
+   "final_strike": 0.4,
+   "final_amount": 137.2,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "12.4%",
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000216",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260729000216&dcmNo=11499359&eleId=11&offset=42652&length=41095&dtd=dart4.xsd"
   },
   {
    "id": "삼성증권 ELS 31370회",
@@ -21443,114 +21443,6 @@
    "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261021000266&dcmNo=11621901&eleId=310&offset=3732498&length=43105&dtd=dart4.xsd"
   },
   {
-   "id": "삼성증권 ELS 31588회",
-   "short": "삼성 31588회",
-   "no": "31588",
-   "issuer": "삼성증권",
-   "assets": [
-    "KOSPI200",
-    "EUROSTOXX50",
-    "S&P500"
-   ],
-   "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
-   "initial": [
-    783.23,
-    6170.490234375,
-    7376.85986328125
-   ],
-   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
-   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
-   "raw_assets": [
-    "KOSPI200",
-    "EUROSTOXX50",
-    "S&P500"
-   ],
-   "initial_date": "2026-11-06",
-   "obs_dates": [
-    "2027-05-06",
-    "2027-11-05",
-    "2028-05-04",
-    "2028-11-06",
-    "2029-05-04"
-   ],
-   "strikes": [
-    0.7,
-    0.7,
-    0.7,
-    0.7,
-    0.6
-   ],
-   "amounts": [
-    103.35,
-    106.7,
-    110.05,
-    113.4,
-    116.75
-   ],
-   "final_date": "2029-11-06",
-   "final_strike": 0.6,
-   "final_amount": 120.1,
-   "ki": null,
-   "ki_free_amount": null,
-   "annual": "6.7%",
-   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000297",
-   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261021000297&dcmNo=11622018&eleId=11&offset=55251&length=42819&dtd=dart4.xsd"
-  },
-  {
-   "id": "삼성증권 ELS 31589회",
-   "short": "삼성 31589회",
-   "no": "31589",
-   "issuer": "삼성증권",
-   "assets": [
-    "EUROSTOXX50",
-    "NKY225",
-    "S&P500"
-   ],
-   "underlying": "EUROSTOXX50 · NKY225 · S&P500",
-   "initial": [
-    6170.490234375,
-    57434.76953125,
-    7376.85986328125
-   ],
-   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
-   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
-   "raw_assets": [
-    "EUROSTOXX50",
-    "NKY225",
-    "S&P500"
-   ],
-   "initial_date": "2026-11-06",
-   "obs_dates": [
-    "2027-05-06",
-    "2027-11-05",
-    "2028-04-28",
-    "2028-11-06",
-    "2029-05-02"
-   ],
-   "strikes": [
-    0.8,
-    0.75,
-    0.75,
-    0.75,
-    0.7
-   ],
-   "amounts": [
-    103.25,
-    106.5,
-    109.75,
-    113.0,
-    116.25
-   ],
-   "final_date": "2029-11-06",
-   "final_strike": 0.6,
-   "final_amount": 119.5,
-   "ki": null,
-   "ki_free_amount": null,
-   "annual": "6.5%",
-   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000297",
-   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261021000297&dcmNo=11622018&eleId=24&offset=198642&length=42771&dtd=dart4.xsd"
-  },
-  {
    "id": "삼성증권 ELS 31593회",
    "short": "삼성 31593회",
    "no": "31593",
@@ -22523,29 +22415,35 @@
    "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261028000144&dcmNo=11630038&eleId=297&offset=3567966&length=43181&dtd=dart4.xsd"
   },
   {
-   "id": "삼성증권 ELS 31613회",
-   "short": "삼성 31613회",
-   "no": "31613",
+   "id": "삼성증권 ELS 31588회",
+   "short": "삼성 31588회",
+   "no": "31588",
    "issuer": "삼성증권",
    "assets": [
-    "KOSPI200"
+    "KOSPI200",
+    "EUROSTOXX50",
+    "S&P500"
    ],
-   "underlying": "KOSPI200",
+   "underlying": "KOSPI200 · EUROSTOXX50 · S&P500",
    "initial": [
-    824.78
+    783.23,
+    6170.490234375,
+    7376.85986328125
    ],
    "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
    "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
    "raw_assets": [
-    "KOSPI200"
+    "KOSPI200",
+    "EUROSTOXX50",
+    "S&P500"
    ],
-   "initial_date": "2026-11-13",
+   "initial_date": "2026-11-06",
    "obs_dates": [
-    "2027-05-12",
-    "2027-11-12",
-    "2028-05-12",
-    "2028-11-13",
-    "2029-05-11"
+    "2027-05-06",
+    "2027-11-05",
+    "2028-05-04",
+    "2028-11-06",
+    "2029-05-04"
    ],
    "strikes": [
     0.7,
@@ -22555,20 +22453,74 @@
     0.6
    ],
    "amounts": [
-    103.2,
-    106.4,
-    109.6,
-    112.8,
-    116.0
+    103.35,
+    106.7,
+    110.05,
+    113.4,
+    116.75
    ],
-   "final_date": "2029-11-13",
+   "final_date": "2029-11-06",
    "final_strike": 0.6,
-   "final_amount": 119.2,
+   "final_amount": 120.1,
    "ki": null,
    "ki_free_amount": null,
-   "annual": "6.4%",
-   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261028000167",
-   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261028000167&dcmNo=11630194&eleId=11&offset=43372&length=41080&dtd=dart4.xsd"
+   "annual": "6.7%",
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000297",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261021000297&dcmNo=11622018&eleId=11&offset=55251&length=42819&dtd=dart4.xsd"
+  },
+  {
+   "id": "삼성증권 ELS 31589회",
+   "short": "삼성 31589회",
+   "no": "31589",
+   "issuer": "삼성증권",
+   "assets": [
+    "EUROSTOXX50",
+    "NKY225",
+    "S&P500"
+   ],
+   "underlying": "EUROSTOXX50 · NKY225 · S&P500",
+   "initial": [
+    6170.490234375,
+    57434.76953125,
+    7376.85986328125
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "raw_assets": [
+    "EUROSTOXX50",
+    "NKY225",
+    "S&P500"
+   ],
+   "initial_date": "2026-11-06",
+   "obs_dates": [
+    "2027-05-06",
+    "2027-11-05",
+    "2028-04-28",
+    "2028-11-06",
+    "2029-05-02"
+   ],
+   "strikes": [
+    0.8,
+    0.75,
+    0.75,
+    0.75,
+    0.7
+   ],
+   "amounts": [
+    103.25,
+    106.5,
+    109.75,
+    113.0,
+    116.25
+   ],
+   "final_date": "2029-11-06",
+   "final_strike": 0.6,
+   "final_amount": 119.5,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "6.5%",
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000297",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261021000297&dcmNo=11622018&eleId=24&offset=198642&length=42771&dtd=dart4.xsd"
   },
   {
    "id": "삼성증권 ELS 31617회",
@@ -23487,6 +23439,54 @@
    "annual": "8.48%",
    "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104000058",
    "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261104000058&dcmNo=11640373&eleId=297&offset=3569093&length=43213&dtd=dart4.xsd"
+  },
+  {
+   "id": "삼성증권 ELS 31613회",
+   "short": "삼성 31613회",
+   "no": "31613",
+   "issuer": "삼성증권",
+   "assets": [
+    "KOSPI200"
+   ],
+   "underlying": "KOSPI200",
+   "initial": [
+    824.78
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "raw_assets": [
+    "KOSPI200"
+   ],
+   "initial_date": "2026-11-13",
+   "obs_dates": [
+    "2027-05-12",
+    "2027-11-12",
+    "2028-05-12",
+    "2028-11-13",
+    "2029-05-11"
+   ],
+   "strikes": [
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.6
+   ],
+   "amounts": [
+    103.2,
+    106.4,
+    109.6,
+    112.8,
+    116.0
+   ],
+   "final_date": "2029-11-13",
+   "final_strike": 0.6,
+   "final_amount": 119.2,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "6.4%",
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261028000167",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261028000167&dcmNo=11630194&eleId=11&offset=43372&length=41080&dtd=dart4.xsd"
   },
   {
    "id": "삼성증권 ELS 31657회",
