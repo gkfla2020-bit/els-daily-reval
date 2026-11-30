@@ -430,7 +430,7 @@ def main() -> int:
     if os.environ.get("GITHUB_RUN_ID"):
         run_url = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
     end = date.fromisoformat(today)
-    mh = market_history(products, end - timedelta(days=260), end, "yahoo")
+    mh = market_history(products, end - timedelta(days=260), end, "naver")   # 날짜로 값을 찾는 출처(Yahoo는 장중엔 오늘 값만 줌)
     history = [h for h in history if h["date"] != today]
     prev = next((h for h in reversed(history) if h["date"] < today and h["status"] == "완료"), None)
     e = revalue(today, mh, prev, cal, products, a.where, False, run_url)
