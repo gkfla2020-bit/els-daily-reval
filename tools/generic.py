@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 
 NUM = r"(\d+(?:\.\d+)?)"
+PCT = r"[\[【]?\s*(?:각각의\s*|각\s*)?최초기준\s*가격(?:의|\s*[×x*])\s*[\[【]?\s*" + r"(\d+(?:\.\d+)?)" + r"\s*%\s*[\]】]?"
 DATE = r"(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일"
 
 
@@ -30,7 +31,8 @@ def overview(t: str) -> dict:
     if not m:
         raise Unsupported("공모개요에서 종목명·기초자산을 찾지 못함")
     name = re.sub(r"\s+", " ", m.group(1)).strip()
-    raw = [re.sub(r"\s+", " ", x).strip() for x in re.split(r"\s*[/,]\s*|\s+및\s+", m.group(2)) if x.strip()]
+    from els_daily.assets import split_names
+    raw = split_names(re.sub(r"\s+", " ", m.group(2)))
     no = re.search(r"제?\s*\[?(\d{2,6})\]?\s*(?:회|호)", name)
     return {"name": name, "raw_assets": raw, "series": no.group(1) if no else None}
 
@@ -57,7 +59,7 @@ def rights(t: str) -> dict:
         raise Unsupported("낙인 뒤 원금 보장 구간이 있는 구조")
     if re.search(r"평균", body.split("라. 기타", 1)[0]) and re.search(r"만기평가일\s*:\s*[^:]*?일\s*,\s*\d{4}", body):
         raise Unsupported("만기 기준가격이 여러 날 평균")
-    m = re.search(r"최초기준가격\s*(?:평가일|결정일)\s*:?\s*\(?예정\)?\s*:?\s*\[?\s*" + DATE, body)
+    m = re.search(r"최초기준가격\s*(?:평가일|결정일)\s*(?:\(?\s*예정\s*\)?)?\s*[:：]?\s*\[?\s*" + DATE, body)
     if not m:
         raise Unsupported("최초기준가격평가일을 찾지 못함")
     initial_date = _d(m.groups())
@@ -67,7 +69,7 @@ def rights(t: str) -> dict:
     cond_block = re.split(r"자동조기상환평가가격\s*:|자동조기상환평가일 및 상환금액", cond[1], maxsplit=1)[0]
     strikes = []
     for seg in re.split(r"(?<![\d.])(\d{1,2})\s*차(?!\s*자동조기상환평가일에)", cond_block)[2::2]:
-        ps = {float(x) for x in re.findall(r"최초기준가격(?:의|\s*[×x*])\s*\[?\s*" + NUM + r"\s*%\s*\]?", seg)}
+        ps = {float(x) for x in re.findall(PCT, seg)}
         if not ps:
             continue
         if len(ps) > 1:
@@ -84,14 +86,14 @@ def rights(t: str) -> dict:
     if len(mat) < 2:
         raise Unsupported("만기상환금액 결정조건을 찾지 못함")
     mb = mat[1]
-    fin = re.search(r"만기평가가격이\s*(?:모두\s*)?(?:각\s*)?(?:각각의\s*)?최초기준가격(?:의|\s*[×x*])\s*\[?\s*" + NUM + r"\s*%\s*\]?\s*이상(?:인)?\s*경우\s*(.+?)(?=\s(?:\(\d\)|[②③④⑤]|위\s))", mb)
+    fin = re.search(r"만기평가가격이\s*(?:모두\s*)?(?:각\s*)?(?:각각의\s*)?" + PCT + r"\s*(?:이상|보다\s*크거나\s*같은?)(?:인)?\s*경우\s*(?:=>|->)?\s*(.+?)(?=\s(?:\(\d\)|[②③④⑤]|위\s))", mb)
     if not fin:
         raise Unsupported("만기 상환 조건을 읽지 못함")
     final_strike, final_amount = float(fin.group(1)) / 100, _amount(fin.group(2))
-    ki = re.search(r"최초기준가격(?:의|\s*[×x*])\s*\[?\s*" + NUM + r"\s*%\s*\]?\s*미만으로\s*하락한\s*적이\s*없는\s*경우\s*(?:=>|->)?\s*(.+?)(?=\s(?:\(\d\)|[③④⑤]|위\s))", mb)
+    ki = re.search(PCT + r"\s*(?:미만으로|보다\s*작게)\s*(?:하락한|된)\s*(?:적이\s*없(?:는|었던)|기초자산이\s*없는)\s*경우\s*(?:\([^)]*\))?\s*(?:=>|->)?\s*(.+?)(?=\s(?:\(\d\)|[③④⑤]|위\s))", mb)
     if ki:
         ki_level, ki_free = float(ki.group(1)) / 100, _amount(ki.group(2))
-    elif re.search(r"하락한\s*적", mb[:1500]):
+    elif re.search(r"하락한\s*(?:적|기초자산)|미만으로\s*하락|낙인|Knock", mb[:2500], re.I):
         raise Unsupported("낙인 조건을 읽지 못함")
     else:
         ki_level, ki_free = None, None

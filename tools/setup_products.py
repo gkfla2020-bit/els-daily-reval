@@ -112,6 +112,28 @@ def kind(p: dict) -> str:
     return f"{yrs:g}년 만기 · {months}개월마다 조기상환 평가, " + (f"낙인 {p['ki']:.0%}" if p["ki"] else "낙인 없음")
 
 
+def build_entry(p: dict, res: list, k200: dict, px_cache: dict, no: str, issuer: str, pid: str, short: str) -> dict | None:
+    """읽은 조건 + 기초자산 → products.json 한 줄. 최초기준가격 결정일 종가가 없으면 None."""
+    from els_daily import assets as A
+    init = []
+    for a in res:
+        if a["name"] == "KOSPI200":
+            init.append(k200.get(p["initial_date"]))
+            continue
+        if a["yahoo"] not in px_cache:
+            try:
+                px_cache[a["yahoo"]] = A.yahoo_history(a["yahoo"])
+            except Exception:
+                px_cache[a["yahoo"]] = {}
+        init.append(px_cache[a["yahoo"]].get(p["initial_date"]))
+    if any(v is None for v in init):
+        return None
+    names = [a["name"] for a in res]
+    return {"id": pid, "short": short, "no": no, "issuer": issuer, "assets": names, "underlying": " · ".join(names), "initial": init,
+            "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+            "kind": kind(p), **p}
+
+
 PERMANENT = ("공시에서 조건을 읽지 못함", "시세를 받을 수 없는 기초자산·4개 이상")
 
 
@@ -159,26 +181,11 @@ def main(nos: list[str]) -> None:
         if not all(res) or len(res) > 3:
             skipped.setdefault("시세를 받을 수 없는 기초자산·4개 이상", []).append(f"{n}({', '.join(p['raw_assets'])})")
             continue
-        init = []
-        for a in res:
-            if a["name"] == "KOSPI200":
-                init.append(k200.get(p["initial_date"]))
-            else:
-                if a["yahoo"] not in px_cache:
-                    try:
-                        px_cache[a["yahoo"]] = A.yahoo_history(a["yahoo"])
-                    except Exception:
-                        px_cache[a["yahoo"]] = {}
-                init.append(px_cache[a["yahoo"]].get(p["initial_date"]))
-        if any(v is None for v in init):
+        e = build_entry(p, res, k200, px_cache, n, "삼성증권", f"삼성증권 ELS {n}회", f"삼성 {n}회")
+        if e is None:
             skipped.setdefault("최초기준가격 결정일 종가가 없음(아직 안 옴·현지 휴장)", []).append(f"{n}({p['initial_date']})")
             continue
-        names = [a["name"] for a in res]
-        out.append({"id": f"삼성증권 ELS {n}회", "short": f"삼성 {n}회", "no": n, "issuer": "삼성증권",
-                    "assets": names, "underlying": " · ".join(names), "initial": init,
-                    "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
-                    "kind": kind(p),
-                    **p})
+        out.append(e)
     out = sorted(old + out, key=lambda x: (x["initial_date"], int(x["no"])))
     skip = {**keep_skip, **{re.match(r"\d+", x).group(0): k for k, v in skipped.items() for x in v}}
     print(f"상품 {len(out)}종(새로 {len(out) - len(old)}종)")

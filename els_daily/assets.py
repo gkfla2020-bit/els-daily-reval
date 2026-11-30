@@ -33,26 +33,72 @@ KR_STOCK = {
     "HD현대중공업": ("HD현대중공업", "329180.KS"), "에이치디현대중공업": ("HD현대중공업", "329180.KS"),
     "에이치디현대중공업보통주": ("HD현대중공업", "329180.KS"),
 }
+# 미국 주식: 회사 이름(소문자 일부) → 기호
+US_NAME = {"micron": "MU", "tesla": "TSLA", "테슬라": "TSLA", "palantir": "PLTR", "팔란티어": "PLTR", "advanced micro": "AMD",
+           "broadcom": "AVGO", "브로드컴": "AVGO", "nvidia": "NVDA", "엔비디아": "NVDA", "intel": "INTC", "인텔": "INTC",
+           "alphabet": "GOOGL", "apple": "AAPL", "애플": "AAPL", "microsoft": "MSFT", "마이크로소프트": "MSFT", "amazon": "AMZN",
+           "아마존": "AMZN", "meta platforms": "META", "netflix": "NFLX", "coinbase": "COIN", "마이크론": "MU"}
+KR_EXTRA = {"LG에너지솔루션": ("LG에너지솔루션", "373220.KS"), "엘지에너지솔루션": ("LG에너지솔루션", "373220.KS"),
+            "기아": ("기아", "000270.KS"), "NAVER": ("NAVER", "035420.KS"), "네이버": ("NAVER", "035420.KS"),
+            "삼성바이오로직스": ("삼성바이오로직스", "207940.KS"), "한화에어로스페이스": ("한화에어로스페이스", "012450.KS"),
+            "POSCO홀딩스": ("POSCO홀딩스", "005490.KS"), "포스코홀딩스": ("POSCO홀딩스", "005490.KS"), "셀트리온": ("셀트리온", "068270.KS"),
+            "카카오": ("카카오", "035720.KS"), "삼성SDI": ("삼성SDI", "006400.KS"), "LG화학": ("LG화학", "051910.KS")}
 FX = {"USD": "KRW=X", "JPY": "JPYKRW=X", "EUR": "EURKRW=X", "HKD": "HKDKRW=X"}
 VOL_WINDOW, CORR_WINDOW = 60, 120
 
 
 def resolve(raw: str) -> dict | None:
-    """공시 이름 하나 → {name, yahoo, ccy, div}. 모르는 이름이면 None."""
-    s = raw.strip()
-    key = re.sub(r"\s+", "", s).upper().replace("지수", "")
+    """공시 이름 하나 → {name, yahoo, ccy, div, kind}. 모르는 이름이면 None."""
+    s = re.sub(r"\s+", " ", raw.strip())
+    key = re.sub(r"\s+", "", s).upper().replace("지수", "").replace("INDEX", "")
     for k, (name, yh, ccy, div) in INDEX.items():
         if key == k.upper():
             return {"name": name, "yahoo": yh, "ccy": ccy, "div": div, "kind": "index"}
-    m = re.search(r"\(\s*([A-Z][A-Z.]{0,6})\s+U[WNQSA]\s*\)", s)
-    if m:
+    if key in ("EUROSTOXX", "ESTX50", "SX5E"):
+        return resolve("EUROSTOXX50")
+    m = re.search(r"\(\s*(?:Bloomberg\s*Ticker\s*:\s*)?([A-Z][A-Z.]{0,5})(?:\s+U[WNQSA])?\s*\)", s)
+    if m and m.group(1) not in ("ELS", "KRX"):
         t = m.group(1).replace(".", "-")
         return {"name": t, "yahoo": t, "ccy": "USD", "div": 0.0, "kind": "stock"}
-    k2 = re.sub(r"\s+", " ", s)
-    for k, (name, yh) in KR_STOCK.items():
-        if k2 == k or k2.replace(" ", "") == k.replace(" ", ""):
+    low = s.lower()
+    for k, t in US_NAME.items():
+        if k in low:
+            return {"name": t, "yahoo": t, "ccy": "USD", "div": 0.0, "kind": "stock"}
+    if re.fullmatch(r"[A-Z]{2,5}", s.strip()):
+        return {"name": s.strip(), "yahoo": s.strip(), "ccy": "USD", "div": 0.0, "kind": "stock"}
+    k2 = re.sub(r"\s*(보통주|우선주)$", "", s).replace(" ", "")
+    for k, (name, yh) in {**KR_STOCK, **KR_EXTRA}.items():
+        if k2 == re.sub(r"(보통주)$", "", k.replace(" ", "")):
             return {"name": name, "yahoo": yh, "ccy": "KRW", "div": 0.0, "kind": "stock"}
     return None
+
+
+def split_names(raw: str) -> list[str]:
+    """공모개요의 기초자산 칸 → 이름 목록. '/', ',', '및', 줄바꿈으로 나누고, 그래도 안 풀리면 공백으로 나눠 본다."""
+    parts = [x.strip() for x in re.split(r"\s*/\s*|\s*,\s*(?!Inc|INC|Ltd)|\s+및\s+|\s*·\s*", raw) if x.strip()]
+    out = []
+    for x in parts:
+        multi = re.findall(r"[^()]+?\(\s*[A-Z]{1,5}(?:\s+U[WNQSA])?\s*\)", x)
+        if len(multi) > 1:
+            out += [y.strip() for y in multi]
+            continue
+        kr = re.findall(r"\S+\s*보통주", x)
+        if kr and all(resolve(k) for k in kr) and (len(kr) > 1 or resolve(x.replace(kr[0], "").strip() or "-")):
+            rest = x
+            for k in kr:
+                rest = rest.replace(k, " ")
+            out += [k.strip() for k in kr] + [y for y in rest.split() if y.strip()]
+            continue
+        if resolve(x) or " " not in x:
+            out.append(x)
+            continue
+        toks = x.split(" ")
+        if all(resolve(t) for t in toks):
+            out += toks
+            continue
+        m = re.findall(r"[^()]+\([A-Z]{1,5}\)", x)
+        out += [y.strip() for y in m] if m else [x]
+    return out
 
 
 def yahoo_history(sym: str, rng: str = "2y") -> dict[str, float]:

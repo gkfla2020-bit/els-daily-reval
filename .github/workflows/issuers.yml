@@ -1,0 +1,80 @@
+name: 다른 증권사 상품 찾기(DART)
+
+on:
+  schedule:
+    - cron: "0 20 * * *"        # 매일 05:00 KST: 최근 45일 공시에서 새 상품
+  workflow_dispatch:
+    inputs:
+      start: {description: "공시 검색 시작일(비우면 45일 전)", default: ""}
+      end: {description: "공시 검색 종료일(비우면 오늘)", default: ""}
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      issuers: ${{ steps.l.outputs.issuers }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt
+      - id: l
+        env: {TZ: Asia/Seoul}
+        run: |
+          python tools/issuers.py list ${{ inputs.start }} ${{ inputs.end }} | tee list.log
+          echo "issuers=$(grep '^ISSUERS=' list.log | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: filings, path: state/dart_filings.json, retention-days: 2}
+
+  parse:
+    needs: list
+    if: needs.list.outputs.issuers != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        issuer: ${{ fromJSON(needs.list.outputs.issuers) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: filings, path: state}
+      - env: {TZ: Asia/Seoul}
+        run: python tools/issuers.py parse "${{ matrix.issuer }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "out-${{ strategy.job-index }}", path: .out/, retention-days: 2, include-hidden-files: true}
+
+  merge:
+    needs: [list, parse]
+    if: always() && needs.list.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: {group: els-state, cancel-in-progress: false}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: filings, path: state}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "out-*", path: .out, merge-multiple: true}
+      - env: {TZ: Asia/Seoul}
+        run: python tools/issuers.py merge
+      - name: 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/products.json state/skipped_products.json state/dart_filings.json state/parsed_filings.json state/pending_products.json
+          git diff --cached --quiet && exit 0
+          git commit -m "다른 증권사 상품 갱신(DART $(TZ=Asia/Seoul date +%F))"
+          git pull --rebase -q && git push
