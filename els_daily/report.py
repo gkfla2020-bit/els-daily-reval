@@ -597,6 +597,19 @@ def write_summary(history: list[dict], done: list[dict], e: dict, latest: dict) 
            "inputs": {k: e["inputs"][k] for k in ("k200", "vkospi", "ktb3y", "div")},
            "issuers": iss.most_common(), "assets": ast.most_common(12), "series": series,
            "top": [row(i, r) for i, r in top], "near_ki": [row(i, r) for i, r in near]}
+    # 평가 시트 미리보기: 결과 시트 모양 그대로, 여러 상태가 보이게 섞어서 12줄
+    soon = [(i, r) for i, r in live if "평가일 임박" in r.get("flags", []) and (i, r) not in top][:2]
+    red = [(i, r) for i, r in P.items() if r["state"].get("redeemed")][-2:]
+    pick, seen = [], set()
+    for i, r in top[:5] + near[:3] + soon + red:
+        if i not in seen:
+            seen.add(i)
+            pick.append((i, r))
+    out["sheet"] = [{"id": r.get("short") or sp.get(i, {}).get("short", i), "issuer": sp.get(i, {}).get("issuer", ""),
+                     "assets": sp.get(i, {}).get("assets", []), "value": r.get("value"), "prev": r.get("prev_value"),
+                     "change": r.get("change"), "underlying": r.get("underlying"), "vol": r.get("vol"), "rate": r.get("rate"),
+                     "time": r.get("time"), "unexplained": r.get("unexplained"), "se": r.get("se"),
+                     "flags": r.get("flags", [r.get("status", "")])} for i, r in pick]
     (DOCS / "summary.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
