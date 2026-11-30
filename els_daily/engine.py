@@ -8,7 +8,7 @@ els.py(ELS 헤지 프로젝트 원본)와의 관계:
 속도를 위한 경로 통계 캐시(PathStats):
 - 경로는 S_i(t) = S_i(0) × G_i(t)이고 G는 시장(금리·배당·변동성·상관)과 난수에만 달려 있다.
 - 지급액은 평가일의 worst = min_i S_i(t_k), 낙인 판정 min_t min_i S_i(t) = min_i S_i(0)·min_t G_i(t), 만기 worst만 본다.
-- 그래서 G_i의 평가일 값·경로 최솟값·만기 값만 저장하면, 기초자산 수준만 바꾼 재평가(delta·gamma·cross gamma, 기초자산 효과)는
+- 그래서 G_i의 평가일 값·경로 최솟값·만기 값만 기초자산별로 저장하면, 기초자산 수준만 바꾼 재평가(delta·gamma·cross gamma, 기초자산 효과)는
   경로를 다시 만들지 않고 곧바로 계산된다. 양수 곱셈은 부동소수 반올림에서도 순서를 지키므로 값은 전체 경로로 계산한 것과 비트 단위로 같다.
 """
 from __future__ import annotations
@@ -76,20 +76,23 @@ def _shocks(m: Mkt, z: np.ndarray) -> list:
     return [sum(L[i, j] * z[..., j] for j in range(i + 1)) for i in range(m.n)]
 
 
+def _drift(m: Mkt, i: int) -> float:
+    """연 드리프트(위험중립, 원화 지급). 해외 자산은 rf − q − 퀀토, 국내는 r − q − 퀀토(els.py와 같은 식)."""
+    if m.rf:
+        qa = m.quanto[i] if m.quanto else 0.0
+        return m.rf[i] - m.q[i] - qa
+    return m.r - m.q[i] - (m.quanto[i] if m.quanto else 0.0)
+
+
 def _growth(m: Mkt, e: np.ndarray, i: int, dt: float) -> np.ndarray:
     """G_i(t) = exp(누적 로그수익률). els.simulate와 같은 식(perf0 = 1)."""
-    if m.n == 1:
-        q = m.adj()[0]
-        drift = (m.r - m.q[0] - q - 0.5 * m.vol[0] ** 2) * dt
-        return 1.0 * np.exp(np.cumsum(drift + m.vol[0] * np.sqrt(dt) * e, axis=1))
-    a = m.adj()
-    drift = (m.r - m.q[i] - a[i] - 0.5 * m.vol[i] ** 2) * dt
+    drift = (_drift(m, i) - 0.5 * m.vol[i] ** 2) * dt
     return 1.0 * np.exp(np.cumsum(drift + m.vol[i] * np.sqrt(dt) * e, axis=1))
 
 
 def simulate(perf0, m: Mkt, z: np.ndarray, dt: float) -> np.ndarray:
     """현재 비율 perf0에서 시작한 경로 (n_paths, n_steps, n). 점검(해석해 대조·상관)에 쓴다."""
-    if m.n == 2:
+    if m.n == 2 and not m.rf:
         return els.simulate(perf0, m.as_els(), z, dt)
     es = _shocks(m, z)
     out = np.empty(z.shape[:2] + (m.n,), dtype=np.float64)
@@ -105,24 +108,42 @@ class PathStats:
     gfin: np.ndarray           # (n_paths, n) 만기 G
 
 
-def path_stats(t: Terms, m: Mkt, elapsed: int, z: np.ndarray) -> PathStats:
-    """z는 이미 elapsed만큼 잘린 난수."""
+def _asset_key(m: Mkt, i: int) -> tuple:
+    """기초자산 i의 G_i를 결정하는 값: 드리프트, 변동성, 상관(충격을 만드는 행렬)."""
+    shock = (m.rho,) if m.n == 2 else (m.corr if m.n >= 3 else ())
+    return (i, m.n, _drift(m, i), m.vol[i], shock)
+
+
+def _shock(m: Mkt, z: np.ndarray, i: int) -> np.ndarray:
+    """기초자산 i의 충격만 만든다(_shocks와 같은 식)."""
+    if m.n == 1 or i == 0 and m.n == 2:
+        return z[..., 0]
+    if m.n == 2:
+        return m.rho * z[..., 0] + np.sqrt(1 - m.rho ** 2) * z[..., 1]
+    L = np.linalg.cholesky(np.array(m.corr, dtype=np.float64))
+    return sum(L[i, j] * z[..., j] for j in range(i + 1))
+
+
+def _asset_stats(t: Terms, m: Mkt, i: int, elapsed: int, z: np.ndarray) -> tuple:
+    """G_i의 평가일 값·최솟값·만기 값. exp는 단조 증가라 min_t exp(c_t) = exp(min_t c_t):
+    누적합(로그)에서 필요한 열만 exp를 취해, 전체 경로를 만든 것과 같은 값을 적은 계산으로 얻는다."""
     dt = 1 / t.steps_per_year
     rem = t.n_steps - elapsed
-    zz = z[:, :rem, :]
-    es = _shocks(m, zz)
-    cols = [s - elapsed - 1 for s in t.obs_steps if s > elapsed]
-    obs = {s: np.empty((zz.shape[0], m.n)) for s in t.obs_steps if s > elapsed}
-    gmin = np.empty((zz.shape[0], m.n))
-    gfin = np.empty((zz.shape[0], m.n))
-    for i, e in enumerate(es):
-        g = _growth(m, e, i, dt)
-        for s, j in zip(obs, cols):
-            obs[s][:, i] = g[:, j]
-        gmin[:, i] = g.min(axis=1)
-        gfin[:, i] = g[:, -1]
-        del g
-    return PathStats(obs, gmin, gfin)
+    e = _shock(m, z[:, :rem, :], i)
+    drift = (_drift(m, i) - 0.5 * m.vol[i] ** 2) * dt
+    c = np.cumsum(drift + m.vol[i] * np.sqrt(dt) * e, axis=1)
+    obs = {s: np.exp(c[:, s - elapsed - 1]) for s in t.obs_steps if s > elapsed}
+    return obs, np.exp(c.min(axis=1)), np.exp(c[:, -1])
+
+
+def _assemble(parts: list) -> PathStats:
+    obs = {s: np.stack([p[0][s] for p in parts], axis=1) for s in parts[0][0]}
+    return PathStats(obs, np.stack([p[1] for p in parts], axis=1), np.stack([p[2] for p in parts], axis=1))
+
+
+def path_stats(t: Terms, m: Mkt, elapsed: int, z: np.ndarray) -> PathStats:
+    """z는 이미 elapsed만큼 잘린 난수."""
+    return _assemble([_asset_stats(t, m, i, elapsed, z) for i in range(m.n)])
 
 
 def pv_from_stats(t: Terms, r: float, st: PathStats, perf0, elapsed: int, ki_hit: bool):
@@ -168,17 +189,21 @@ def price(t: Terms, m: Mkt, perf0, elapsed: int, ki_hit: bool, z: np.ndarray) ->
 
 
 class Pricer:
-    """상품 하나를 여러 번 재평가할 때 (시장, 경과일)별 경로 통계를 한 번만 만든다. z_abs는 결정일 기준 전체 난수."""
+    """상품 하나를 여러 번 재평가할 때 경로 통계를 기초자산 단위로 한 번만 만든다. z_abs는 결정일 기준 전체 난수.
+    예: vega_i는 기초자산 i의 경로만 다시 만들고, 해외 자산 상품의 원화 rho는 할인만 바뀌어 경로를 다시 만들지 않는다."""
 
     def __init__(self, t: Terms, z_abs: np.ndarray):
         self.t, self.z, self.cache, self.sims = t, z_abs, {}, 0
 
     def stats(self, m: Mkt, elapsed: int) -> PathStats:
-        key = (m, elapsed)
-        if key not in self.cache:
-            self.cache[key] = path_stats(self.t, m, elapsed, self.z[:, elapsed:, :])
-            self.sims += 1
-        return self.cache[key]
+        parts = []
+        for i in range(m.n):
+            key = (_asset_key(m, i), elapsed)
+            if key not in self.cache:
+                self.cache[key] = _asset_stats(self.t, m, i, elapsed, self.z[:, elapsed:, :])
+                self.sims += 1
+            parts.append(self.cache[key])
+        return _assemble(parts)
 
     def price(self, m: Mkt, perf0, elapsed: int, ki_hit: bool) -> tuple[float, float]:
         return _summ(pv_from_stats(self.t, m.r, self.stats(m, elapsed), perf0, elapsed, ki_hit)[0])

@@ -284,10 +284,12 @@ def checks(e: dict, mh: data.MarketHistory, x0: Inputs, x1: Inputs, products, ca
         f"변동성 {min(vols):.1f}~{max(vols):.1f}, 국고3년 {x1.ktb3y:.3f}%, 상관 {min(x1.corr.values(), default=0):.2f}~{max(x1.corr.values(), default=0):.2f}",
         rng_ok, "새로 추가")
     moves = {"코스피200": x1.k200 / x0.k200 - 1, **{k: x1.ext[k]["spot"] / x0.ext[k]["spot"] - 1 for k in x1.ext if k in x0.ext}}
-    big = {k: v for k, v in moves.items() if abs(v) > 0.10}
+    lim_of = lambda k: 0.20 if (mh.ext_meta.get(k) or {}).get("kind") == "stock" else 0.10  # noqa: E731
+    big = {k: v for k, v in moves.items() if abs(v) > lim_of(k)}
     dv, dr = x1.vkospi - x0.vkospi, (x1.ktb3y - x0.ktb3y) * 100
-    chk(4, "하루 변동 한도(이상치)", "|기초자산| ≤ 10%, |VKOSPI| ≤ 20pt, |국고3년| ≤ 30bp (넘으면 사람이 확인)",
-        f"코스피200 {moves['코스피200']:+.2%} · 최대 |변동| {max(abs(v) for v in moves.values()):.2%} / {dv:+.2f}pt / {dr:+.1f}bp"
+    chk(4, "하루 변동 한도(이상치)", "|지수| ≤ 10%, |개별 주식| ≤ 20%, |VKOSPI| ≤ 20pt, |국고3년| ≤ 30bp (넘으면 사람이 확인)",
+        f"코스피200 {moves['코스피200']:+.2%} · 지수 최대 |변동| {max(abs(v) for k, v in moves.items() if lim_of(k) == 0.10):.2%}"
+        f" · 주식 최대 {max([abs(v) for k, v in moves.items() if lim_of(k) == 0.20] or [0]):.2%} / {dv:+.2f}pt / {dr:+.1f}bp"
         + (f" (넘음: {', '.join(f'{k} {v:+.1%}' for k, v in big.items())})" if big else ""),
         not big and abs(dv) <= 20 and abs(dr) <= 30, "새로 추가")
     cv = q["코스피200 (교차 확인)"]["value"]

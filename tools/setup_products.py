@@ -102,6 +102,16 @@ def parse(t: str) -> dict:
     return p
 
 
+def kind(p: dict) -> str:
+    """만기와 조기상환 평가 간격(첫 평가일까지 개월 수)을 날짜에서 계산."""
+    a = date.fromisoformat(p["initial_date"])
+    b = date.fromisoformat(p["obs_dates"][0])
+    f = date.fromisoformat(p["final_date"])
+    months = round((b.year - a.year) * 12 + b.month - a.month + (b.day - a.day) / 30)
+    yrs = round(((f.year - a.year) * 12 + f.month - a.month) / 12, 1)
+    return f"{yrs:g}년 만기 · {months}개월마다 조기상환 평가, " + (f"낙인 {p['ki']:.0%}" if p["ki"] else "낙인 없음")
+
+
 def main(nos: list[str]) -> None:
     STATE.mkdir(exist_ok=True)
     idx = STATE / "dart_index.json"
@@ -151,13 +161,11 @@ def main(nos: list[str]) -> None:
         if any(v is None for v in init):
             skipped.setdefault("최초기준가격 결정일 종가가 없음(아직 안 옴·현지 휴장)", []).append(f"{n}({p['initial_date']})")
             continue
-        n_obs = len(p["obs_dates"])
-        months = round(36 / (n_obs + 1))
         names = [a["name"] for a in res]
         out.append({"id": f"삼성증권 ELS {n}회", "short": f"삼성 {n}회", "no": n, "issuer": "삼성증권",
                     "assets": names, "underlying": " · ".join(names), "initial": init,
                     "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
-                    "kind": f"{months}개월마다 조기상환 평가, " + (f"낙인 {p['ki']:.0%}" if p["ki"] else "낙인 없음"),
+                    "kind": kind(p),
                     **p})
     print(f"상품 {len(out)}종 만듦")
     for k, v in skipped.items():
