@@ -48,6 +48,23 @@ def _round(o, nd=6):
     return o
 
 
+DERIVED = ("greeks_raw", "terms", "initial_date", "short", "assets", "sims")   # products.json에서 다시 만들 수 있는 값
+
+
+def slim(r: dict) -> dict:
+    """지난 날짜 기록은 상품 조건에서 다시 만들 수 있는 값과 그릭스 세부를 빼고 남긴다(상품 수천 개 × 날짜)."""
+    out = {k: v for k, v in r.items() if k not in DERIVED}
+    if "greeks" in out:
+        out["greeks"] = {k: v for k, v in out["greeks"].items() if k != "by_asset"}
+    if "predict" in out:
+        out["predict"] = {"total": out["predict"]["total"]}
+    return out
+
+
+def slim_entry(x: dict, keep_full: bool) -> dict:
+    return x if keep_full else {**x, "products": {k: slim(r) for k, r in x.get("products", {}).items()}}
+
+
 def save_history(h: list[dict], only: set | None = None) -> None:
     """날짜마다 파일 하나(state/history/YYYY-MM-DD.json). 전일 그릭스 원값(greeks_raw)은 마지막 기록에만 남긴다."""
     HIST_DIR.mkdir(parents=True, exist_ok=True)
@@ -61,7 +78,7 @@ def save_history(h: list[dict], only: set | None = None) -> None:
         if only is not None and x["date"] not in only and x["date"] != last:
             continue
         if x["date"] != last:
-            x = {**x, "products": {k: {kk: vv for kk, vv in r.items() if kk != "greeks_raw"} for k, r in x.get("products", {}).items()}}
+            x = {**x, "products": {k: slim(r) for k, r in x.get("products", {}).items()}}
         (HIST_DIR / f"{x['date']}.json").write_text(json.dumps(_round(x), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if OLD_HISTORY.exists():
         OLD_HISTORY.unlink()
@@ -387,7 +404,7 @@ def checks(e: dict, mh: data.MarketHistory, x0: Inputs, x1: Inputs, products, ca
 def setup():
     cal = model.krx_calendar()
     products = model.load_products(cal)
-    n_max = max(p.terms.n_steps for p in products)
+    n_max = model.STEPS
     z = model.normals(n_max, model.SEED)
     z_alt = model.normals(n_max, model.SEED_ALT)
     G["z"], G["z_alt"] = z, z_alt
@@ -422,6 +439,7 @@ def main() -> int:
     global WORKERS
     ap = argparse.ArgumentParser()
     ap.add_argument("--backfill", nargs=2, metavar=("START", "END"))
+    ap.add_argument("--chunk", action="store_true", help="--backfill 구간만 계산해 state/history/에 그 날짜 파일만 쓴다(Actions 병렬용, 화면은 안 만듦)")
     ap.add_argument("--workers", type=int, default=1, help="상품별 병렬 실행 프로세스 수")
     ap.add_argument("--where", default="GitHub Actions" if os.environ.get("GITHUB_ACTIONS") else "로컬")
     a = ap.parse_args()
@@ -437,7 +455,7 @@ def main() -> int:
             if cal.isBusinessDay(d):
                 days.append(model.iso(d))
             d += 1
-        history = [h for h in history if h["date"] < days[0]]
+        history = [] if a.chunk else [h for h in history if h["date"] < days[0]]
         for day in days:
             prev = next((h for h in reversed(history) if h["date"] < day and h["status"] == "완료"), None)
             e = revalue(day, mh, prev, cal, products, "과거 데이터 재계산", True)
@@ -446,6 +464,12 @@ def main() -> int:
             if prev:                                     # 메모리: 전일 그릭스 원값은 다음 날만 필요
                 for r in prev.get("products", {}).values():
                     r.pop("greeks_raw", None)
+        if a.chunk:
+            HIST_DIR.mkdir(parents=True, exist_ok=True)
+            for x in history:
+                (HIST_DIR / f"{x['date']}.json").write_text(json.dumps(_round(slim_entry(x, x is history[-1])), ensure_ascii=False,
+                                                                   separators=(",", ":")), encoding="utf-8")
+            return 0
         save_history(history)
         report.write_all(history, cal, rewrite_all=True)
         return 0

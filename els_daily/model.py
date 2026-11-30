@@ -22,6 +22,7 @@ SEED = 20261110            # ELS 헤지 프로젝트 노트북과 같은 시드
 SEED_ALT = 20261111        # '다른 난수였다면' 비교용
 SEED_3RD = 20261112        # 기초자산 3개 상품의 세 번째 축
 N_PAIRS = 10000            # antithetic 10,000쌍 = 경로 20,000개 (표준오차 ≤ 0.5 기준을 맞추려고 10,000에서 늘림)
+STEPS = 1008              # 난수 배열 길이(4년 = 1,008영업일)를 고정: 상품이 늘거나 줄어도 같은 날짜에 같은 충격(재현성)
 NEAR_KI = 0.10             # 가장 많이 빠진 기초자산이 낙인보다 10%p 안쪽이면 '낙인 근접'
 
 
@@ -106,7 +107,11 @@ class Product:
 
 def load_products(cal: ql.Calendar) -> list[Product]:
     specs = json.loads((STATE / "products.json").read_text(encoding="utf-8"))["products"]
-    return [Product.build(s, cal) for s in specs]
+    ps = [Product.build(s, cal) for s in specs]
+    long = [p.id for p in ps if p.terms.n_steps > STEPS]
+    if long:
+        print(f"만기가 {STEPS}영업일을 넘어 제외: {', '.join(long)}")
+    return [p for p in ps if p.terms.n_steps <= STEPS]
 
 
 # ── 시장 입력 ───────────────────────────────────────────────────────────────────

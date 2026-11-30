@@ -56,8 +56,19 @@ def SPECS() -> dict:
 KEEP_XLSX = 20          # 날짜별 엑셀은 최근 20영업일만 둔다(기록 JSON은 전부 남김)
 
 
+def fill(pid: str, r: dict) -> dict:
+    """지난 기록(slim)에 빠진 표시용 값을 상품 조건에서 채운다."""
+    if "short" in r and "terms" in r:
+        return r
+    s = SPECS().get(pid, {})
+    b = "-".join(f"{x * 100:.0f}" for x in (s.get("strikes", []) + [s.get("final_strike", 0)]))
+    return {**r, "short": r.get("short") or s.get("short", pid), "assets": r.get("assets") or s.get("assets", ["KOSPI200"]),
+            "initial_date": r.get("initial_date") or s.get("initial_date"),
+            "terms": r.get("terms") or f"{' · '.join(s.get('assets', []))} | {s.get('kind', '')} · 상환 조건 {b} · 연 {s.get('annual', '')}"}
+
+
 def tables(e: dict, history: list[dict]) -> dict[str, dict]:
-    P = e.get("products", {})
+    P = {i: fill(i, r) for i, r in e.get("products", {}).items()}
     specs = {s["id"]: s for s in json.loads((model.STATE / "products.json").read_text(encoding="utf-8"))["products"]}
     T = {}
     T["결과"] = dict(

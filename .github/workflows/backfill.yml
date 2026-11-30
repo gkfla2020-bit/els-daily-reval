@@ -1,0 +1,78 @@
+name: 과거 재계산(병렬)
+
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: "시작일", default: "2026-06-12"}
+      end: {description: "종료일", default: "2026-11-27"}
+      jobs: {description: "작업 수", default: "20"}
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.c.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt
+      - id: c
+        run: echo "chunks=$(python tools/chunks.py ${{ inputs.start }} ${{ inputs.end }} ${{ inputs.jobs }})" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt
+      - env: {TZ: Asia/Seoul}
+        run: |
+          rm -rf state/history
+          python run_daily.py --backfill ${{ matrix.chunk.start }} ${{ matrix.chunk.end }} --chunk --workers 4
+      - uses: actions/upload-artifact@v4
+        with: {name: "hist-${{ matrix.chunk.start }}", path: state/history/, retention-days: 3}
+
+  merge:
+    needs: run
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    concurrency: {group: els-state, cancel-in-progress: false}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: rm -rf state/history && mkdir -p state/history
+      - uses: actions/download-artifact@v4
+        with: {pattern: "hist-*", path: state/history, merge-multiple: true}
+      - name: 기록 정리·화면 만들기
+        env: {TZ: Asia/Seoul}
+        run: |
+          ls state/history | wc -l
+          python - <<'PY'
+          import run_daily as rd
+          from els_daily import report
+          cal, _ = rd.setup()
+          h = rd.load_history()
+          rd.save_history(h)
+          report.write_all(rd.load_history(), cal, rewrite_all=True)
+          PY
+      - name: 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A state/history docs
+          git commit -m "과거 재계산 ${{ inputs.start }} ~ ${{ inputs.end }} (상품 $(python -c "import json;print(len(json.load(open('state/products.json'))['products']))")종)"
+          git pull --rebase -q && git push
