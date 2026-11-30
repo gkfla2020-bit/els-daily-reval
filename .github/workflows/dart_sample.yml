@@ -1,0 +1,31 @@
+name: 공시 원문 받기(개발용)
+
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: "시작일", default: "2026-06-01"}
+      end: {description: "종료일", default: "2026-07-31"}
+      per: {description: "증권사별 서류 수", default: "3"}
+
+permissions:
+  contents: read
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python tools/dart_sample.py ${{ inputs.start }} ${{ inputs.end }} ${{ inputs.per }}
+        env:
+          TZ: Asia/Seoul
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dart-cache
+          path: .cache/
+          retention-days: 3
