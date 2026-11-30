@@ -71,10 +71,10 @@ def krx_index_history(key: str, start: date, end: date) -> list[dict]:
 def ecos_ktb3y_history(start: date, end: date) -> list[tuple[str, float]]:
     """국고채 3년 일별(연 %). 공개 sample 키는 한 번에 10행이라 나눠 받는다."""
     s, e = start.strftime("%Y%m%d"), end.strftime("%Y%m%d")
-    total = int(json.loads(_get(ECOS_URL.format(a=1, b=1, start=s, end=e)))["StatisticSearch"]["list_total_count"])
+    total = int(json.loads(_get(ECOS_URL.format(a=1, b=1, start=s, end=e), tries=6))["StatisticSearch"]["list_total_count"])
     rows = []
     for a in range(1, total + 1, 10):
-        rows += json.loads(_get(ECOS_URL.format(a=a, b=min(a + 9, total), start=s, end=e)))["StatisticSearch"]["row"]
+        rows += json.loads(_get(ECOS_URL.format(a=a, b=min(a + 9, total), start=s, end=e), tries=6))["StatisticSearch"]["row"]
     f = lambda x: f"{x[:4]}-{x[4:6]}-{x[6:]}"  # noqa: E731
     return sorted((f(r["TIME"]), float(r["DATA_VALUE"])) for r in rows)
 

@@ -3,7 +3,7 @@
  "run_at": "2026-11-30 15:24:15 KST",
  "where": "과거 데이터 재계산",
  "pass_count": 9,
- "days": 109,
+ "days": 115,
  "first_day": "2026-06-12",
  "live_days": 0,
  "inputs": {
@@ -36911,11 +36911,11 @@
   "near": 39
  },
  "metrics": {
-  "r2": 0.9789,
+  "r2": 0.9795,
   "resid_max": 0.0,
-  "n_pass": 974,
-  "n_chk": 981,
-  "crn_cut": 0.148,
+  "n_pass": 1028,
+  "n_chk": 1035,
+  "crn_cut": 0.147,
   "tests": 10
  }
 }
