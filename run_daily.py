@@ -120,6 +120,29 @@ def inputs_on(mh: data.MarketHistory, d: str) -> Inputs | None:
     return Inputs(k200=k["close"], vkospi=v["close"], div=k["div"], ktb3y=r, ext=ext, corr=corr)
 
 
+def replay_state(p: model.Product, mh: data.MarketHistory, cal: ql.Calendar, upto: str) -> dict:
+    """나중에 추가된 상품: 최초기준가격 결정일 다음 날부터 upto까지 실제 종가로 낙인·조기상환 상태를 다시 따라간다."""
+    st = {"ki_hit": False, "worst_min": 1.0, "worst_min_day": p.initial_date, "redeemed": None, "replayed_to": upto}
+    d = cal.advance(model.qd(p.initial_date), 1, ql.Days)
+    while d <= model.qd(upto) and not st["redeemed"]:
+        ds = model.iso(d)
+        sp = []
+        for nm in p.assets:
+            v = mh.k200.get(ds, {}).get("close") if nm == "KOSPI200" else assets.asof(mh.px.get(nm, {}), ds)[1]
+            sp.append(v)
+        if all(v is not None for v in sp):
+            w = min(v / i0 for v, i0 in zip(sp, p.initial))
+            if w < st["worst_min"]:
+                st["worst_min"], st["worst_min_day"] = w, ds
+            st["ki_hit"] = st["ki_hit"] or (p.ki is not None and w < p.ki - 1e-12)
+            if ds in p.obs_dates:
+                k = p.obs_dates.index(ds)
+                if w >= p.terms.barriers[k] - 1e-12:
+                    st["redeemed"] = {"date": ds, "k": k, "amount": p.terms.amounts[k]}
+        d += 1
+    return st
+
+
 def inputs_from(d: dict) -> Inputs:
     return Inputs(**d)
 
@@ -209,14 +232,21 @@ def revalue(day: str, mh: data.MarketHistory, prev: dict | None, cal: ql.Calenda
             continue
         pp = (prev or {}).get("products", {}).get(p.id)
         started_today = pp is None
-        st0 = pp["state"] if pp else {"ki_hit": False, "worst_min": 1.0, "worst_min_day": p.initial_date, "redeemed": None}
         p_prev_date = prev_date if pp else max(prev_date, p.initial_date)
+        if pp:
+            st0 = pp["state"]
+        elif p_prev_date > p.initial_date:                  # 결정일보다 늦게 목록에 들어온 상품
+            st0 = replay_state(p, mh, cal, p_prev_date)
+        else:
+            st0 = {"ki_hit": False, "worst_min": 1.0, "worst_min_day": p.initial_date, "redeemed": None}
         x0p = x0 if pp or p_prev_date == prev_date else inputs_on(mh, p_prev_date)
         e0, e1 = model.bdays(cal, p.initial_date, p_prev_date), model.bdays(cal, p.initial_date, day)
         pf = model.perf(p, x1)
         w = min(pf)
         st1 = {"ki_hit": st0["ki_hit"] or (p.ki is not None and w < p.ki - 1e-12), "worst_min": min(st0["worst_min"], w),
                "worst_min_day": day if w < st0["worst_min"] else st0["worst_min_day"], "redeemed": st0["redeemed"]}
+        if st0["redeemed"]:                                 # 상환된 상품은 상태를 더 바꾸지 않는다
+            st1 = {k: v for k, v in st0.items() if k != "replayed_to"}
         nxt = [(d, b) for d, b in zip(p.obs_dates, p.terms.barriers) if d > day]
         row = {"state": st1, "perf": list(pf), "worst": w, "elapsed": e1, "terms": p.describe(), "initial_date": p.initial_date,
                "short": p.short, "assets": list(p.assets),

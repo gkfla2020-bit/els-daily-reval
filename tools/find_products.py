@@ -4,6 +4,7 @@
 각 서류의 'Ⅱ. 증권의 주요 권리내용'마다 상품 번호를 모은다(기초자산 판별은 setup_products.py).
 
 사용법: python tools/find_products.py 2026-06-01 2026-11-25
+       python tools/find_products.py              # 최근 45일(매일 자동 실행)
 """
 from __future__ import annotations
 
@@ -87,4 +88,8 @@ def main(start: str, end: str) -> None:
     print(f"상품 {len(idx)}개 → {OUT.relative_to(ROOT)}")
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    if len(sys.argv) >= 3:
+        main(sys.argv[1], sys.argv[2])
+    else:
+        today = data.now_kst().date()
+        main((today - timedelta(days=45)).isoformat(), today.isoformat())

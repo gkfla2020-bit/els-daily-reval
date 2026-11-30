@@ -112,17 +112,29 @@ def kind(p: dict) -> str:
     return f"{yrs:g}년 만기 · {months}개월마다 조기상환 평가, " + (f"낙인 {p['ki']:.0%}" if p["ki"] else "낙인 없음")
 
 
+PERMANENT = ("공시에서 조건을 읽지 못함", "시세를 받을 수 없는 기초자산·4개 이상")
+
+
 def main(nos: list[str]) -> None:
     STATE.mkdir(exist_ok=True)
     idx = STATE / "dart_index.json"
     if idx.exists():
         RCP.update({k: v for k, v in json.loads(idx.read_text(encoding="utf-8")).items() if not k.startswith("_")})
-    nos = nos or sorted(RCP)
+    # 이미 만든 상품과 '구조가 달라 못 넣는' 상품은 다시 읽지 않는다(매일 자동 실행이 새 상품만 보도록)
+    prod_f, skip_f = STATE / "products.json", STATE / "skipped_products.json"
+    old = json.loads(prod_f.read_text(encoding="utf-8"))["products"] if prod_f.exists() and not nos else []
+    old_skip = json.loads(skip_f.read_text(encoding="utf-8")) if skip_f.exists() and not nos else {}
+    if old_skip and not all(isinstance(v, str) for v in old_skip.values()):      # 예전 형식 {이유: [번호(...)]}
+        old_skip = {re.match(r"\d+", x).group(0): k for k, v in old_skip.items() for x in v}
+    keep_skip = {n: r for n, r in old_skip.items() if r in PERMANENT}
+    have = {x["no"] for x in old}
+    nos = nos or sorted(n for n in RCP if n not in have and n not in keep_skip)
+    print(f"기존 상품 {len(old)}종, 다시 안 읽는 제외 {len(keep_skip)}종, 이번에 읽을 상품 {len(nos)}종")
     hol = {str(y): data.krx_holidays(y) for y in (2026, 2027, 2028)}
     (STATE / "krx_holidays.json").write_text(json.dumps(hol, ensure_ascii=False, indent=1), encoding="utf-8")
     k200 = {r["date"]: r["close"] for r in data.krx_index_history("k200", date(2026, 5, 1), date.today())}
     found = {}
-    for rcp in sorted(set(RCP[n] for n in nos)):
+    for rcp in sorted(set(RCP[n] for n in nos if n in RCP)):
         for sec in sections(rcp):
             if len(found) and all(n in found for n in nos):
                 break
@@ -167,12 +179,14 @@ def main(nos: list[str]) -> None:
                     "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
                     "kind": kind(p),
                     **p})
-    print(f"상품 {len(out)}종 만듦")
+    out = sorted(old + out, key=lambda x: (x["initial_date"], int(x["no"])))
+    skip = {**keep_skip, **{re.match(r"\d+", x).group(0): k for k, v in skipped.items() for x in v}}
+    print(f"상품 {len(out)}종(새로 {len(out) - len(old)}종)")
     for k, v in skipped.items():
         print(f"제외 {len(v)}종 - {k}: {', '.join(v[:12])}{' …' if len(v) > 12 else ''}")
-    (STATE / "skipped_products.json").write_text(json.dumps(skipped, ensure_ascii=False, indent=1), encoding="utf-8")
-    (STATE / "products.json").write_text(json.dumps({"note": "조건은 DART 공시 원문 그대로, 최초기준가격은 결정일 실제 종가",
-                                                     "products": out}, ensure_ascii=False, indent=1), encoding="utf-8")
+    skip_f.write_text(json.dumps(dict(sorted(skip.items())), ensure_ascii=False, indent=1), encoding="utf-8")
+    prod_f.write_text(json.dumps({"note": "조건은 DART 공시 원문 그대로, 최초기준가격은 결정일 실제 종가",
+                                  "products": out}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

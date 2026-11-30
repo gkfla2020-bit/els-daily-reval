@@ -107,3 +107,25 @@ def test_common_numbers_reduce_noise():
         same.append(model.value(pz, P, X1, 101, False)[0] - v0)
         indep.append(model.value(pz2, P, X1, 101, False)[0] - v0)
     assert np.std(same) < 0.5 * np.std(indep)
+
+
+def test_replay_matches_recorded_states():
+    """나중에 추가된 상품의 상태 복원(replay_state) = 날짜별로 이어 붙인 기록의 낙인·조기상환."""
+    import run_daily as rd
+    h = [x for x in rd.load_history() if x["status"] == "완료"]
+    if len(h) < 30:
+        return
+    last = h[-1]
+    mh = rd.data.MarketHistory.__new__(rd.data.MarketHistory)
+    mh.k200 = {x["date"]: {"close": x["inputs"]["k200"]} for x in h}
+    mh.px = {}
+    for x in h:
+        for nm, a in x["inputs"].get("ext", {}).items():
+            mh.px.setdefault(nm, {})[a["asof"]] = a["spot"]
+    for p in PRODUCTS[:60]:
+        r = last["products"].get(p.id)
+        if not r or p.initial_date < h[0]["date"]:
+            continue
+        st = rd.replay_state(p, mh, CAL, last["date"])
+        assert st["ki_hit"] == r["state"]["ki_hit"]
+        assert (st["redeemed"] or {}).get("date") == (r["state"]["redeemed"] or {}).get("date")
