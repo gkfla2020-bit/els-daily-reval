@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: els-daily
+  group: els-state
   cancel-in-progress: false
 
 jobs:
@@ -43,7 +43,7 @@ jobs:
           git add -u state
           if git diff --cached --quiet; then echo "바뀐 것 없음(휴장일 등)"; exit 0; fi
           git commit -m "재평가 $(TZ=Asia/Seoul date +%F)"
-          git push
+          git pull --rebase -q && git push
       - name: 실패 표시
         if: steps.run.outputs.code != '0'
         run: |
