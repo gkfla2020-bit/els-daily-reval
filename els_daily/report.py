@@ -17,7 +17,7 @@ DOCS = model.ROOT / "docs"
 REPO_URL = "https://github.com/gkfla2020-bit/els-daily-reval"
 
 ASSUMPTIONS = [
-    ("상품", "삼성증권이 2026년 공모한 ELS 가운데 기초자산(국내외 지수·주식 1~3개)을 시세로 받을 수 있는 상품 전부(DART에서 찾은 목록, tools/find_products.py). 조건(평가일·상환 조건·상환금액·낙인)은 DART 일괄신고추가서류 원문 그대로이고, 최초기준가격은 결정일 실제 종가다. '상품' 시트에 공시 주소가 있다."),
+    ("상품", "증권사들이 2026년 공모한 ELS 가운데 기초자산(국내외 지수·주식 1~3개)을 시세로 받을 수 있는 상품 전부(DART에서 찾은 목록, tools/find_products.py). 조건(평가일·상환 조건·상환금액·낙인)은 DART 일괄신고추가서류 원문 그대로이고, 최초기준가격은 결정일 실제 종가다. '상품' 시트에 공시 주소가 있다."),
     ("모형", "위험중립 기하 브라운 운동, 하루 1단계(연 252단계), 경로 20,000개(antithetic 10,000쌍). 경로 생성과 난수는 ELS 헤지 프로젝트(quantlib-st-portfolio, notebooks/els.py)와 같고, 지급 구조만 공시 조건을 그대로 넣을 수 있게 넓혔다(els_daily/engine.py)."),
     ("낙인", "기초자산이 매일 종가로 낙인 수준 아래로 내려간 적이 있으면 낙인 발생. 상태는 날짜별 기록에 이어 붙인다. 낙인이 없는 상품은 만기 조건 미달이면 곧바로 손실 구간이다."),
     ("달력", "한국거래소가 발표한 휴장일(2026~2028)로 영업일을 센다. 최초기준가격 결정일 후 지난 영업일 수로 평가 시점을 정한다."),
@@ -44,6 +44,18 @@ def _f(x, nd=2, sign=False):
 
 
 # ── 표 데이터(엑셀·웹 공통) ─────────────────────────────────────────────────────
+_SPECS: dict = {}
+
+
+def SPECS() -> dict:
+    if not _SPECS:
+        _SPECS.update({x["id"]: x for x in json.loads((model.STATE / "products.json").read_text(encoding="utf-8"))["products"]})
+    return _SPECS
+
+
+KEEP_XLSX = 20          # 날짜별 엑셀은 최근 20영업일만 둔다(기록 JSON은 전부 남김)
+
+
 def tables(e: dict, history: list[dict]) -> dict[str, dict]:
     P = e.get("products", {})
     specs = {s["id"]: s for s in json.loads((model.STATE / "products.json").read_text(encoding="utf-8"))["products"]}
@@ -110,15 +122,32 @@ def tables(e: dict, history: list[dict]) -> dict[str, dict]:
                        note="어제와 오늘을 다른 난수로 평가하면 변동에 표준오차 크기의 잡음이 섞인다. 같은 난수를 쓰면 이 잡음이 빠진다.")
     T["점검"] = dict(cols=["번호", "항목", "기준", "실제 값", "결과", "출처"], num=[], sign=[],
                    rows=[[c["no"], c["item"], c["criterion"], c["value"], "통과" if c["pass"] else "실패", c["origin"]] for c in e.get("checks", [])])
-    ids = [s["id"] for s in specs.values()]
+    ids = [s["id"] for s in specs.values()] if len(specs) <= 30 else []
     shorts = {s["id"]: s["short"] for s in specs.values()}
     lrows = []
     for h in reversed(history):
         lrows.append([h["date"], h["where"], h["status"], f"{h.get('pass_count', 0)}/9" if h.get("checks") else "–",
-                      ", ".join(c["item"] for c in h.get("checks", []) if not c["pass"]) or "–", h["run_at"], h.get("seconds")]
+                      ", ".join(c["item"] for c in h.get("checks", []) if not c["pass"]) or "–", h["run_at"], h.get("seconds"),
+                      sum(1 for r in h.get("products", {}).values() if r.get("value") is not None)]
                      + [h.get("products", {}).get(i, {}).get("value") for i in ids] + [h.get("run_url", "")])
-    T["실행 로그"] = dict(cols=["평가일", "실행 구분", "상태", "점검", "실패 항목", "실행 시각", "소요(초)"] + [shorts[i] for i in ids] + ["실행 기록"],
-                      num=[6] + list(range(7, 7 + len(ids))), sign=[], rows=lrows)
+    T["실행 로그"] = dict(cols=["평가일", "실행 구분", "상태", "점검", "실패 항목", "실행 시각", "소요(초)", "평가 상품 수"] + [shorts[i] for i in ids] + ["실행 기록"],
+                      num=[6] + list(range(8, 8 + len(ids))), sign=[], rows=lrows)
+    by = {}
+    for i, r in P.items():
+        iss = specs.get(i, {}).get("issuer", "삼성증권")
+        b = by.setdefault(iss, {"n": 0, "live": 0, "red": 0, "ki": 0, "v": [], "c": []})
+        b["n"] += 1
+        if r["state"].get("redeemed"):
+            b["red"] += 1
+        elif r.get("value") is not None:
+            b["live"] += 1
+            b["v"].append(r["value"])
+            b["c"].append(r.get("change") or 0.0)
+            b["ki"] += 1 if r["state"].get("ki_hit") else 0
+    T["발행사별"] = dict(cols=["발행사", "상품 수", "평가 중", "조기상환", "낙인 발생", "평균 평가값", "평균 변동"], num=[5, 6], sign=[6],
+                     rows=[[k, b["n"], b["live"], b["red"], b["ki"], (sum(b["v"]) / len(b["v"])) if b["v"] else None,
+                            (sum(b["c"]) / len(b["c"])) if b["c"] else None] for k, b in sorted(by.items(), key=lambda kv: -kv[1]["n"])],
+                     note="원금 100 기준. 평균은 평가 중인 상품만.")
     T["가정"] = dict(cols=["항목", "내용"], num=[], sign=[], rows=[list(a) for a in ASSUMPTIONS])
     c1, c0 = (e.get("inputs") or {}).get("corr", {}), (e.get("prev_inputs") or {}).get("corr", {})
     T["상관"] = dict(cols=["기초자산 쌍", "오늘 상관", "전일 상관", "변화", "쓰는 상품 수"], num=[1, 2, 3], sign=[3],
@@ -134,7 +163,7 @@ def write_xlsx(e: dict, history: list[dict], path: Path) -> None:
     wb = Workbook()
     wb.remove(wb.active)
     thin = Side(style="thin", color="D0D7DE")
-    order = ["결과", "입력", "상품", "그릭스", "공통 난수", "점검", "실행 로그", "가정", "상관"]
+    order = ["결과", "발행사별", "입력", "상품", "그릭스", "공통 난수", "점검", "실행 로그", "가정", "상관"]
     for name in order:
         t = T[name]
         ws = wb.create_sheet(name)
@@ -362,8 +391,8 @@ def write_html(history: list[dict], runs: list[dict]) -> None:
         note = f'<p class="note">{html.escape(t["note"])}</p>' if t.get("note") else ""
         panes.append(f'<div class="pane{" on" if k == 0 else ""}" id="p{k}">{note}<div class="grid"><table><thead><tr><th class="rn"></th>{head}</tr></thead>'
                      f'<tbody>{body.replace("<tr>", "<tr><td class=rn></td>")}</tbody></table></div></div>')
-    archive = "".join(f'<tr><td>{r["date"]}</td><td>{html.escape(r["where"])}</td><td class="{"ok" if r["pass"] == 9 else "bad"}">{r["pass"]}/9</td>'
-                      f'<td><a href="runs/{r["date"]}/{r["file"]}">엑셀</a></td><td>{("<a href=" + chr(34) + r["url"] + chr(34) + " target=_blank rel=noopener>Actions 기록</a>") if r["url"] else "–"}</td></tr>'
+    archive = "".join(f'<tr><td>{r["date"]}</td><td>{html.escape(r["where"])}</td><td class="{"ok" if r["pass"] == 9 else "bad"}">{r["pass"]}/9</td>' +
+                      (f'<td><a href="runs/{r["date"]}/{r["file"]}">엑셀</a></td>' if (DOCS / "runs" / r["date"] / r["file"]).exists() else '<td>기록(JSON)만</td>')+f'<td>{("<a href=" + chr(34) + r["url"] + chr(34) + " target=_blank rel=noopener>Actions 기록</a>") if r["url"] else "–"}</td></tr>'
                       for r in reversed(runs))
     fails = [c for c in e["checks"] if not c["pass"]]
     n_days = len(runs)
@@ -379,6 +408,7 @@ def write_html(history: list[dict], runs: list[dict]) -> None:
     n_prod = cnt["total"]
     from collections import Counter
     ac = Counter(a for r in e["products"].values() for a in r.get("assets", ["KOSPI200"]))
+    n_iss = len({SPECS().get(i, {}).get("issuer", "삼성증권") for i in e["products"]})
     asset_txt = " · ".join(f"{a} {c}" for a, c in ac.most_common(8)) + (f" 외 {len(ac) - 8}종" if len(ac) > 8 else "")
     ok_all = e["pass_count"] == 9
     sha = _commit()
@@ -388,7 +418,7 @@ def write_html(history: list[dict], runs: list[dict]) -> None:
               + f'<span class="ver">{html.escape(_versions())}</span></div>')
     page = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
 <title>ELS 일일 재평가 시트 — 정하림</title>
-<meta name="description" content="삼성증권이 공모한 ELS {n_prod}종(국내외 지수·주식)을 매일 다시 평가하고, 전일 대비 변동을 기초자산·변동성·금리·시간 효과로 나누는 자동 평가 시트">
+<meta name="description" content="증권사 {n_iss}곳이 공모한 ELS {n_prod}종(국내외 지수·주식)을 매일 다시 평가하고, 전일 대비 변동을 기초자산·변동성·금리·시간 효과로 나누는 자동 평가 시트">
 <style>
 :root{{color-scheme:light;--bg:#f6f8fa;--fg:#0a2540;--mut:#6b7280;--line:#d0d7de;--head:#0a2540;--card:#fff;--acc:#2563eb}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}}
@@ -431,7 +461,7 @@ table.spec th{{position:static;background:var(--bg);color:var(--fg);width:150px;
 <p class="small"><a href="/">← 블로그</a></p>
 {status}
 <h1>ELS 일일 재평가 시트</h1>
-<p class="sub">삼성증권이 2026년 공모한 <b>ELS {n_prod}종(DART 공시 조건 그대로, 기초자산 {asset_txt})</b>을 매일 다시 평가하고, 전일 대비 변동을 <b>기초자산·변동성·금리·시간 효과</b>로 나눕니다. GitHub Actions가 해외 종가가 모두 나온 다음 날 07:30(KST)에 실행하고 결과를 엑셀로 남깁니다.</p>
+<p class="sub">증권사 {n_iss}곳이 2026년 공모한 <b>ELS {n_prod}종(DART 공시 조건 그대로, 기초자산 {asset_txt})</b>을 매일 다시 평가하고, 전일 대비 변동을 <b>기초자산·변동성·금리·시간 효과</b>로 나눕니다. GitHub Actions가 해외 종가가 모두 나온 다음 날 07:30(KST)에 실행하고 결과를 엑셀로 남깁니다.</p>
 {"".join(f'<div class="alert">점검 실패: {html.escape(c["item"])} — {html.escape(str(c["value"]))}</div>' for c in fails)}
 <div class="kpis">
 <div class="kpi"><span>최신 평가일</span><b>{e['date']}</b></div>
@@ -490,7 +520,20 @@ def _chart(history: list[dict]) -> str:
     step = max(1, len(hs) // 8)
     for i in range(0, len(hs), step):
         parts.append(f'<text x="{X(i):.1f}" y="{H - 8}" font-size="11" text-anchor="middle" fill="#6b7280">{hs[i]["date"][5:]}</text>')
-    for pid in ids:
+    if len(ids) > 300:                                # 상품이 많으면 선 대신 10~90% 구간과 중앙값
+        lo_pts, hi_pts = [], []
+        for h in hs:
+            v = [r["value"] for r in h["products"].values() if r.get("value") is not None and r["status"] == "평가"]
+            if len(v) >= 5:
+                q10, q90 = np.percentile(v, [10, 90])
+                lo_pts.append((X(xs[h["date"]]), Y(float(q10))))
+                hi_pts.append((X(xs[h["date"]]), Y(float(q90))))
+        poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in hi_pts + lo_pts[::-1])
+        parts.append(f'<polygon points="{poly}" fill="#93c5fd" fill-opacity=".35" stroke="none"/>')
+        ids_draw = []
+    else:
+        ids_draw = ids
+    for pid in ids_draw:
         st = last[pid]["state"]
         c = col["red"] if st.get("redeemed") else col["ki"] if st.get("ki_hit") else col["live"]
         pts = [(X(xs[h["date"]]), Y(h["products"][pid]["value"])) for h in hs
@@ -508,8 +551,10 @@ def _chart(history: list[dict]) -> str:
         parts.append(f'<line x1="{X(xs[live0]):.1f}" x2="{X(xs[live0]):.1f}" y1="{Tp}" y2="{H - B}" stroke="#1d6f42" stroke-dasharray="4 3"/>'
                      f'<text x="{X(xs[live0]) + 4:.1f}" y="{Tp + 10}" font-size="11" fill="#1d6f42">매일 실행 시작</text>')
     parts.append("</svg>")
-    legend = ('<span><i style="background:#0a2540"></i>평가 중 상품 중앙값</span><span><i style="background:#93c5fd"></i>평가 중</span>'
-              '<span><i style="background:#fca5a5"></i>낙인 발생</span><span><i style="background:#cbd5e1"></i>조기상환 완료</span>')
+    legend = ('<span><i style="background:#0a2540"></i>평가 중 상품 중앙값</span>' + (
+        '<span><i style="background:#93c5fd"></i>평가 중 상품 10~90% 구간</span>' if len(ids) > 300 else
+        '<span><i style="background:#93c5fd"></i>평가 중</span><span><i style="background:#fca5a5"></i>낙인 발생</span>'
+        '<span><i style="background:#cbd5e1"></i>조기상환 완료</span>'))
     return (f'<div class="card" style="margin-bottom:12px"><p class="small" style="margin:0 0 6px">상품 {len(ids)}종 평가값 추이(원금 100 기준) '
             f'<span class="legend">{legend}</span></p>' + "".join(parts) + "</div>")
 
@@ -520,13 +565,17 @@ def write_all(history: list[dict], cal, rewrite_all: bool = False) -> None:
     runs = []
     done = [h for h in history if h["status"] == "완료"]
     last = done[-1]["date"] if done else None
+    keep = {h["date"] for h in done[-KEEP_XLSX:]}
     for h in history:
         if h["status"] != "완료":
             continue
         fname = f"ELS_재평가_{h['date'].replace('-', '')}.xlsx"
         d = DOCS / "runs" / h["date"]
-        if rewrite_all or not (d / fname).exists() or h["date"] == last:
+        recent = h["date"] in keep
+        if recent and (rewrite_all or not (d / fname).exists() or h["date"] == last):
             write_xlsx(h, [x for x in history if x["date"] <= h["date"]], d / fname)
+        if not recent and d.exists():
+            shutil.rmtree(d)
         runs.append({"date": h["date"], "where": h["where"], "pass": h["pass_count"], "file": fname, "url": h.get("run_url", ""),
                      "backfill": bool(h.get("backfill"))})
     if not runs:
