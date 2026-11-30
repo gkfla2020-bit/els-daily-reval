@@ -2,9 +2,9 @@ name: ELS 일일 재평가
 
 on:
   schedule:
-    - cron: "40 9 * * 1-5"      # 평일 18:40 KST (09:40 UTC)
-    - cron: "10 13 * * 1-5"     # 22:10 KST 예비 실행(앞 실행이 밀렸거나 실패했을 때)
-    - cron: "20 23 * * 0-4"     # 다음 날 08:20 KST 예비 실행. 이미 기록이 있으면 코드에서 건너뜀
+    - cron: "30 22 * * 0-5"     # 07:30 KST(화~토 + 월): 전 영업일 평가. 미국·유럽 종가까지 모두 나온 뒤
+    - cron: "30 0 * * 1-6"      # 09:30 KST 예비 실행(앞 실행이 밀렸거나 실패했을 때)
+    - cron: "30 3 * * 1-6"      # 12:30 KST 예비 실행. 이미 기록이 있으면 코드에서 건너뜀
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   reval:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,7 +39,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/history.json docs
+          git add state/history state/rates_cache.json docs
+          git add -u state
           if git diff --cached --quiet; then echo "바뀐 것 없음(휴장일 등)"; exit 0; fi
           git commit -m "재평가 $(TZ=Asia/Seoul date +%F)"
           git push

@@ -12,6 +12,7 @@ import time
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
 KST = timezone(timedelta(hours=9))
 UA = {"User-Agent": "Mozilla/5.0 (els-daily-reval; personal study)"}
@@ -91,6 +92,23 @@ def yahoo_ks200() -> tuple[float | None, str | None, str]:
         return None, None, str(e)
 
 
+def yahoo_series_raw(sym: str, rng: str = "2y") -> tuple[list[tuple[str, float]], dict]:
+    """[(거래소 현지 날짜, 종가)], meta."""
+    j = json.loads(_get(YAHOO_URL.format(sym=urllib.parse.quote(sym), rng=rng)))["chart"]["result"][0]
+    tz = timezone(timedelta(seconds=j["meta"].get("gmtoffset", 0)))
+    closes = j["indicators"]["quote"][0].get("close") or []
+    rows = [(datetime.fromtimestamp(t, tz).date().isoformat(), float(c)) for t, c in zip(j.get("timestamp", []), closes) if c is not None]
+    return rows, j["meta"]
+
+
+def yahoo_ks200_on(day: str) -> tuple[float | None, str | None, str]:
+    """매일 실행 교차 확인: 평가일 코스피200 종가(Yahoo ^KS200 마지막 값). 기준일이 다르면 값 없음."""
+    v, d, err = yahoo_ks200()
+    if v is not None and d != day:
+        return None, d, f"Yahoo 마지막 값 기준일 {d} ≠ 평가일 {day}"
+    return v, d, err
+
+
 def naver_k200_history(n: int = 400) -> dict[str, float]:
     """과거 재계산 때 교차 확인용 코스피200 종가."""
     body = _get(NAVER_URL.format(n=n)).decode("euc-kr", "ignore")
@@ -130,12 +148,49 @@ class MarketHistory:
             self.errors["국고채 3년"] = str(e)
         self.ecos_url = ecos_url(start - timedelta(days=20), end)
         self.cross_mode = cross
+        self.ext_meta, self.px, self.fx, self.rates = {}, {}, {}, {}
         self.naver: dict[str, float] = {}
         if cross == "naver":
             try:
                 self.naver = naver_k200_history()
             except Exception as e:
                 self.errors["교차 확인(네이버)"] = str(e)
+
+    def load_foreign(self, names: dict) -> None:
+        """names = {내부 이름: {yahoo, ccy, div}}. 해외·주식 종가, 환율, 통화별 단기금리를 받아 둔다."""
+        from . import assets
+        self.ext_meta = names
+        self.px: dict[str, dict] = {}
+        self.fx: dict[str, dict] = {}
+        self.rates: dict[str, dict] = {}
+        for nm, a in names.items():
+            if nm == "KOSPI200":
+                continue
+            try:
+                self.px[nm] = assets.yahoo_history(a["yahoo"])
+            except Exception as e:
+                self.errors[nm] = str(e)
+        for ccy in sorted({a["ccy"] for a in names.values()} - {"KRW"}):
+            try:
+                self.fx[ccy] = assets.yahoo_history(assets.FX[ccy])
+            except Exception as e:
+                self.errors[f"환율 {ccy}"] = str(e)
+            src = assets.RATE_SRC[ccy]
+            try:
+                self.rates[ccy] = src[2]() if src[2] else assets.tona_history(date(2026, 1, 1))
+            except Exception as e:
+                self.errors[f"금리 {ccy}"] = str(e)
+        # 일본은행 API는 자주 멈춘다: 받지 못하면 마지막으로 받아 둔 값(state/rates_cache.json)을 쓰고 점검 표에 표시
+        cache = Path(__file__).resolve().parents[1] / "state" / "rates_cache.json"
+        old = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
+        for ccy in self.fx:
+            if self.rates.get(ccy):
+                old[ccy] = dict(sorted(self.rates[ccy].items())[-400:])
+            elif old.get(ccy):
+                self.rates[ccy] = old[ccy]
+                self.errors.setdefault(f"금리 {ccy}", "")
+                self.errors[f"금리 {ccy}"] = (self.errors[f"금리 {ccy}"] + " → 마지막으로 받은 값 사용").strip()
+        cache.write_text(json.dumps(old, ensure_ascii=False, indent=0), encoding="utf-8")
 
     def ktb_asof(self, d: str) -> tuple[str | None, float | None]:
         ok = [r for r in self.ktb if r[0] <= d]

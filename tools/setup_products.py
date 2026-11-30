@@ -68,14 +68,27 @@ def sections(rcp: str) -> list[dict]:
     return [dict(zip(("dcm", "ele", "off", "ln"), m.groups())) for m in re.finditer(pat, s, re.S)]
 
 
+def underlyings(t: str) -> list[str]:
+    """첫 문단 '[A], [B]의 종가를 기준으로'에서 공시 기초자산 이름."""
+    h = re.search(r"상환이나 지급이 발생한 적 없고 (.+?)의 종가를 기준으로", t[:2000])
+    return re.findall(r"\[([^\]]+)\]", h.group(1)) if h else []
+
+
 def parse(t: str) -> dict:
     obs_block = t.split("중간기준가격 결정일(예정)")[1].split("※")[0]
     ki = re.search(r"최초기준가격의 (\d+(?:\.\d+)?)% 미만으로 내려간 적이 없는 경우 -> 액면가액 x \(100% \+ (\d+(?:\.\d+)?)%\)", t)
-    fin = re.search(r"최종기준가격(?:이|\s)*최초기준가격의 (\d+(?:\.\d+)?)%보다 크거나 같게 되는 경우 -> 액면가액 x \(100% \+ (\d+(?:\.\d+)?)%\)", t)
+    fin = re.search(r"최종기준가격(?:이|\s|모두)*최초기준가격의 (\d+(?:\.\d+)?)%보다 크거나 같게 되는 경우 -> 액면가액 x \(100% \+ (\d+(?:\.\d+)?)%\)", t)
+    strike_block = t.split("5) 중간기준가격 결정일 행사가격")[1].split("6) 자동조기상환조건")[0]
+    strikes = []
+    for seg in re.split(r"\d+차 중간기준가격 결정일 행사가격:", strike_block)[1:]:
+        ps = {float(x) for x in re.findall(r"\[최초기준가격 x (\d+(?:\.\d+)?)%\]", seg)}
+        assert len(ps) == 1, "기초자산마다 행사가격이 다름"
+        strikes.append(ps.pop() / 100)
     p = dict(
+        raw_assets=underlyings(t),
         initial_date=_d(re.search(r"최초기준가격 결정일 \(예정\) \[([^\]]+)\]", t).group(1)),
         obs_dates=[_d(x) for x in re.findall(r"\d+차: (\d{4}년 \d\d월 \d\d일)", obs_block)],
-        strikes=[float(x) / 100 for x in re.findall(r"\d+차 중간기준가격 결정일 행사가격: \[KOSPI200\] : \[최초기준가격 x (\d+(?:\.\d+)?)%\]", t)],
+        strikes=strikes,
         amounts=[round(100 + float(x), 4) for x in re.findall(
             r"자동조기상환 이행의무가 발생합니다\. 이 때 상환금액은 \[액면가액 x \(100% \+ (\d+(?:\.\d+)?)%\)\]", t)],
         final_date=_d(re.search(r"최종기준가격\(결정일: (\d{4}년 \d\d월 \d\d일)\)", t).group(1)),
@@ -84,6 +97,7 @@ def parse(t: str) -> dict:
         ki_free_amount=round(100 + float(ki.group(2)), 4) if ki else None,
         annual=re.search(r"\(연 (\d+(?:\.\d+)?)% 수준\)", t).group(1) + "%",
     )
+    assert p["raw_assets"], "기초자산을 찾지 못함"
     assert len(p["obs_dates"]) == len(p["strikes"]) == len(p["amounts"]), "평가일·행사가격·상환금액 개수가 다름"
     return p
 
@@ -111,23 +125,44 @@ def main(nos: list[str]) -> None:
                     found[m.group(1)] = {**parse(t), "dart_url": f"{DART}/dsaf001/main.do?rcpNo={rcp}", "dart_section": url}
                 except Exception as ex:
                     print(m.group(1), "조건 읽기 실패:", ex)
-    out = []
+    from els_daily import assets as A
+    px_cache: dict[str, dict] = {}
+    out, skipped = [], {}
     for n in nos:
         if n not in found:
-            print(n, "공시에서 조건을 읽지 못해 제외")
+            skipped.setdefault("공시에서 조건을 읽지 못함", []).append(n)
             continue
         p = found[n]
-        if p["initial_date"] not in k200:
-            print(n, p["initial_date"], "최초기준가격 결정일 종가가 아직 없어 제외")
+        res = [A.resolve(r) for r in p["raw_assets"]]
+        if not all(res) or len(res) > 3:
+            skipped.setdefault("시세를 받을 수 없는 기초자산·4개 이상", []).append(f"{n}({', '.join(p['raw_assets'])})")
             continue
-        k0 = k200[p["initial_date"]]
+        init = []
+        for a in res:
+            if a["name"] == "KOSPI200":
+                init.append(k200.get(p["initial_date"]))
+            else:
+                if a["yahoo"] not in px_cache:
+                    try:
+                        px_cache[a["yahoo"]] = A.yahoo_history(a["yahoo"])
+                    except Exception:
+                        px_cache[a["yahoo"]] = {}
+                init.append(px_cache[a["yahoo"]].get(p["initial_date"]))
+        if any(v is None for v in init):
+            skipped.setdefault("최초기준가격 결정일 종가가 없음(아직 안 옴·현지 휴장)", []).append(f"{n}({p['initial_date']})")
+            continue
         n_obs = len(p["obs_dates"])
         months = round(36 / (n_obs + 1))
-        out.append({"id": f"삼성증권 ELS {n}회", "short": f"삼성 {n}회", "no": n, "issuer": "삼성증권", "underlying": "코스피200",
-                    "initial": k0, "initial_source": "최초기준가격 결정일 코스피200 종가(한국거래소 지수 사이트)",
+        names = [a["name"] for a in res]
+        out.append({"id": f"삼성증권 ELS {n}회", "short": f"삼성 {n}회", "no": n, "issuer": "삼성증권",
+                    "assets": names, "underlying": " · ".join(names), "initial": init,
+                    "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
                     "kind": f"{months}개월마다 조기상환 평가, " + (f"낙인 {p['ki']:.0%}" if p["ki"] else "낙인 없음"),
                     **p})
-        print(n, p["initial_date"], k0, n_obs, p["strikes"][0], p["amounts"][0], p["final_strike"], p["final_amount"], p["ki"], p["annual"])
+    print(f"상품 {len(out)}종 만듦")
+    for k, v in skipped.items():
+        print(f"제외 {len(v)}종 - {k}: {', '.join(v[:12])}{' …' if len(v) > 12 else ''}")
+    (STATE / "skipped_products.json").write_text(json.dumps(skipped, ensure_ascii=False, indent=1), encoding="utf-8")
     (STATE / "products.json").write_text(json.dumps({"note": "조건은 DART 공시 원문 그대로, 최초기준가격은 결정일 실제 종가",
                                                      "products": out}, ensure_ascii=False, indent=1), encoding="utf-8")
 

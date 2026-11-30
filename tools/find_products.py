@@ -1,7 +1,7 @@
-"""DART에서 삼성증권이 공모한 '코스피200 단일 기초자산' ELS를 찾아 state/dart_index.json(상품 번호 → 접수번호)에 저장한다.
+"""DART에서 삼성증권이 공모한 ELS를 모두 찾아 state/dart_index.json(상품 번호 → 접수번호)에 저장한다.
 
 순서: 공시서류검색(발행공시, 기간별) → '일괄신고추가서류(파생결합증권-주가연계증권)' 중 삼성증권만 →
-각 서류의 'Ⅱ. 증권의 주요 권리내용'에서 기초자산이 [KOSPI200] 하나인 상품만 남긴다.
+각 서류의 'Ⅱ. 증권의 주요 권리내용'마다 상품 번호를 모은다(기초자산 판별은 setup_products.py).
 
 사용법: python tools/find_products.py 2026-06-01 2026-11-25
 """
@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tools.setup_products import DART, _txt, fetch, sections  # noqa: E402
+from tools.setup_products import DART, _txt, fetch, sections, underlyings  # noqa: E402
 from els_daily import data  # noqa: E402
 
 OUT = ROOT / "state" / "dart_index.json"
@@ -79,12 +79,12 @@ def main(start: str, end: str) -> None:
                    f"&length={sec['ln']}&dtd=dart4.xsd")
             t = _txt(fetch(url))
             m = re.search(r"수익률(?:그래프|조견표)_(\d+)", t)
-            if m and re.search(r"\[KOSPI200\]의 종가", t[:1500]):
+            if m and underlyings(t):
                 idx[m.group(1)] = rcp
         scanned.add(rcp)
         OUT.write_text(json.dumps({**dict(sorted(idx.items())), "_scanned": sorted(scanned)}, ensure_ascii=False, indent=1), encoding="utf-8")
         print(rcp, "→ 누적", len(idx), flush=True)
-    print(f"코스피200 단일 기초자산 상품 {len(idx)}개 → {OUT.relative_to(ROOT)}")
+    print(f"상품 {len(idx)}개 → {OUT.relative_to(ROOT)}")
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2])

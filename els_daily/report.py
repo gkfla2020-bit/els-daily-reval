@@ -17,12 +17,15 @@ DOCS = model.ROOT / "docs"
 REPO_URL = "https://github.com/gkfla2020-bit/els-daily-reval"
 
 ASSUMPTIONS = [
-    ("상품", "삼성증권이 2026년 공모한 코스피200 단일 기초자산 ELS 전부(DART에서 찾은 목록, tools/find_products.py). 조건(평가일·상환 조건·상환금액·낙인)은 DART 일괄신고추가서류 원문 그대로이고, 최초기준가격은 결정일 실제 종가다. '상품' 시트에 공시 주소가 있다."),
+    ("상품", "삼성증권이 2026년 공모한 ELS 가운데 기초자산(국내외 지수·주식 1~3개)을 시세로 받을 수 있는 상품 전부(DART에서 찾은 목록, tools/find_products.py). 조건(평가일·상환 조건·상환금액·낙인)은 DART 일괄신고추가서류 원문 그대로이고, 최초기준가격은 결정일 실제 종가다. '상품' 시트에 공시 주소가 있다."),
     ("모형", "위험중립 기하 브라운 운동, 하루 1단계(연 252단계), 경로 20,000개(antithetic 10,000쌍). 경로 생성과 난수는 ELS 헤지 프로젝트(quantlib-st-portfolio, notebooks/els.py)와 같고, 지급 구조만 공시 조건을 그대로 넣을 수 있게 넓혔다(els_daily/engine.py)."),
     ("낙인", "기초자산이 매일 종가로 낙인 수준 아래로 내려간 적이 있으면 낙인 발생. 상태는 날짜별 기록에 이어 붙인다. 낙인이 없는 상품은 만기 조건 미달이면 곧바로 손실 구간이다."),
     ("달력", "한국거래소가 발표한 휴장일(2026~2028)로 영업일을 센다. 최초기준가격 결정일 후 지난 영업일 수로 평가 시점을 정한다."),
     ("변동성", "[가정] VKOSPI(30일 내재변동성)를 만기 전체·모든 행사가에 그대로 쓴다. 실무에서는 만기별·행사가별 변동성 곡면을 쓴다."),
-    ("금리·배당", "[근사] 국고채 3년(한국은행 ECOS, 반기 복리)을 연속 복리로 바꿔 모든 만기의 할인에 쓴다(발행사 조달 금리·신용위험 미반영). 배당은 한국거래소가 공시하는 코스피200 배당수익률을 연속 배당으로 쓴다."),
+    ("금리·배당", "[근사] 국고채 3년(한국은행 ECOS, 반기 복리)을 연속 복리로 바꿔 모든 만기의 할인에 쓴다(발행사 조달 금리·신용위험 미반영). 코스피200 배당은 한국거래소 공시 배당수익률, 해외 지수 배당은 S&P500 1.3%·니케이225 1.8%·유로스톡스50 3.0%·HSCEI 3.5%, 개별 주식 0% [가정]."),
+    ("해외 기초자산", "[가정] 종가는 Yahoo Finance(무료 공식 시계열 대신). 변동성은 최근 60영업일 실현변동성(코스피200만 VKOSPI). 성장 금리는 그 통화의 단기금리(SOFR·€STR·TONA·HIBOR 1일물, 각 중앙은행·통화당국 공시)로 쓴다. 평가일 값은 그 날짜(현지) 이하의 마지막 종가."),
+    ("퀀토·상관", "원화로 지급하므로 해외 자산 드리프트에서 ρ(자산, 원화환율) × σ_자산 × σ_환율을 뺀다(최근 120일 상관, 60일 환율 변동성). 기초자산 간 상관은 같은 현지 날짜 종가의 최근 120개 로그수익률로 추정한다. 거래 시간이 달라 상관이 낮게 잡히는 경향이 있다 [가정]. 쌍별 추정이라 행렬이 양의 준정부호가 아니면 고윳값을 고친다."),
+    ("실행 시각", "해외 종가가 모두 나온 다음 날 아침(07:30 KST)에 전 영업일을 평가한다. 평가일이 한국거래소 휴장일인 상품 평가일은 다음 영업일에 판정한다 [단순화]."),
     ("결제 시점", "[단순화] 상환금액은 평가일에 받는다고 보고 할인한다(실제 지급은 평가일 2영업일 뒤)."),
     ("변동 분해", "어제 입력에서 시작해 기초자산(낙인 상태 포함) → 변동성 → 금리·배당 → 시간 순서로 하나씩 오늘 값으로 바꿔 다시 평가한다. 순서를 바꾸면 교차 효과가 다른 칸으로 옮겨 간다."),
     ("공통 난수", "모든 재평가에 같은 난수를 쓰고, 난수 열을 '최초기준가격 결정일 후 몇 번째 영업일'에 맞춰 정렬한다. 그래서 어제와 오늘 값의 차이는 MC 잡음이 아니라 입력 변화의 효과다. '공통 난수' 시트에 다른 난수를 썼을 때의 차이를 같이 보인다."),
@@ -63,6 +66,14 @@ def tables(e: dict, history: list[dict]) -> dict[str, dict]:
     if e.get("inputs"):
         x, x0 = model.Inputs(**e["inputs"]), model.Inputs(**e["prev_inputs"])
         inp.append(["원화 할인 금리(연속 복리, %)", x.r_cont() * 100, e["date"], x0.r_cont() * 100, e["prev_date"], "국고채 3년에서 계산", "", "반기 복리 → 연속 복리", ""])
+    if e.get("inputs"):
+        ext1, ext0 = e["inputs"].get("ext", {}), (e.get("prev_inputs") or {}).get("ext", {})
+        for nm, a in ext1.items():
+            note = f"변동성(60일) {a['vol']:.1f}% · 배당 {a['div']:.1%}"
+            if a["ccy"] != "KRW":
+                note += f" · {a['ccy']} 금리 {a['rf']:.3f}% ({a.get('rf_asof')}) · ρ(자산, 환율) {a['rho_fx']:+.2f} · 환율 변동성 {a['vol_fx']:.1f}%"
+            inp.append([f"{nm} 종가", a["spot"], a["asof"], ext0.get(nm, {}).get("spot"), ext0.get(nm, {}).get("asof", ""), "Yahoo Finance",
+                        "", note, ""])
     T["입력"] = dict(cols=["항목", "오늘 값", "기준일", "평가에 쓴 전일 값", "전일 기준일", "출처", "받은 시각", "비고", "주소"],
                     num=[1, 3], sign=[], rows=inp, note=f"전일 값: {e.get('prev_from', '')}")
     prow = []
@@ -70,24 +81,27 @@ def tables(e: dict, history: list[dict]) -> dict[str, dict]:
         s = specs[i]
         st = r["state"]
         nx = r.get("next_obs")
-        prow.append([r["short"], s["issuer"], s["initial_date"], s["initial"], r["terms"], ("없음" if s["ki"] is None else f"{s['ki']:.0%}"),
+        init = s["initial"] if isinstance(s["initial"], list) else [s["initial"]]
+        names = s.get("assets") or ["KOSPI200"]
+        prow.append([r["short"], s["issuer"], s["initial_date"], " / ".join(f"{a} {v:,.2f}" for a, v in zip(names, init)), r["terms"], ("없음" if s["ki"] is None else f"{s['ki']:.0%}"),
                      " / ".join(f"{d}({b:.0%}·{a:.2f})" for d, b, a in zip(s["obs_dates"] + [s["final_date"]], s["strikes"] + [s["final_strike"]], s["amounts"] + [s["final_amount"]])),
-                     r["perf"] * 100, st["worst_min"] * 100, "예" if st["ki_hit"] else "아니오",
+                     r.get("worst", min(r["perf"]) if isinstance(r["perf"], list) else r["perf"]) * 100, st["worst_min"] * 100, "예" if st["ki_hit"] else "아니오",
                      (f"{st['redeemed']['date']} {st['redeemed']['k'] + 1}차 상환({st['redeemed']['amount']:.2f})" if st["redeemed"] else
                       (f"{nx['date']} ({nx['bdays']}영업일 뒤, 조건 {nx['barrier']:.0%})" if nx else "–")),
                      r["elapsed"], s["dart_url"]])
-    T["상품"] = dict(cols=["종목", "발행사", "최초기준가격 결정일", "최초기준가격(코스피200)", "구조", "낙인", "평가일(상환 조건·상환금액)",
-                         "현재 수준(최초 대비 %)", "발행 후 최저 %", "낙인 발생", "다음 평가일 / 상환", "경과 영업일", "공시(DART)"],
-                    num=[3, 7, 8], sign=[], rows=prow, note="조건은 DART 일괄신고추가서류 원문, 최초기준가격은 결정일 코스피200 종가(한국거래소)")
+    T["상품"] = dict(cols=["종목", "발행사", "최초기준가격 결정일", "최초기준가격", "구조", "낙인", "평가일(상환 조건·상환금액)",
+                         "worst 수준(최초 대비 %)", "발행 후 최저 %", "낙인 발생", "다음 평가일 / 상환", "경과 영업일", "공시(DART)"],
+                    num=[7, 8], sign=[], rows=prow, note="조건은 DART 일괄신고추가서류 원문, 최초기준가격은 결정일 실제 종가(코스피200: 한국거래소, 해외·주식: Yahoo Finance)")
     grow = []
     for i, r in P.items():
         g, pr = r.get("greeks"), r.get("predict")
         if not g:
             continue
         actual = r["value"] - r["prev_recalc"]
-        grow.append([r["short"], g["delta_pct"], g["gamma"], g["vega"], g["rho"], g["theta"], pr["total"], actual, actual - pr["total"]])
-    T["그릭스"] = dict(cols=["종목", "delta (코스피200 1%당)", "gamma", "vega (1%p당)", "rho (1bp당)", "theta (1영업일)",
-                          "전일 그릭스로 예측한 변동", "실제 변동(전체 재평가)", "예측과 차이"],
+        det = " · ".join(f"{k} {v['delta_pct']:+.2f}" for k, v in g.get("by_asset", {}).items())
+        grow.append([r["short"], g["delta_pct"], g["gamma"], g["vega"], g["rho"], g["theta"], pr["total"], actual, actual - pr["total"], det])
+    T["그릭스"] = dict(cols=["종목", "delta 합 (기초자산 1%당)", "gamma", "vega (1%p당)", "rho (1bp당)", "theta (1영업일)",
+                          "전일 그릭스로 예측한 변동", "실제 변동(전체 재평가)", "예측과 차이", "기초자산별 delta(1%당)"],
                      num=list(range(1, 9)), sign=[6, 7, 8], rows=grow,
                      note="원금 100 기준. gamma는 '최초 대비 비율' 단위(±5%로 계산). 예측 = 전일 그릭스 테일러 근사, 실제 = 전체 재평가.")
     crow = [[r["short"], r["crn"]["same"], r["crn"]["indep"], r["crn"]["noise"], r.get("se")] for i, r in P.items() if r.get("crn")]
@@ -106,6 +120,11 @@ def tables(e: dict, history: list[dict]) -> dict[str, dict]:
     T["실행 로그"] = dict(cols=["평가일", "실행 구분", "상태", "점검", "실패 항목", "실행 시각", "소요(초)"] + [shorts[i] for i in ids] + ["실행 기록"],
                       num=[6] + list(range(7, 7 + len(ids))), sign=[], rows=lrows)
     T["가정"] = dict(cols=["항목", "내용"], num=[], sign=[], rows=[list(a) for a in ASSUMPTIONS])
+    c1, c0 = (e.get("inputs") or {}).get("corr", {}), (e.get("prev_inputs") or {}).get("corr", {})
+    T["상관"] = dict(cols=["기초자산 쌍", "오늘 상관", "전일 상관", "변화", "쓰는 상품 수"], num=[1, 2, 3], sign=[3],
+                    rows=[[k.replace("|", " · "), v, c0.get(k), (v - c0[k]) if k in c0 else None,
+                           sum(1 for r in P.values() if set(k.split("|")) <= set(r.get("assets", [])))] for k, v in sorted(c1.items())],
+                    note="같은 현지 날짜 종가의 최근 120개 로그수익률 상관. 기초자산이 2~3개인 상품의 경로 생성에 쓴다.")
     return T
 
 
@@ -115,7 +134,7 @@ def write_xlsx(e: dict, history: list[dict], path: Path) -> None:
     wb = Workbook()
     wb.remove(wb.active)
     thin = Side(style="thin", color="D0D7DE")
-    order = ["결과", "입력", "상품", "그릭스", "공통 난수", "점검", "실행 로그", "가정"]
+    order = ["결과", "입력", "상품", "그릭스", "공통 난수", "점검", "실행 로그", "가정", "상관"]
     for name in order:
         t = T[name]
         ws = wb.create_sheet(name)
@@ -283,13 +302,13 @@ def _scatter(m: dict) -> str:
 
 PIPELINE = [
     ("DART 공시", "tools/setup_products.py", "평가일·상환 조건·상환금액·낙인 파싱"),
-    ("시장데이터", "els_daily/data.py", "KRX 코스피200·VKOSPI·배당, ECOS 국고3년"),
+    ("시장데이터", "data.py · assets.py", "KRX·ECOS, 해외 지수·주식·환율, SOFR·€STR·TONA·HIBOR"),
     ("입력 점검", "run_daily.py · 1~5", "수집·기준일·범위·이상치·교차 확인"),
     ("MC 엔진", "els_daily/engine.py", "GBM 20,000경로 · antithetic · 공통 난수"),
     ("변동 분해", "els_daily/model.py", "순차 재평가 + 그릭스 테일러 비교"),
     ("결과 점검", "run_daily.py · 6~9", "해석해 대조·상태 일관성·범위·재현성"),
     ("산출물", "els_daily/report.py", "xlsx(조건부 서식) · JSON · HTML"),
-    ("배포", ".github/workflows/daily.yml", "Actions 평일 18:40 → GitHub Pages"),
+    ("배포", ".github/workflows/daily.yml", "Actions 다음 날 07:30 → GitHub Pages"),
 ]
 
 SPEC = [
@@ -300,7 +319,9 @@ SPEC = [
     ("경로 의존", "낙인: 매일 종가 최솟값, 조기상환: 평가일 종가 ≥ 행사가격. 상태는 날짜 간 이어 붙임"),
     ("그릭스", "공통 난수 중앙 차분: delta ±1%, gamma ±5%, vega +1%p, rho +1bp, theta +1영업일"),
     ("변동 분해", "S → σ → (r, q) → t 순차 치환, 잔차 = 전일 기록과의 차이(재현성 점검)"),
-    ("할인·배당", "국고3년(반기 복리 → 연속 복리), KRX 코스피200 배당수익률(연속)"),
+    ("할인·배당", "국고3년(반기 복리 → 연속 복리), 배당: KRX 코스피200 공시·해외 지수 고정 가정"),
+    ("다자산", "worst-of 1~3개, 촐레스키 상관, 해외 자산 성장률 = 통화 단기금리 − 배당 − 퀀토(ρσσ_FX)"),
+    ("경로 통계 캐시", "G_i(t)의 평가일 값·경로 최솟값·만기 값만 저장 → 기초자산 수준만 바꾼 재평가는 경로 재생성 없이 계산(비트 단위 동일)"),
 ]
 
 
@@ -356,6 +377,9 @@ def write_html(history: list[dict], runs: list[dict]) -> None:
     eng = _eng_sections(e, history, m)
     cnt = counts(e)
     n_prod = cnt["total"]
+    from collections import Counter
+    ac = Counter(a for r in e["products"].values() for a in r.get("assets", ["KOSPI200"]))
+    asset_txt = " · ".join(f"{a} {c}" for a, c in ac.most_common(8)) + (f" 외 {len(ac) - 8}종" if len(ac) > 8 else "")
     ok_all = e["pass_count"] == 9
     sha = _commit()
     status = (f'<div class="status"><span class="dot {"g" if ok_all else "r"}"></span><b>{"PASS" if ok_all else "CHECK"} {e["pass_count"]}/9</b>'
@@ -364,7 +388,7 @@ def write_html(history: list[dict], runs: list[dict]) -> None:
               + f'<span class="ver">{html.escape(_versions())}</span></div>')
     page = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
 <title>ELS 일일 재평가 시트 — 정하림</title>
-<meta name="description" content="삼성증권이 공모한 코스피200 ELS {n_prod}종을 매일 장 마감 뒤 다시 평가하고, 전일 대비 변동을 기초자산·변동성·금리·시간 효과로 나누는 자동 평가 시트">
+<meta name="description" content="삼성증권이 공모한 ELS {n_prod}종(국내외 지수·주식)을 매일 다시 평가하고, 전일 대비 변동을 기초자산·변동성·금리·시간 효과로 나누는 자동 평가 시트">
 <style>
 :root{{color-scheme:light;--bg:#f6f8fa;--fg:#0a2540;--mut:#6b7280;--line:#d0d7de;--head:#0a2540;--card:#fff;--acc:#2563eb}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}}
@@ -407,7 +431,7 @@ table.spec th{{position:static;background:var(--bg);color:var(--fg);width:150px;
 <p class="small"><a href="/">← 블로그</a></p>
 {status}
 <h1>ELS 일일 재평가 시트</h1>
-<p class="sub">삼성증권이 2026년 공모한 <b>코스피200 단일 기초자산 ELS {n_prod}종(DART 공시 조건 그대로)</b>을 매일 장 마감 뒤 다시 평가하고, 전일 대비 변동을 <b>기초자산·변동성·금리·시간 효과</b>로 나눕니다. GitHub Actions가 평일 18:40(KST)에 실행하고 결과를 엑셀로 남깁니다.</p>
+<p class="sub">삼성증권이 2026년 공모한 <b>ELS {n_prod}종(DART 공시 조건 그대로, 기초자산 {asset_txt})</b>을 매일 다시 평가하고, 전일 대비 변동을 <b>기초자산·변동성·금리·시간 효과</b>로 나눕니다. GitHub Actions가 해외 종가가 모두 나온 다음 날 07:30(KST)에 실행하고 결과를 엑셀로 남깁니다.</p>
 {"".join(f'<div class="alert">점검 실패: {html.escape(c["item"])} — {html.escape(str(c["value"]))}</div>' for c in fails)}
 <div class="kpis">
 <div class="kpi"><span>최신 평가일</span><b>{e['date']}</b></div>
@@ -423,8 +447,8 @@ table.spec th{{position:static;background:var(--bg);color:var(--fg);width:150px;
 
 {eng}
 <section><h2><span class="h-no">§4</span> 계산 방법</h2><div class="card">
-<p><b>0. 상품</b> DART 일괄신고추가서류에서 평가일·상환 조건·상환금액·낙인 수준을 그대로 읽어 넣었습니다(상품 탭에 공시 주소). 최초기준가격은 결정일의 실제 코스피200 종가입니다.</p>\n<p><b>1. 입력</b> 한국거래소 지수 사이트에서 코스피200 종가·배당수익률과 VKOSPI, 한국은행 ECOS에서 국고채 3년을 받고 출처와 받은 시각을 남깁니다.</p>
-<p><b>2. 재평가</b> 기하 브라운 운동 몬테카를로(경로 20,000개, 하루 1단계)로 상품마다 오늘 가치를 다시 매깁니다. 낙인과 조기상환은 매일 종가로 확인해 다음 날로 이어 붙입니다.</p>
+<p><b>0. 상품</b> DART 일괄신고추가서류에서 기초자산·평가일·상환 조건·상환금액·낙인 수준을 그대로 읽어 넣었습니다(상품 탭에 공시 주소). 최초기준가격은 결정일의 실제 종가입니다.</p>\n<p><b>1. 입력</b> 한국거래소에서 코스피200 종가·배당수익률과 VKOSPI, 한국은행 ECOS에서 국고채 3년, Yahoo Finance에서 해외 지수·주식·환율 종가, 각 중앙은행에서 SOFR·€STR·TONA·HIBOR를 받습니다. 변동성·환율 상관·기초자산 간 상관은 이 시계열로 계산합니다.</p>
+<p><b>2. 재평가</b> 상관 기하 브라운 운동(worst-of, 기초자산 1~3개, 퀀토 조정) 몬테카를로(경로 20,000개, 하루 1단계)로 상품마다 오늘 가치를 다시 매깁니다. 낙인과 조기상환은 매일 종가로 확인해 다음 날로 이어 붙입니다.</p>
 <p><b>3. 변동 분해</b> 어제 입력에서 시작해 기초자산 → 변동성 → 금리·배당 → 시간 순서로 하나씩 오늘 값으로 바꿔 다시 평가합니다. 바꿀 때마다 생긴 차이가 그 입력의 효과입니다.</p>
 <p><b>4. 같은 난수</b> 모든 재평가에 같은 난수를 쓰고, 난수를 '최초기준가격 결정일 후 몇 번째 영업일'에 맞춰 정렬합니다. 그래서 차이가 MC 잡음이 아니라 진짜 효과가 됩니다. '공통 난수' 시트에서 오늘만 다른 난수를 쓰면 변동이 얼마나 흔들리는지 매일 확인합니다.</p>
 <p><b>5. 점검 9개</b> 수집·기준일·값 범위·하루 변동 한도·두 출처 교차 확인(데이터), 경로 생성기 vs QuantLib 해석해·상품 상태 일관성(모형·상품), 가격 범위·표준오차, 분해 합·재현성(결과)을 통과/실패로 찍습니다.</p>\n<p><b>6. 기록</b> {first_day} ~ {last_backfill}은 과거 종가로 날짜마다 다시 계산한 기록이고, 그 뒤는 GitHub Actions가 매일 실행한 기록입니다. 실행 로그 탭과 아래 표에 구분이 있습니다.</p>
