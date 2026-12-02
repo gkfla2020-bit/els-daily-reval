@@ -98,7 +98,7 @@ def cmd_merge() -> None:
     prods = _load(PRODUCTS, {"products": []})
     have = {p["id"] for p in prods["products"]}
     skipped, parsed, pending = _load(SKIPPED, {}), set(_load(PARSED, [])), _load(PENDING, [])
-    k200 = {r["date"]: r["close"] for r in data.krx_index_history("k200", date(2026, 5, 1), data.now_kst().date())}
+    k200 = data.k200_closes(date(2026, 5, 1), data.now_kst().date())
     px: dict = {}
     cand = list(pending)
     for f in sorted(OUT.glob("*.json")):

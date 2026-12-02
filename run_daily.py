@@ -221,7 +221,7 @@ def revalue(day: str, mh: data.MarketHistory, prev: dict | None, cal: ql.Calenda
         cross = {"value": cv, "asof": day if cv else None, "source": "네이버 금융 차트(KPI200)", "error": "" if cv else "값 없음"}
     quotes = {
         "코스피200 종가": {"value": k_row and k_row["close"], "asof": day if k_row else None, "source": "한국거래소 지수 사이트",
-                       "url": data.KRX_IDX_DATA_PAGE, "fetched_at": mh.fetched_at, "note": "개별지수 '데이터' 화면 일별 종가", "error": mh.errors.get("코스피200", "")},
+                       "url": data.KRX_IDX_DATA_PAGE, "fetched_at": mh.fetched_at, "note": "개별지수 '데이터' 화면 일별 종가 · " + mh.krx_via, "error": mh.errors.get("코스피200", "")},
         "코스피200 배당수익률": {"value": k_row and k_row["div"], "asof": day if k_row else None, "source": "한국거래소 지수 사이트",
                          "url": data.KRX_IDX_DATA_PAGE, "fetched_at": mh.fetched_at, "note": "같은 화면의 배당수익률(%)", "error": ""},
         "VKOSPI 종가": {"value": v_row and v_row["close"], "asof": day if v_row else None, "source": "한국거래소 지수 사이트",
@@ -475,25 +475,36 @@ def main() -> int:
         return 0
     now = data.now_kst()
     d = cal.adjust(model.qd(now.date()) - 1, ql.Preceding)   # 오늘 이전의 가장 최근 영업일: 해외 종가까지 모두 나온 날
-    today = model.iso(d)
-    done = next((h for h in history if h["date"] == today and h["status"] == "완료"), None)
-    if done:
-        print(f"{today}: 이미 기록이 있음({done['where']}, {done['run_at']}), 건너뜀")
+    target = model.iso(d)
+    last_done = max((h["date"] for h in history if h["status"] == "완료"), default=None)
+    # 마지막 완료 기록 다음 영업일부터 target까지 빠진 날을 모두 채운다(수집 실패로 비었던 날 포함)
+    todo, q = [], model.qd(last_done) + 1 if last_done else d
+    while q <= d:
+        if cal.isBusinessDay(q):
+            todo.append(model.iso(q))
+        q += 1
+    if not todo:
+        print(f"{target}: 이미 기록이 있음, 건너뜀")
         return 0
     run_url = ""
     if os.environ.get("GITHUB_RUN_ID"):
         run_url = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
-    end = date.fromisoformat(today)
-    mh = market_history(products, end - timedelta(days=260), end, "naver")   # 날짜로 값을 찾는 출처(Yahoo는 장중엔 오늘 값만 줌)
-    history = [h for h in history if h["date"] != today]
-    prev = next((h for h in reversed(history) if h["date"] < today and h["status"] == "완료"), None)
-    e = revalue(today, mh, prev, cal, products, a.where, False, run_url)
-    history.append(e)
-    save_history(history, only={today})
+    end = date.fromisoformat(target)
+    mh = market_history(products, date.fromisoformat(todo[0]) - timedelta(days=260), end, "naver")   # 날짜로 값을 찾는 출처
+    code = 0
+    for day in todo:
+        history = [h for h in history if h["date"] != day]
+        prev = next((h for h in reversed(history) if h["date"] < day and h["status"] == "완료"), None)
+        e = revalue(day, mh, prev, cal, products, a.where, False, run_url)
+        history.append(e)
+        history.sort(key=lambda x: x["date"])
+        save_history(history, only={day} | ({prev["date"]} if prev else set()))
+        show(e)
+        if e["status"] != "완료":
+            code = 2
+            break                                         # 그 뒤 날짜는 전일 기록이 없으니 다음 실행에서
     report.write_all(history, cal)
-    show(e)
-    return 0 if e["status"] == "완료" else 2
-
+    return code
 
 if __name__ == "__main__":
     sys.exit(main())

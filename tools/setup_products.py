@@ -152,9 +152,16 @@ def main(nos: list[str]) -> None:
     have = {x["no"] for x in old}
     nos = nos or sorted(n for n in RCP if n not in have and n not in keep_skip)
     print(f"기존 상품 {len(old)}종, 다시 안 읽는 제외 {len(keep_skip)}종, 이번에 읽을 상품 {len(nos)}종")
-    hol = {str(y): data.krx_holidays(y) for y in (2026, 2027, 2028)}
-    (STATE / "krx_holidays.json").write_text(json.dumps(hol, ensure_ascii=False, indent=1), encoding="utf-8")
-    k200 = {r["date"]: r["close"] for r in data.krx_index_history("k200", date(2026, 5, 1), date.today())}
+    hf = STATE / "krx_holidays.json"
+    hol = json.loads(hf.read_text(encoding="utf-8")) if hf.exists() else {}
+    for y in (2026, 2027, 2028):
+        if str(y) not in hol:
+            try:
+                hol[str(y)] = data.krx_holidays(y)
+            except Exception as ex:                       # 해외 IP 차단 등: 있는 휴장일 파일을 그대로 쓴다
+                print(f"{y}년 휴장일을 받지 못해 기존 파일 사용: {ex}")
+    hf.write_text(json.dumps(hol, ensure_ascii=False, indent=1), encoding="utf-8")
+    k200 = data.k200_closes(date(2026, 5, 1), date.today())
     found = {}
     for rcp in sorted(set(RCP[n] for n in nos if n in RCP)):
         for sec in sections(rcp):

@@ -127,6 +127,38 @@ def krx_holidays(year: int) -> list[str]:
     return [r["calnd_dd"] for r in json.loads(body)["block1"]]
 
 
+KRX_CACHE = Path(__file__).resolve().parents[1] / "state" / "krx_cache.json"
+
+
+def load_krx_cache() -> dict | None:
+    return json.loads(KRX_CACHE.read_text(encoding="utf-8")) if KRX_CACHE.exists() else None
+
+
+def save_krx_cache(start: date, end: date) -> dict:
+    """한국거래소 지수 사이트에서 코스피200 종가·배당수익률과 VKOSPI를 받아 state/krx_cache.json에 합친다(국내 PC에서 실행)."""
+    k = {r["date"]: r for r in krx_index_history("k200", start, end)}
+    v = {r["date"]: r for r in krx_index_history("vkospi", start, end)}
+    old = load_krx_cache() or {"days": {}}
+    days = {**old["days"], **{d: {"k200": k[d]["close"], "div": k[d]["div"], "vkospi": v[d]["close"]} for d in k if d in v}}
+    out = {"source": "한국거래소 지수 사이트(index.krx.co.kr) 개별지수 데이터 화면", "url": KRX_IDX_DATA_PAGE,
+           "fetched_at": stamp(), "days": dict(sorted(days.items())[-400:])}
+    KRX_CACHE.write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
+    return out
+
+
+def k200_closes(start: date, end: date) -> dict[str, float]:
+    """최초기준가격용 코스피200 종가: KRX 직접 → 국내 PC가 올린 KRX 값 → 네이버 금융 차트(같은 KRX 종가)."""
+    try:
+        return {r["date"]: r["close"] for r in krx_index_history("k200", start, end)}
+    except Exception:
+        out = {d: v["k200"] for d, v in (load_krx_cache() or {"days": {}})["days"].items()}
+        try:
+            out = {**naver_k200_history(), **out}
+        except Exception:
+            pass
+        return out
+
+
 class MarketHistory:
     """평가에 필요한 일별 시계열을 한 번에 받아 두고 날짜로 꺼낸다(원자료는 저장소에 남기지 않는다)."""
 
@@ -134,6 +166,7 @@ class MarketHistory:
         self.fetched_at = stamp()
         self.errors: dict[str, str] = {}
         self.k200, self.vk, self.ktb = {}, {}, []
+        self.krx_via = "직접 조회"
         try:
             self.k200 = {r["date"]: r for r in krx_index_history("k200", start, end)}
         except Exception as e:
@@ -142,6 +175,18 @@ class MarketHistory:
             self.vk = {r["date"]: r for r in krx_index_history("vkospi", start, end)}
         except Exception as e:
             self.errors["VKOSPI"] = str(e)
+        if "코스피200" in self.errors or "VKOSPI" in self.errors:
+            # 한국거래소 지수 사이트는 해외 IP(GitHub 서버)를 막는다(403). 국내 PC가 받아 올린 KRX 값(state/krx_cache.json)을 쓴다.
+            cache = load_krx_cache()
+            if cache:
+                for d, v in cache["days"].items():
+                    if start.isoformat() <= d <= end.isoformat():
+                        self.k200.setdefault(d, {"date": d, "close": v["k200"], "div": v["div"]})
+                        self.vk.setdefault(d, {"date": d, "close": v["vkospi"], "div": 0.0})
+                self.krx_via = f"국내 PC가 받아 올린 KRX 값(받은 시각 {cache['fetched_at']})"
+                for k in ("코스피200", "VKOSPI"):
+                    if k in self.errors:
+                        self.errors[k] = "해외 IP 차단(403) → " + self.krx_via
         try:
             self.ktb = ecos_ktb3y_history(start - timedelta(days=20), end)
         except Exception as e:
