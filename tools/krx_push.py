@@ -28,7 +28,7 @@ def main() -> int:
     if r.returncode:
         print("pull 실패:", r.stderr.strip())
     old = data.load_krx_cache() or {"days": {}}
-    out = data.save_krx_cache(today - timedelta(days=40), today)
+    out = data.save_krx_cache(today - timedelta(days=300), today)   # 상관(120일)·변동성 계산에 쓰이도록 길게
     new_days = sorted(set(out["days"]) - set(old["days"]))
     changed = any(old["days"].get(d) != v for d, v in out["days"].items())
     print(f"{data.stamp()} KRX 값 {len(out['days'])}일(새로 {', '.join(new_days) or '없음'})")
