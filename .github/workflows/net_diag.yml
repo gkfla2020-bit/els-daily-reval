@@ -1,0 +1,10 @@
+name: 접속 점검(개발용)
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/net_diag.py
