@@ -154058,6 +154058,116 @@
    "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120000264",
    "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261120000264&dcmNo=11667921&eleId=11&offset=50931&length=46931&dtd=dart4.xsd",
    "name": "KB able ELS 제4650호 파생결합증권(주가연계증권) (매우높은위험 / 1등급, 원금비보장형)"
+  },
+  {
+   "id": "하나증권 ELS 18012회",
+   "short": "하나 18012회",
+   "no": "18012",
+   "issuer": "하나증권",
+   "assets": [
+    "EUROSTOXX50",
+    "NKY225",
+    "S&P500"
+   ],
+   "underlying": "EUROSTOXX50 · NKY225 · S&P500",
+   "initial": [
+    6137.35986328125,
+    60355.8515625,
+    7404.2001953125
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "2.9년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "initial_date": "2026-12-01",
+   "obs_dates": [
+    "2027-06-01",
+    "2027-12-01",
+    "2028-06-01",
+    "2028-12-01",
+    "2029-06-01"
+   ],
+   "strikes": [
+    0.85,
+    0.85,
+    0.8,
+    0.75,
+    0.7
+   ],
+   "amounts": [
+    103.75,
+    107.5,
+    111.25,
+    115.0,
+    118.75
+   ],
+   "final_date": "2029-11-30",
+   "final_strike": 0.65,
+   "final_amount": 122.5,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "7.50%",
+   "raw_assets": [
+    "EURO STOXX50 지수",
+    "NIKKEI225 지수",
+    "S&P500 지수"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119000278",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261119000278&dcmNo=11666310&eleId=50&offset=601197&length=42403&dtd=dart4.xsd",
+   "name": "하나증권 제18012회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "하나증권 ELS 18014회",
+   "short": "하나 18014회",
+   "no": "18014",
+   "issuer": "하나증권",
+   "assets": [
+    "EUROSTOXX50",
+    "NKY225",
+    "S&P500"
+   ],
+   "underlying": "EUROSTOXX50 · NKY225 · S&P500",
+   "initial": [
+    6137.35986328125,
+    60355.8515625,
+    7404.2001953125
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "2.9년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "initial_date": "2026-12-01",
+   "obs_dates": [
+    "2027-06-01",
+    "2027-12-01",
+    "2028-06-01",
+    "2028-12-01",
+    "2029-06-01"
+   ],
+   "strikes": [
+    0.85,
+    0.85,
+    0.8,
+    0.8,
+    0.75
+   ],
+   "amounts": [
+    104.7,
+    109.4,
+    114.1,
+    118.8,
+    123.5
+   ],
+   "final_date": "2029-11-30",
+   "final_strike": 0.65,
+   "final_amount": 128.2,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "9.40%",
+   "raw_assets": [
+    "EURO STOXX50 지수",
+    "NIKKEI225 지수",
+    "S&P500 지수"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119000278",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261119000278&dcmNo=11666310&eleId=76&offset=870443&length=42940&dtd=dart4.xsd",
+   "name": "하나증권 제18014회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)"
   }
  ]
 }
