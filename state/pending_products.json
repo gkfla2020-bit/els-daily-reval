@@ -1961,55 +1961,6 @@
    "2029-06-04"
   ],
   "strikes": [
-   0.8,
-   0.75,
-   0.75,
-   0.7,
-   0.65
-  ],
-  "amounts": [
-   104.8,
-   109.6,
-   114.4,
-   119.2,
-   124.0
-  ],
-  "final_date": "2029-12-04",
-  "final_strike": 0.6,
-  "final_amount": 128.8,
-  "ki": 0.5,
-  "ki_free_amount": 128.8,
-  "annual": "9.60%",
-  "name": "유안타 MY 파생결합증권(ELS) 제5901호 (매우높은위험, 원금비보장형)",
-  "raw_assets": [
-   "KOSPI200 지수"
-  ],
-  "series": "5901",
-  "rcp": "20261130000983",
-  "k": 0,
-  "key": "유안타증권 5901회",
-  "res": [
-   {
-    "name": "KOSPI200",
-    "yahoo": null,
-    "ccy": "KRW",
-    "div": null,
-    "kind": "index"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000983",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261130000983&dcmNo=11682559&eleId=11&offset=130075&length=39052&dtd=dart4.xsd"
- },
- {
-  "initial_date": "2026-12-09",
-  "obs_dates": [
-   "2027-06-04",
-   "2027-12-06",
-   "2028-06-05",
-   "2028-12-05",
-   "2029-06-04"
-  ],
-  "strikes": [
    0.75,
    0.75,
    0.7,
@@ -2130,63 +2081,6 @@
   ],
   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000983",
   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261130000983&dcmNo=11682559&eleId=63&offset=887866&length=42856&dtd=dart4.xsd"
- },
- {
-  "initial_date": "2026-12-09",
-  "obs_dates": [
-   "2027-06-04",
-   "2027-12-06",
-   "2028-06-05",
-   "2028-12-04",
-   "2029-06-04"
-  ],
-  "strikes": [
-   0.75,
-   0.65,
-   0.6,
-   0.55,
-   0.5
-  ],
-  "amounts": [
-   106.55,
-   113.1,
-   119.65,
-   126.2,
-   132.75
-  ],
-  "final_date": "2029-12-05",
-  "final_strike": 0.45,
-  "final_amount": 139.3,
-  "ki": 0.25,
-  "ki_free_amount": 139.3,
-  "annual": "13.10%",
-  "name": "유안타 홈런H 파생결합증권(ELS) 제5906호 (매우높은위험, 원금비보장형)",
-  "raw_assets": [
-   "삼성전자 보통주",
-   "SK하이닉스 보통주"
-  ],
-  "series": "5906",
-  "rcp": "20261130000983",
-  "k": 5,
-  "key": "유안타증권 5906회",
-  "res": [
-   {
-    "name": "삼성전자",
-    "yahoo": "005930.KS",
-    "ccy": "KRW",
-    "div": 0.0,
-    "kind": "stock"
-   },
-   {
-    "name": "SK하이닉스",
-    "yahoo": "000660.KS",
-    "ccy": "KRW",
-    "div": 0.0,
-    "kind": "stock"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000983",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261130000983&dcmNo=11682559&eleId=76&offset=1097877&length=39361&dtd=dart4.xsd"
  },
  {
   "initial_date": "2026-12-11",
@@ -3071,201 +2965,6 @@
   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261124000364&dcmNo=11672313&eleId=37&offset=340349&length=40285&dtd=dart4.xsd"
  },
  {
-  "initial_date": "2026-12-08",
-  "obs_dates": [
-   "2027-06-08",
-   "2027-12-08",
-   "2028-06-08",
-   "2028-12-08",
-   "2029-06-08"
-  ],
-  "strikes": [
-   0.85,
-   0.85,
-   0.8,
-   0.75,
-   0.7
-  ],
-  "amounts": [
-   106.1,
-   112.2,
-   118.3,
-   124.4,
-   130.5
-  ],
-  "final_date": "2029-12-07",
-  "final_strike": 0.65,
-  "final_amount": 136.6,
-  "ki": null,
-  "ki_free_amount": null,
-  "annual": "12.20%",
-  "name": "하나증권 제18028회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)",
-  "raw_assets": [
-   "KOSPI200 지수",
-   "EURO STOXX50 지수",
-   "S&P500 지수"
-  ],
-  "series": "18028",
-  "rcp": "20261126000692",
-  "k": 2,
-  "key": "하나증권 18028회",
-  "res": [
-   {
-    "name": "KOSPI200",
-    "yahoo": null,
-    "ccy": "KRW",
-    "div": null,
-    "kind": "index"
-   },
-   {
-    "name": "EUROSTOXX50",
-    "yahoo": "^STOXX50E",
-    "ccy": "EUR",
-    "div": 0.03,
-    "kind": "index"
-   },
-   {
-    "name": "S&P500",
-    "yahoo": "^GSPC",
-    "ccy": "USD",
-    "div": 0.013,
-    "kind": "index"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000692",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261126000692&dcmNo=11676965&eleId=37&offset=476558&length=42394&dtd=dart4.xsd"
- },
- {
-  "initial_date": "2026-12-08",
-  "obs_dates": [
-   "2027-06-08",
-   "2027-12-08",
-   "2028-06-08",
-   "2028-12-08",
-   "2029-06-08"
-  ],
-  "strikes": [
-   0.85,
-   0.85,
-   0.8,
-   0.75,
-   0.7
-  ],
-  "amounts": [
-   104.2,
-   108.4,
-   112.6,
-   116.8,
-   121.0
-  ],
-  "final_date": "2029-12-07",
-  "final_strike": 0.65,
-  "final_amount": 125.2,
-  "ki": null,
-  "ki_free_amount": null,
-  "annual": "8.40%",
-  "name": "하나증권 제18029회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)",
-  "raw_assets": [
-   "EURO STOXX50 지수",
-   "NIKKEI225 지수",
-   "S&P500 지수"
-  ],
-  "series": "18029",
-  "rcp": "20261126000692",
-  "k": 3,
-  "key": "하나증권 18029회",
-  "res": [
-   {
-    "name": "EUROSTOXX50",
-    "yahoo": "^STOXX50E",
-    "ccy": "EUR",
-    "div": 0.03,
-    "kind": "index"
-   },
-   {
-    "name": "NKY225",
-    "yahoo": "^N225",
-    "ccy": "JPY",
-    "div": 0.018,
-    "kind": "index"
-   },
-   {
-    "name": "S&P500",
-    "yahoo": "^GSPC",
-    "ccy": "USD",
-    "div": 0.013,
-    "kind": "index"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000692",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261126000692&dcmNo=11676965&eleId=50&offset=610670&length=42403&dtd=dart4.xsd"
- },
- {
-  "initial_date": "2026-12-08",
-  "obs_dates": [
-   "2027-06-08",
-   "2027-12-08",
-   "2028-06-08",
-   "2028-12-08",
-   "2029-06-08"
-  ],
-  "strikes": [
-   0.85,
-   0.85,
-   0.8,
-   0.8,
-   0.75
-  ],
-  "amounts": [
-   105.25,
-   110.5,
-   115.75,
-   121.0,
-   126.25
-  ],
-  "final_date": "2029-12-07",
-  "final_strike": 0.65,
-  "final_amount": 131.5,
-  "ki": null,
-  "ki_free_amount": null,
-  "annual": "10.50%",
-  "name": "하나증권 제18031회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)",
-  "raw_assets": [
-   "EURO STOXX50 지수",
-   "NIKKEI225 지수",
-   "S&P500 지수"
-  ],
-  "series": "18031",
-  "rcp": "20261126000692",
-  "k": 5,
-  "key": "하나증권 18031회",
-  "res": [
-   {
-    "name": "EUROSTOXX50",
-    "yahoo": "^STOXX50E",
-    "ccy": "EUR",
-    "div": 0.03,
-    "kind": "index"
-   },
-   {
-    "name": "NKY225",
-    "yahoo": "^N225",
-    "ccy": "JPY",
-    "div": 0.018,
-    "kind": "index"
-   },
-   {
-    "name": "S&P500",
-    "yahoo": "^GSPC",
-    "ccy": "USD",
-    "div": 0.013,
-    "kind": "index"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000692",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261126000692&dcmNo=11676965&eleId=76&offset=879916&length=42950&dtd=dart4.xsd"
- },
- {
   "initial_date": "2026-12-11",
   "obs_dates": [
    "2027-06-11",
@@ -3443,603 +3142,6 @@
   ],
   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125000294",
   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261125000294&dcmNo=11673929&eleId=37&offset=342832&length=39365&dtd=dart4.xsd"
- },
- {
-  "initial_date": "2026-12-08",
-  "obs_dates": [
-   "2027-06-03",
-   "2027-12-03",
-   "2028-06-02",
-   "2028-12-05",
-   "2029-06-04"
-  ],
-  "strikes": [
-   0.75,
-   0.75,
-   0.75,
-   0.7,
-   0.7
-  ],
-  "amounts": [
-   103.85,
-   107.7,
-   111.55,
-   115.4,
-   119.25
-  ],
-  "final_date": "2029-12-04",
-  "final_strike": 0.7,
-  "final_amount": 123.1,
-  "ki": 0.35,
-  "ki_free_amount": 123.1,
-  "annual": "7.70%",
-  "name": "트루 파생결합증권(주가연계증권) 제19255회 (매우높은위험,원금비보장형)",
-  "raw_assets": [
-   "KOSPI200",
-   "S&P500",
-   "EUROSTOXX50"
-  ],
-  "series": "19255",
-  "rcp": "20261127001253",
-  "k": 2,
-  "key": "한국투자증권 19255회",
-  "res": [
-   {
-    "name": "KOSPI200",
-    "yahoo": null,
-    "ccy": "KRW",
-    "div": null,
-    "kind": "index"
-   },
-   {
-    "name": "S&P500",
-    "yahoo": "^GSPC",
-    "ccy": "USD",
-    "div": 0.013,
-    "kind": "index"
-   },
-   {
-    "name": "EUROSTOXX50",
-    "yahoo": "^STOXX50E",
-    "ccy": "EUR",
-    "div": 0.03,
-    "kind": "index"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001253",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261127001253&dcmNo=11679555&eleId=37&offset=543288&length=43667&dtd=dart4.xsd"
- },
- {
-  "initial_date": "2026-12-08",
-  "obs_dates": [
-   "2027-06-03",
-   "2027-12-03",
-   "2028-06-02",
-   "2028-12-05",
-   "2029-06-04"
-  ],
-  "strikes": [
-   0.75,
-   0.75,
-   0.75,
-   0.7,
-   0.7
-  ],
-  "amounts": [
-   104.25,
-   108.5,
-   112.75,
-   117.0,
-   121.25
-  ],
-  "final_date": "2029-12-04",
-  "final_strike": 0.7,
-  "final_amount": 125.5,
-  "ki": 0.35,
-  "ki_free_amount": 125.5,
-  "annual": "8.50%",
-  "name": "트루 파생결합증권(주가연계증권) 제19256회 (매우높은위험,원금비보장형)",
-  "raw_assets": [
-   "KOSPI200",
-   "S&P500",
-   "NIKKEI225"
-  ],
-  "series": "19256",
-  "rcp": "20261127001253",
-  "k": 3,
-  "key": "한국투자증권 19256회",
-  "res": [
-   {
-    "name": "KOSPI200",
-    "yahoo": null,
-    "ccy": "KRW",
-    "div": null,
-    "kind": "index"
-   },
-   {
-    "name": "S&P500",
-    "yahoo": "^GSPC",
-    "ccy": "USD",
-    "div": 0.013,
-    "kind": "index"
-   },
-   {
-    "name": "NKY225",
-    "yahoo": "^N225",
-    "ccy": "JPY",
-    "div": 0.018,
-    "kind": "index"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001253",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261127001253&dcmNo=11679555&eleId=50&offset=684308&length=43652&dtd=dart4.xsd"
- },
- {
-  "initial_date": "2026-12-08",
-  "obs_dates": [
-   "2027-04-05",
-   "2027-08-03",
-   "2027-12-03",
-   "2028-04-04",
-   "2028-08-03",
-   "2028-12-05",
-   "2029-04-03",
-   "2029-08-03"
-  ],
-  "strikes": [
-   0.85,
-   0.85,
-   0.85,
-   0.8,
-   0.8,
-   0.8,
-   0.75,
-   0.7
-  ],
-  "amounts": [
-   103.2,
-   106.4,
-   109.6,
-   112.8,
-   116.0,
-   119.2,
-   122.4,
-   125.6
-  ],
-  "final_date": "2029-12-04",
-  "final_strike": 0.65,
-  "final_amount": 128.8,
-  "ki": 0.35,
-  "ki_free_amount": 128.8,
-  "annual": "9.60%",
-  "name": "트루 파생결합증권(주가연계증권) 제19257회 (매우높은위험,원금비보장형)",
-  "raw_assets": [
-   "KOSPI200",
-   "S&P500",
-   "NIKKEI225"
-  ],
-  "series": "19257",
-  "rcp": "20261127001253",
-  "k": 4,
-  "key": "한국투자증권 19257회",
-  "res": [
-   {
-    "name": "KOSPI200",
-    "yahoo": null,
-    "ccy": "KRW",
-    "div": null,
-    "kind": "index"
-   },
-   {
-    "name": "S&P500",
-    "yahoo": "^GSPC",
-    "ccy": "USD",
-    "div": 0.013,
-    "kind": "index"
-   },
-   {
-    "name": "NKY225",
-    "yahoo": "^N225",
-    "ccy": "JPY",
-    "div": 0.018,
-    "kind": "index"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001253",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261127001253&dcmNo=11679555&eleId=63&offset=825173&length=47158&dtd=dart4.xsd"
- },
- {
-  "initial_date": "2026-12-08",
-  "obs_dates": [
-   "2027-04-05",
-   "2027-08-03",
-   "2027-12-03",
-   "2028-04-04",
-   "2028-08-03",
-   "2028-12-05",
-   "2029-04-03",
-   "2029-08-03"
-  ],
-  "strikes": [
-   0.9,
-   0.9,
-   0.85,
-   0.8,
-   0.8,
-   0.8,
-   0.75,
-   0.7
-  ],
-  "amounts": [
-   102.5,
-   105.0,
-   107.5,
-   110.0,
-   112.5,
-   115.0,
-   117.5,
-   120.0
-  ],
-  "final_date": "2029-12-04",
-  "final_strike": 0.7,
-  "final_amount": 122.5,
-  "ki": 0.4,
-  "ki_free_amount": 122.5,
-  "annual": "7.50%",
-  "name": "트루 파생결합증권(주가연계증권) 제19258회 (높은위험,원금비보장형)",
-  "raw_assets": [
-   "S&P500",
-   "NIKKEI225",
-   "EUROSTOXX50"
-  ],
-  "series": "19258",
-  "rcp": "20261127001253",
-  "k": 5,
-  "key": "한국투자증권 19258회",
-  "res": [
-   {
-    "name": "S&P500",
-    "yahoo": "^GSPC",
-    "ccy": "USD",
-    "div": 0.013,
-    "kind": "index"
-   },
-   {
-    "name": "NKY225",
-    "yahoo": "^N225",
-    "ccy": "JPY",
-    "div": 0.018,
-    "kind": "index"
-   },
-   {
-    "name": "EUROSTOXX50",
-    "yahoo": "^STOXX50E",
-    "ccy": "EUR",
-    "div": 0.03,
-    "kind": "index"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001253",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261127001253&dcmNo=11679555&eleId=76&offset=969630&length=47183&dtd=dart4.xsd"
- },
- {
-  "initial_date": "2026-12-08",
-  "obs_dates": [
-   "2027-04-05",
-   "2027-08-03",
-   "2027-12-03",
-   "2028-04-04",
-   "2028-08-03",
-   "2028-12-05",
-   "2029-04-03",
-   "2029-08-03"
-  ],
-  "strikes": [
-   0.9,
-   0.9,
-   0.85,
-   0.8,
-   0.8,
-   0.8,
-   0.75,
-   0.7
-  ],
-  "amounts": [
-   104.1,
-   108.2,
-   112.3,
-   116.4,
-   120.5,
-   124.6,
-   128.7,
-   132.8
-  ],
-  "final_date": "2029-12-04",
-  "final_strike": 0.7,
-  "final_amount": 136.9,
-  "ki": 0.4,
-  "ki_free_amount": 136.9,
-  "annual": "12.30%",
-  "name": "트루 파생결합증권(주가연계증권) 제19259회 (매우높은위험,원금비보장형)",
-  "raw_assets": [
-   "KOSPI200",
-   "S&P500",
-   "NIKKEI225"
-  ],
-  "series": "19259",
-  "rcp": "20261127001253",
-  "k": 6,
-  "key": "한국투자증권 19259회",
-  "res": [
-   {
-    "name": "KOSPI200",
-    "yahoo": null,
-    "ccy": "KRW",
-    "div": null,
-    "kind": "index"
-   },
-   {
-    "name": "S&P500",
-    "yahoo": "^GSPC",
-    "ccy": "USD",
-    "div": 0.013,
-    "kind": "index"
-   },
-   {
-    "name": "NKY225",
-    "yahoo": "^N225",
-    "ccy": "JPY",
-    "div": 0.018,
-    "kind": "index"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001253",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261127001253&dcmNo=11679555&eleId=89&offset=1114206&length=47174&dtd=dart4.xsd"
- },
- {
-  "initial_date": "2026-12-08",
-  "obs_dates": [
-   "2027-06-03",
-   "2027-12-03",
-   "2028-06-02",
-   "2028-12-05",
-   "2029-06-04"
-  ],
-  "strikes": [
-   0.85,
-   0.85,
-   0.8,
-   0.8,
-   0.75
-  ],
-  "amounts": [
-   106.2,
-   112.4,
-   118.6,
-   124.8,
-   131.0
-  ],
-  "final_date": "2029-12-04",
-  "final_strike": 0.7,
-  "final_amount": 137.2,
-  "ki": 0.4,
-  "ki_free_amount": 137.2,
-  "annual": "12.40%",
-  "name": "트루 파생결합증권(주가연계증권) 제19262회 (매우높은위험,원금비보장형)",
-  "raw_assets": [
-   "KOSPI200",
-   "S&P500",
-   "EUROSTOXX50"
-  ],
-  "series": "19262",
-  "rcp": "20261127001253",
-  "k": 9,
-  "key": "한국투자증권 19262회",
-  "res": [
-   {
-    "name": "KOSPI200",
-    "yahoo": null,
-    "ccy": "KRW",
-    "div": null,
-    "kind": "index"
-   },
-   {
-    "name": "S&P500",
-    "yahoo": "^GSPC",
-    "ccy": "USD",
-    "div": 0.013,
-    "kind": "index"
-   },
-   {
-    "name": "EUROSTOXX50",
-    "yahoo": "^STOXX50E",
-    "ccy": "EUR",
-    "div": 0.03,
-    "kind": "index"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001253",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261127001253&dcmNo=11679555&eleId=128&offset=1554165&length=44550&dtd=dart4.xsd"
- },
- {
-  "initial_date": "2026-12-08",
-  "obs_dates": [
-   "2027-06-03",
-   "2027-12-03",
-   "2028-06-02",
-   "2028-12-05",
-   "2029-06-04"
-  ],
-  "strikes": [
-   0.75,
-   0.75,
-   0.7,
-   0.7,
-   0.65
-  ],
-  "amounts": [
-   106.5,
-   113.0,
-   119.5,
-   126.0,
-   132.5
-  ],
-  "final_date": "2029-12-04",
-  "final_strike": 0.5,
-  "final_amount": 139.0,
-  "ki": 0.25,
-  "ki_free_amount": 139.0,
-  "annual": "13.00%",
-  "name": "트루 파생결합증권(주가연계증권) 제19270회 (매우높은위험,원금비보장형)",
-  "raw_assets": [
-   "TESLA INC (TSLA)",
-   "NVIDIA CORP (NVDA)"
-  ],
-  "series": "19270",
-  "rcp": "20261127001253",
-  "k": 17,
-  "key": "한국투자증권 19270회",
-  "res": [
-   {
-    "name": "TSLA",
-    "yahoo": "TSLA",
-    "ccy": "USD",
-    "div": 0.0,
-    "kind": "stock"
-   },
-   {
-    "name": "NVDA",
-    "yahoo": "NVDA",
-    "ccy": "USD",
-    "div": 0.0,
-    "kind": "stock"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001253",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261127001253&dcmNo=11679555&eleId=232&offset=2834214&length=43672&dtd=dart4.xsd"
- },
- {
-  "initial_date": "2026-12-08",
-  "obs_dates": [
-   "2027-06-03",
-   "2027-12-03",
-   "2028-06-02",
-   "2028-12-05",
-   "2029-06-04"
-  ],
-  "strikes": [
-   0.75,
-   0.75,
-   0.7,
-   0.7,
-   0.65
-  ],
-  "amounts": [
-   110.3,
-   120.6,
-   130.9,
-   141.2,
-   151.5
-  ],
-  "final_date": "2029-12-04",
-  "final_strike": 0.5,
-  "final_amount": 161.8,
-  "ki": 0.25,
-  "ki_free_amount": 161.8,
-  "annual": "20.60%",
-  "name": "트루 파생결합증권(주가연계증권) 제19271회 (매우높은위험,원금비보장형)",
-  "raw_assets": [
-   "ADVANCED MICRO DEVICES INC (AMD)",
-   "MICRON TECHNOLOGY INC(MU)"
-  ],
-  "series": "19271",
-  "rcp": "20261127001253",
-  "k": 18,
-  "key": "한국투자증권 19271회",
-  "res": [
-   {
-    "name": "AMD",
-    "yahoo": "AMD",
-    "ccy": "USD",
-    "div": 0.0,
-    "kind": "stock"
-   },
-   {
-    "name": "MU",
-    "yahoo": "MU",
-    "ccy": "USD",
-    "div": 0.0,
-    "kind": "stock"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001253",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261127001253&dcmNo=11679555&eleId=245&offset=2996852&length=43823&dtd=dart4.xsd"
- },
- {
-  "initial_date": "2026-12-08",
-  "obs_dates": [
-   "2027-04-05",
-   "2027-08-03",
-   "2027-12-03",
-   "2028-04-04",
-   "2028-08-03",
-   "2028-12-05",
-   "2029-04-03",
-   "2029-08-03"
-  ],
-  "strikes": [
-   0.8,
-   0.8,
-   0.75,
-   0.75,
-   0.7,
-   0.7,
-   0.65,
-   0.6
-  ],
-  "amounts": [
-   106.17,
-   112.34,
-   118.51,
-   124.68,
-   130.85,
-   137.02,
-   143.19,
-   149.36
-  ],
-  "final_date": "2029-12-04",
-  "final_strike": 0.5,
-  "final_amount": 155.53,
-  "ki": 0.3,
-  "ki_free_amount": 155.53,
-  "annual": "18.51%",
-  "name": "트루 파생결합증권(주가연계증권) 제19272회 (매우높은위험,원금비보장형)",
-  "raw_assets": [
-   "NVIDIA CORP (NVDA)",
-   "Palantir Technologies Inc. Class A (PLTR)"
-  ],
-  "series": "19272",
-  "rcp": "20261127001253",
-  "k": 19,
-  "key": "한국투자증권 19272회",
-  "res": [
-   {
-    "name": "NVDA",
-    "yahoo": "NVDA",
-    "ccy": "USD",
-    "div": 0.0,
-    "kind": "stock"
-   },
-   {
-    "name": "PLTR",
-    "yahoo": "PLTR",
-    "ccy": "USD",
-    "div": 0.0,
-    "kind": "stock"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001253",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261127001253&dcmNo=11679555&eleId=258&offset=3152081&length=47392&dtd=dart4.xsd"
  },
  {
   "initial_date": "2026-12-11",
@@ -11319,5 +10421,754 @@
   ],
   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000108",
   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261208000108&dcmNo=11693679&eleId=102&offset=1206860&length=47244&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-18",
+  "obs_dates": [
+   "2027-06-17",
+   "2027-12-17",
+   "2028-06-16",
+   "2028-12-18",
+   "2029-06-18"
+  ],
+  "strikes": [
+   0.8,
+   0.75,
+   0.75,
+   0.7,
+   0.65
+  ],
+  "amounts": [
+   109.3,
+   118.6,
+   127.9,
+   137.2,
+   146.5
+  ],
+  "final_date": "2029-12-18",
+  "final_strike": 0.6,
+  "final_amount": 155.8,
+  "ki": null,
+  "ki_free_amount": null,
+  "annual": "–",
+  "name": "메리츠증권 Super 파생결합증권(주가연계증권) 제752회 (매우 높은 위험, 원금비보장형)",
+  "raw_assets": [
+   "SK하이닉스 보통주",
+   "Micron Technology Inc."
+  ],
+  "series": "752",
+  "rcp": "20261209000104",
+  "k": 0,
+  "key": "메리츠증권 752회",
+  "res": [
+   {
+    "name": "SK하이닉스",
+    "yahoo": "000660.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "MU",
+    "yahoo": "MU",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000104",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261209000104&dcmNo=11695141&eleId=11&offset=129800&length=39362&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-18",
+  "obs_dates": [
+   "2027-06-17",
+   "2027-12-17",
+   "2028-06-16",
+   "2028-12-18",
+   "2029-06-18"
+  ],
+  "strikes": [
+   0.85,
+   0.8,
+   0.75,
+   0.7,
+   0.7
+  ],
+  "amounts": [
+   114.5,
+   129.0,
+   143.5,
+   158.0,
+   172.5
+  ],
+  "final_date": "2029-12-18",
+  "final_strike": 0.6,
+  "final_amount": 187.0,
+  "ki": null,
+  "ki_free_amount": null,
+  "annual": "–",
+  "name": "메리츠증권 Super 파생결합증권(주가연계증권) 제754회 (매우 높은 위험, 원금비보장형)",
+  "raw_assets": [
+   "Palantir Technologies Inc. Class A",
+   "INTEL"
+  ],
+  "series": "754",
+  "rcp": "20261209000104",
+  "k": 2,
+  "key": "메리츠증권 754회",
+  "res": [
+   {
+    "name": "PLTR",
+    "yahoo": "PLTR",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "INTC",
+    "yahoo": "INTC",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000104",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261209000104&dcmNo=11695141&eleId=37&offset=375510&length=39313&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-18",
+  "obs_dates": [
+   "2027-06-16",
+   "2027-12-15",
+   "2028-06-14",
+   "2028-12-13",
+   "2029-06-13"
+  ],
+  "strikes": [
+   0.8,
+   0.8,
+   0.75,
+   0.75,
+   0.7
+  ],
+  "amounts": [
+   104.75,
+   109.5,
+   114.25,
+   119.0,
+   123.75
+  ],
+  "final_date": "2029-12-12",
+  "final_strike": 0.7,
+  "final_amount": 128.5,
+  "ki": null,
+  "ki_free_amount": null,
+  "annual": "–",
+  "name": "메리츠증권 Super 파생결합증권(주가연계증권) 제756회 (높은 위험, 원금비보장형)",
+  "raw_assets": [
+   "KOSPI200지수",
+   "NIKKEI225지수",
+   "EuroStoxx50지수"
+  ],
+  "series": "756",
+  "rcp": "20261209000104",
+  "k": 4,
+  "key": "메리츠증권 756회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "NKY225",
+    "yahoo": "^N225",
+    "ccy": "JPY",
+    "div": 0.018,
+    "kind": "index"
+   },
+   {
+    "name": "EUROSTOXX50",
+    "yahoo": "^STOXX50E",
+    "ccy": "EUR",
+    "div": 0.03,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000104",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261209000104&dcmNo=11695141&eleId=63&offset=602790&length=39335&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-18",
+  "obs_dates": [
+   "2027-04-14",
+   "2027-08-18",
+   "2027-12-15",
+   "2028-04-19",
+   "2028-08-16",
+   "2028-12-13",
+   "2029-04-18",
+   "2029-08-14"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.8,
+   0.8,
+   0.8,
+   0.75,
+   0.75,
+   0.7
+  ],
+  "amounts": [
+   104.34,
+   108.68,
+   113.02,
+   117.36,
+   121.7,
+   126.04,
+   130.38,
+   134.72
+  ],
+  "final_date": "2029-12-12",
+  "final_strike": 0.7,
+  "final_amount": 139.06,
+  "ki": null,
+  "ki_free_amount": null,
+  "annual": "–",
+  "name": "메리츠증권 Super 파생결합증권(주가연계증권) 제757회 (높은 위험, 원금비보장형)",
+  "raw_assets": [
+   "KOSPI200지수",
+   "NIKKEI225지수",
+   "EuroStoxx50지수"
+  ],
+  "series": "757",
+  "rcp": "20261209000104",
+  "k": 5,
+  "key": "메리츠증권 757회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "NKY225",
+    "yahoo": "^N225",
+    "ccy": "JPY",
+    "div": 0.018,
+    "kind": "index"
+   },
+   {
+    "name": "EUROSTOXX50",
+    "yahoo": "^STOXX50E",
+    "ccy": "EUR",
+    "div": 0.03,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000104",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261209000104&dcmNo=11695141&eleId=76&offset=699514&length=41573&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-18",
+  "obs_dates": [
+   "2027-06-18",
+   "2027-12-17",
+   "2028-06-16",
+   "2028-12-18",
+   "2029-06-18"
+  ],
+  "strikes": [
+   0.75,
+   0.75,
+   0.75,
+   0.7,
+   0.7
+  ],
+  "amounts": [
+   105.0,
+   110.0,
+   115.0,
+   120.0,
+   125.0
+  ],
+  "final_date": "2029-12-18",
+  "final_strike": 0.65,
+  "final_amount": 130.0,
+  "ki": null,
+  "ki_free_amount": null,
+  "annual": "–",
+  "name": "메리츠증권 Super 파생결합증권(주가연계증권) 제758회 (높은 위험, 원금비보장형)",
+  "raw_assets": [
+   "KOSPI200지수",
+   "NIKKEI225지수",
+   "EuroStoxx50지수"
+  ],
+  "series": "758",
+  "rcp": "20261209000104",
+  "k": 6,
+  "key": "메리츠증권 758회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "NKY225",
+    "yahoo": "^N225",
+    "ccy": "JPY",
+    "div": 0.018,
+    "kind": "index"
+   },
+   {
+    "name": "EUROSTOXX50",
+    "yahoo": "^STOXX50E",
+    "ccy": "EUR",
+    "div": 0.03,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000104",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261209000104&dcmNo=11695141&eleId=89&offset=798476&length=39352&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-18",
+  "obs_dates": [
+   "2027-06-18",
+   "2027-12-17",
+   "2028-06-16",
+   "2028-12-18",
+   "2029-06-18"
+  ],
+  "strikes": [
+   0.8,
+   0.8,
+   0.75,
+   0.75,
+   0.7
+  ],
+  "amounts": [
+   105.5,
+   111.0,
+   116.5,
+   122.0,
+   127.5
+  ],
+  "final_date": "2029-12-18",
+  "final_strike": 0.7,
+  "final_amount": 133.0,
+  "ki": null,
+  "ki_free_amount": null,
+  "annual": "–",
+  "name": "메리츠증권 Super 파생결합증권(주가연계증권) 제759회 (높은 위험, 원금비보장형)",
+  "raw_assets": [
+   "KOSPI200지수",
+   "NIKKEI225지수",
+   "EuroStoxx50지수"
+  ],
+  "series": "759",
+  "rcp": "20261209000104",
+  "k": 7,
+  "key": "메리츠증권 759회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "NKY225",
+    "yahoo": "^N225",
+    "ccy": "JPY",
+    "div": 0.018,
+    "kind": "index"
+   },
+   {
+    "name": "EUROSTOXX50",
+    "yahoo": "^STOXX50E",
+    "ccy": "EUR",
+    "div": 0.03,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000104",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261209000104&dcmNo=11695141&eleId=102&offset=895219&length=39345&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-18",
+  "obs_dates": [
+   "2027-06-17",
+   "2027-12-17",
+   "2028-06-16",
+   "2028-12-18",
+   "2029-06-18"
+  ],
+  "strikes": [
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.7
+  ],
+  "amounts": [
+   109.0,
+   118.0,
+   127.0,
+   136.0,
+   145.0
+  ],
+  "final_date": "2029-12-18",
+  "final_strike": 0.65,
+  "final_amount": 154.0,
+  "ki": 0.4,
+  "ki_free_amount": 154.0,
+  "annual": "18.00%",
+  "name": "IBK투자증권 제3481회 파생결합증권(주가연계증권) (매우높은위험, 원금비보장형)",
+  "raw_assets": [
+   "삼성전자 보통주",
+   "SK하이닉스 보통주"
+  ],
+  "series": "3481",
+  "rcp": "20261208000279",
+  "k": 0,
+  "key": "아이비케이투자증권 3481회",
+  "res": [
+   {
+    "name": "삼성전자",
+    "yahoo": "005930.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "SK하이닉스",
+    "yahoo": "000660.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000279",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261208000279&dcmNo=11694285&eleId=11&offset=45473&length=42295&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-29",
+  "obs_dates": [
+   "2027-06-29",
+   "2027-12-29",
+   "2028-06-29",
+   "2028-12-28",
+   "2029-06-29"
+  ],
+  "strikes": [
+   0.65,
+   0.65,
+   0.65,
+   0.65,
+   0.6
+  ],
+  "amounts": [
+   104.05,
+   108.1,
+   112.15,
+   116.2,
+   120.25
+  ],
+  "final_date": "2029-12-28",
+  "final_strike": 0.6,
+  "final_amount": 124.3,
+  "ki": null,
+  "ki_free_amount": null,
+  "annual": "8.10%",
+  "name": "키움증권 제4387회 파생결합증권 (주가연계증권) (2등급, 높은위험)",
+  "raw_assets": [
+   "KOSPI200 지수",
+   "S&P500 지수",
+   "EuroStoxx50 지수"
+  ],
+  "series": "4387",
+  "rcp": "20261209000066",
+  "k": 0,
+  "key": "키움증권 4387회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "S&P500",
+    "yahoo": "^GSPC",
+    "ccy": "USD",
+    "div": 0.013,
+    "kind": "index"
+   },
+   {
+    "name": "EUROSTOXX50",
+    "yahoo": "^STOXX50E",
+    "ccy": "EUR",
+    "div": 0.03,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000066",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261209000066&dcmNo=11694997&eleId=11&offset=51299&length=37011&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-29",
+  "obs_dates": [
+   "2027-06-29",
+   "2027-12-29",
+   "2028-06-29",
+   "2028-12-28",
+   "2029-06-29"
+  ],
+  "strikes": [
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.6
+  ],
+  "amounts": [
+   104.5,
+   109.0,
+   113.5,
+   118.0,
+   122.5
+  ],
+  "final_date": "2029-12-28",
+  "final_strike": 0.6,
+  "final_amount": 127.0,
+  "ki": null,
+  "ki_free_amount": null,
+  "annual": "9.00%",
+  "name": "하나증권 제18051회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)",
+  "raw_assets": [
+   "KOSPI200 지수"
+  ],
+  "series": "18051",
+  "rcp": "20261208000259",
+  "k": 0,
+  "key": "하나증권 18051회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000259",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261208000259&dcmNo=11694172&eleId=11&offset=88135&length=39038&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-29",
+  "obs_dates": [
+   "2027-06-29",
+   "2027-12-29",
+   "2028-06-29",
+   "2028-12-28",
+   "2029-06-29"
+  ],
+  "strikes": [
+   0.65,
+   0.65,
+   0.65,
+   0.65,
+   0.6
+  ],
+  "amounts": [
+   104.3,
+   108.6,
+   112.9,
+   117.2,
+   121.5
+  ],
+  "final_date": "2029-12-28",
+  "final_strike": 0.6,
+  "final_amount": 125.8,
+  "ki": null,
+  "ki_free_amount": null,
+  "annual": "8.60%",
+  "name": "하나증권 제18052회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)",
+  "raw_assets": [
+   "KOSPI200 지수",
+   "EURO STOXX50 지수",
+   "S&P500 지수"
+  ],
+  "series": "18052",
+  "rcp": "20261208000259",
+  "k": 1,
+  "key": "하나증권 18052회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "EUROSTOXX50",
+    "yahoo": "^STOXX50E",
+    "ccy": "EUR",
+    "div": 0.03,
+    "kind": "index"
+   },
+   {
+    "name": "S&P500",
+    "yahoo": "^GSPC",
+    "ccy": "USD",
+    "div": 0.013,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000259",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261208000259&dcmNo=11694172&eleId=24&offset=216458&length=40265&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-29",
+  "obs_dates": [
+   "2027-06-29",
+   "2027-12-29",
+   "2028-06-29",
+   "2028-12-28",
+   "2029-06-29"
+  ],
+  "strikes": [
+   0.75,
+   0.75,
+   0.7,
+   0.7,
+   0.65
+  ],
+  "amounts": [
+   106.4,
+   112.8,
+   119.2,
+   125.6,
+   132.0
+  ],
+  "final_date": "2029-12-28",
+  "final_strike": 0.6,
+  "final_amount": 138.4,
+  "ki": null,
+  "ki_free_amount": null,
+  "annual": "12.80%",
+  "name": "하나증권 제18053회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)",
+  "raw_assets": [
+   "KOSPI200 지수",
+   "EURO STOXX50 지수",
+   "S&P500 지수"
+  ],
+  "series": "18053",
+  "rcp": "20261208000259",
+  "k": 2,
+  "key": "하나증권 18053회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "EUROSTOXX50",
+    "yahoo": "^STOXX50E",
+    "ccy": "EUR",
+    "div": 0.03,
+    "kind": "index"
+   },
+   {
+    "name": "S&P500",
+    "yahoo": "^GSPC",
+    "ccy": "USD",
+    "div": 0.013,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000259",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261208000259&dcmNo=11694172&eleId=37&offset=349376&length=40275&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-29",
+  "obs_dates": [
+   "2027-06-29",
+   "2027-12-29",
+   "2028-06-29",
+   "2028-12-28",
+   "2029-06-29"
+  ],
+  "strikes": [
+   0.8,
+   0.75,
+   0.7,
+   0.7,
+   0.65
+  ],
+  "amounts": [
+   107.0,
+   114.0,
+   121.0,
+   128.0,
+   135.0
+  ],
+  "final_date": "2029-12-28",
+  "final_strike": 0.6,
+  "final_amount": 142.0,
+  "ki": null,
+  "ki_free_amount": null,
+  "annual": "14.00%",
+  "name": "하나증권 제18054회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)",
+  "raw_assets": [
+   "KOSPI200 지수",
+   "EURO STOXX50 지수",
+   "S&P500 지수"
+  ],
+  "series": "18054",
+  "rcp": "20261208000259",
+  "k": 3,
+  "key": "하나증권 18054회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "EUROSTOXX50",
+    "yahoo": "^STOXX50E",
+    "ccy": "EUR",
+    "div": 0.03,
+    "kind": "index"
+   },
+   {
+    "name": "S&P500",
+    "yahoo": "^GSPC",
+    "ccy": "USD",
+    "div": 0.013,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000259",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261208000259&dcmNo=11694172&eleId=50&offset=482303&length=40276&dtd=dart4.xsd"
  }
 ]
