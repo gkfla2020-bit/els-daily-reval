@@ -9500,5 +9500,185 @@
   ],
   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000492",
   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261211000492&dcmNo=11701255&eleId=258&offset=3266829&length=47331&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-23",
+  "obs_dates": [
+   "2027-06-18",
+   "2027-12-20",
+   "2028-06-20",
+   "2028-12-19",
+   "2029-06-19"
+  ],
+  "strikes": [
+   0.75,
+   0.75,
+   0.7,
+   0.7,
+   0.65
+  ],
+  "amounts": [
+   105.0,
+   110.0,
+   115.0,
+   120.0,
+   125.0
+  ],
+  "final_date": "2029-12-18",
+  "final_strike": 0.65,
+  "final_amount": 130.0,
+  "ki": 0.5,
+  "ki_free_amount": 130.0,
+  "annual": "10.00%",
+  "name": "유안타 MY 파생결합증권(ELS) 제5912호 (매우높은위험, 원금비보장형)",
+  "raw_assets": [
+   "KOSPI200 지수"
+  ],
+  "series": "5912",
+  "rcp": "20261214000392",
+  "k": 0,
+  "key": "유안타증권 5912회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214000392",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261214000392&dcmNo=11703788&eleId=11&offset=118814&length=39333&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-23",
+  "obs_dates": [
+   "2027-06-17",
+   "2027-12-20",
+   "2028-06-20",
+   "2028-12-19",
+   "2029-06-18"
+  ],
+  "strikes": [
+   0.8,
+   0.75,
+   0.75,
+   0.7,
+   0.65
+  ],
+  "amounts": [
+   105.7,
+   111.4,
+   117.1,
+   122.8,
+   128.5
+  ],
+  "final_date": "2029-12-18",
+  "final_strike": 0.6,
+  "final_amount": 134.2,
+  "ki": 0.45,
+  "ki_free_amount": 134.2,
+  "annual": "11.40%",
+  "name": "유안타 MY 파생결합증권(ELS) 제5913호 (매우높은위험, 원금비보장형)",
+  "raw_assets": [
+   "KOSPI200 지수",
+   "S&P500 지수",
+   "EuroStoxx50 지수"
+  ],
+  "series": "5913",
+  "rcp": "20261214000392",
+  "k": 1,
+  "key": "유안타증권 5913회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "S&P500",
+    "yahoo": "^GSPC",
+    "ccy": "USD",
+    "div": 0.013,
+    "kind": "index"
+   },
+   {
+    "name": "EUROSTOXX50",
+    "yahoo": "^STOXX50E",
+    "ccy": "EUR",
+    "div": 0.03,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214000392",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261214000392&dcmNo=11703788&eleId=24&offset=258479&length=40127&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2026-12-23",
+  "obs_dates": [
+   "2027-04-20",
+   "2027-08-18",
+   "2027-12-20",
+   "2028-04-18",
+   "2028-08-18",
+   "2028-12-19",
+   "2029-04-18",
+   "2029-08-20"
+  ],
+  "strikes": [
+   0.75,
+   0.7,
+   0.65,
+   0.6,
+   0.55,
+   0.55,
+   0.5,
+   0.5
+  ],
+  "amounts": [
+   105.8,
+   111.6,
+   117.4,
+   123.2,
+   129.0,
+   134.8,
+   140.6,
+   146.4
+  ],
+  "final_date": "2029-12-18",
+  "final_strike": 0.45,
+  "final_amount": 152.2,
+  "ki": 0.3,
+  "ki_free_amount": 152.2,
+  "annual": "17.40%",
+  "name": "유안타 홈런H 파생결합증권(ELS) 제5916호 (매우높은위험, 원금비보장형)",
+  "raw_assets": [
+   "Micron Technology (Bloomberg Ticker : MU UW)",
+   "팔란티어 테크 (Bloomberg Ticker : PLTR UW)"
+  ],
+  "series": "5916",
+  "rcp": "20261214000392",
+  "k": 4,
+  "key": "유안타증권 5916회",
+  "res": [
+   {
+    "name": "MU",
+    "yahoo": "MU",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "PLTR",
+    "yahoo": "PLTR",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214000392",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261214000392&dcmNo=11703788&eleId=63&offset=785319&length=42856&dtd=dart4.xsd"
  }
 ]
