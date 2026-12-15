@@ -165575,6 +165575,1011 @@
    "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000927",
    "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261127000927&dcmNo=11679000&eleId=50&offset=535607&length=44038&dtd=dart4.xsd",
    "name": "한화스마트ELS 제9629호 파생결합증권(주가연계증권) (매우높은위험,원금비지급형)"
+  },
+  {
+   "id": "하나증권 ELS 18044회",
+   "short": "하나 18044회",
+   "no": "18044",
+   "issuer": "하나증권",
+   "assets": [
+    "EUROSTOXX50",
+    "NKY225",
+    "S&P500"
+   ],
+   "underlying": "EUROSTOXX50 · NKY225 · S&P500",
+   "initial": [
+    6019.6298828125,
+    58198.2109375,
+    6986.509765625
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-06-15",
+    "2027-12-15",
+    "2028-06-15",
+    "2028-12-15",
+    "2029-06-15"
+   ],
+   "strikes": [
+    0.85,
+    0.85,
+    0.8,
+    0.75,
+    0.7
+   ],
+   "amounts": [
+    105.0,
+    110.0,
+    115.0,
+    120.0,
+    125.0
+   ],
+   "final_date": "2029-12-14",
+   "final_strike": 0.65,
+   "final_amount": 130.0,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "10.00%",
+   "raw_assets": [
+    "EURO STOXX50 지수",
+    "NIKKEI225 지수",
+    "S&P500 지수"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000340",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261203000340&dcmNo=11689211&eleId=37&offset=474970&length=42413&dtd=dart4.xsd",
+   "name": "하나증권 제18044회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "하나증권 ELS 18045회",
+   "short": "하나 18045회",
+   "no": "18045",
+   "issuer": "하나증권",
+   "assets": [
+    "KOSPI200",
+    "NKY225",
+    "S&P500"
+   ],
+   "underlying": "KOSPI200 · NKY225 · S&P500",
+   "initial": [
+    765.87,
+    58198.2109375,
+    6986.509765625
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-06-15",
+    "2027-12-15",
+    "2028-06-15",
+    "2028-12-15",
+    "2029-06-15"
+   ],
+   "strikes": [
+    0.75,
+    0.75,
+    0.75,
+    0.75,
+    0.7
+   ],
+   "amounts": [
+    106.2,
+    112.4,
+    118.6,
+    124.8,
+    131.0
+   ],
+   "final_date": "2029-12-14",
+   "final_strike": 0.65,
+   "final_amount": 137.2,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "12.40%",
+   "raw_assets": [
+    "KOSPI200 지수",
+    "NIKKEI225 지수",
+    "S&P500 지수"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000340",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261203000340&dcmNo=11689211&eleId=50&offset=608571&length=42377&dtd=dart4.xsd",
+   "name": "하나증권 제18045회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "하나증권 ELS 18047회",
+   "short": "하나 18047회",
+   "no": "18047",
+   "issuer": "하나증권",
+   "assets": [
+    "EUROSTOXX50",
+    "NKY225",
+    "S&P500"
+   ],
+   "underlying": "EUROSTOXX50 · NKY225 · S&P500",
+   "initial": [
+    6019.6298828125,
+    58198.2109375,
+    6986.509765625
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 없음",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-06-15",
+    "2027-12-15",
+    "2028-06-15",
+    "2028-12-15",
+    "2029-06-15"
+   ],
+   "strikes": [
+    0.85,
+    0.85,
+    0.8,
+    0.8,
+    0.75
+   ],
+   "amounts": [
+    105.05,
+    110.1,
+    115.15,
+    120.2,
+    125.25
+   ],
+   "final_date": "2029-12-14",
+   "final_strike": 0.65,
+   "final_amount": 130.3,
+   "ki": null,
+   "ki_free_amount": null,
+   "annual": "10.10%",
+   "raw_assets": [
+    "EURO STOXX50 지수",
+    "NIKKEI225 지수",
+    "S&P500 지수"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000340",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261203000340&dcmNo=11689211&eleId=76&offset=877692&length=42950&dtd=dart4.xsd",
+   "name": "하나증권 제18047회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19284회",
+   "short": "한투 19284회",
+   "no": "19284",
+   "issuer": "한국투자증권",
+   "assets": [
+    "KOSPI200"
+   ],
+   "underlying": "KOSPI200",
+   "initial": [
+    765.87
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 35%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-06-10",
+    "2027-12-10",
+    "2028-06-12",
+    "2028-12-12",
+    "2029-06-12"
+   ],
+   "strikes": [
+    0.85,
+    0.85,
+    0.8,
+    0.8,
+    0.75
+   ],
+   "amounts": [
+    103.5,
+    107.0,
+    110.5,
+    114.0,
+    117.5
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.7,
+   "final_amount": 121.0,
+   "ki": 0.35,
+   "ki_free_amount": 121.0,
+   "annual": "7.00%",
+   "raw_assets": [
+    "KOSPI200"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=11&offset=282941&length=42712&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19284회 (매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19285회",
+   "short": "한투 19285회",
+   "no": "19285",
+   "issuer": "한국투자증권",
+   "assets": [
+    "KOSPI200",
+    "S&P500",
+    "EUROSTOXX50"
+   ],
+   "underlying": "KOSPI200 · S&P500 · EUROSTOXX50",
+   "initial": [
+    765.87,
+    6986.509765625,
+    6019.6298828125
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 35%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-06-10",
+    "2027-12-10",
+    "2028-06-12",
+    "2028-12-12",
+    "2029-06-12"
+   ],
+   "strikes": [
+    0.75,
+    0.75,
+    0.75,
+    0.7,
+    0.7
+   ],
+   "amounts": [
+    104.0,
+    108.0,
+    112.0,
+    116.0,
+    120.0
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.7,
+   "final_amount": 124.0,
+   "ki": 0.35,
+   "ki_free_amount": 124.0,
+   "annual": "8.00%",
+   "raw_assets": [
+    "KOSPI200",
+    "S&P500",
+    "EUROSTOXX50"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=24&offset=420241&length=43667&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19285회 (매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19286회",
+   "short": "한투 19286회",
+   "no": "19286",
+   "issuer": "한국투자증권",
+   "assets": [
+    "KOSPI200",
+    "S&P500",
+    "NKY225"
+   ],
+   "underlying": "KOSPI200 · S&P500 · NKY225",
+   "initial": [
+    765.87,
+    6986.509765625,
+    58198.2109375
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 35%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-06-10",
+    "2027-12-10",
+    "2028-06-12",
+    "2028-12-12",
+    "2029-06-12"
+   ],
+   "strikes": [
+    0.75,
+    0.75,
+    0.75,
+    0.7,
+    0.7
+   ],
+   "amounts": [
+    104.5,
+    109.0,
+    113.5,
+    118.0,
+    122.5
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.7,
+   "final_amount": 127.0,
+   "ki": 0.35,
+   "ki_free_amount": 127.0,
+   "annual": "9.00%",
+   "raw_assets": [
+    "KOSPI200",
+    "S&P500",
+    "NIKKEI225"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=37&offset=561262&length=43652&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19286회 (매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19287회",
+   "short": "한투 19287회",
+   "no": "19287",
+   "issuer": "한국투자증권",
+   "assets": [
+    "KOSPI200",
+    "NKY225",
+    "EUROSTOXX50"
+   ],
+   "underlying": "KOSPI200 · NKY225 · EUROSTOXX50",
+   "initial": [
+    765.87,
+    58198.2109375,
+    6019.6298828125
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 35%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-06-10",
+    "2027-12-10",
+    "2028-06-12",
+    "2028-12-12",
+    "2029-06-12"
+   ],
+   "strikes": [
+    0.8,
+    0.8,
+    0.75,
+    0.75,
+    0.7
+   ],
+   "amounts": [
+    105.0,
+    110.0,
+    115.0,
+    120.0,
+    125.0
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.7,
+   "final_amount": 130.0,
+   "ki": 0.35,
+   "ki_free_amount": 130.0,
+   "annual": "10.00%",
+   "raw_assets": [
+    "KOSPI200",
+    "NIKKEI225",
+    "EUROSTOXX50"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=50&offset=702117&length=43674&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19287회 (매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19288회",
+   "short": "한투 19288회",
+   "no": "19288",
+   "issuer": "한국투자증권",
+   "assets": [
+    "KOSPI200",
+    "S&P500",
+    "NKY225"
+   ],
+   "underlying": "KOSPI200 · S&P500 · NKY225",
+   "initial": [
+    765.87,
+    6986.509765625,
+    58198.2109375
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 4개월마다 조기상환 평가, 낙인 40%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-04-12",
+    "2027-08-10",
+    "2027-12-10",
+    "2028-04-10",
+    "2028-08-09",
+    "2028-12-12",
+    "2029-04-10",
+    "2029-08-09"
+   ],
+   "strikes": [
+    0.85,
+    0.85,
+    0.85,
+    0.8,
+    0.8,
+    0.8,
+    0.75,
+    0.7
+   ],
+   "amounts": [
+    103.8,
+    107.6,
+    111.4,
+    115.2,
+    119.0,
+    122.8,
+    126.6,
+    130.4
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.65,
+   "final_amount": 134.2,
+   "ki": 0.4,
+   "ki_free_amount": 134.2,
+   "annual": "11.40%",
+   "raw_assets": [
+    "KOSPI200",
+    "S&P500",
+    "NIKKEI225"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=63&offset=843110&length=47170&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19288회 (매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19289회",
+   "short": "한투 19289회",
+   "no": "19289",
+   "issuer": "한국투자증권",
+   "assets": [
+    "KOSPI200",
+    "S&P500",
+    "NKY225"
+   ],
+   "underlying": "KOSPI200 · S&P500 · NKY225",
+   "initial": [
+    765.87,
+    6986.509765625,
+    58198.2109375
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 4개월마다 조기상환 평가, 낙인 45%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-04-12",
+    "2027-08-10",
+    "2027-12-10",
+    "2028-04-10",
+    "2028-08-09",
+    "2028-12-12",
+    "2029-04-10",
+    "2029-08-09"
+   ],
+   "strikes": [
+    0.9,
+    0.9,
+    0.85,
+    0.8,
+    0.8,
+    0.8,
+    0.75,
+    0.7
+   ],
+   "amounts": [
+    104.67,
+    109.34,
+    114.01,
+    118.68,
+    123.35,
+    128.02,
+    132.69,
+    137.36
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.7,
+   "final_amount": 142.03,
+   "ki": 0.45,
+   "ki_free_amount": 142.03,
+   "annual": "14.01%",
+   "raw_assets": [
+    "KOSPI200",
+    "S&P500",
+    "NIKKEI225"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=76&offset=987494&length=47174&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19289회 (매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19291회",
+   "short": "한투 19291회",
+   "no": "19291",
+   "issuer": "한국투자증권",
+   "assets": [
+    "KOSPI200",
+    "S&P500",
+    "EUROSTOXX50"
+   ],
+   "underlying": "KOSPI200 · S&P500 · EUROSTOXX50",
+   "initial": [
+    765.87,
+    6986.509765625,
+    6019.6298828125
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 4개월마다 조기상환 평가, 낙인 40%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-04-12",
+    "2027-08-10",
+    "2027-12-10",
+    "2028-04-10",
+    "2028-08-09",
+    "2028-12-12",
+    "2029-04-10",
+    "2029-08-09"
+   ],
+   "strikes": [
+    0.85,
+    0.85,
+    0.85,
+    0.8,
+    0.8,
+    0.8,
+    0.75,
+    0.7
+   ],
+   "amounts": [
+    104.34,
+    108.68,
+    113.02,
+    117.36,
+    121.7,
+    126.04,
+    130.38,
+    134.72
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.7,
+   "final_amount": 139.06,
+   "ki": 0.4,
+   "ki_free_amount": 139.06,
+   "annual": "13.02%",
+   "raw_assets": [
+    "KOSPI200",
+    "S&P500",
+    "EUROSTOXX50"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=102&offset=1274540&length=48057&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19291회 (매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19293회",
+   "short": "한투 19293회",
+   "no": "19293",
+   "issuer": "한국투자증권",
+   "assets": [
+    "삼성전자",
+    "KOSPI200"
+   ],
+   "underlying": "삼성전자 · KOSPI200",
+   "initial": [
+    171700.0,
+    765.87
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 35%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-06-10",
+    "2027-12-10",
+    "2028-06-12",
+    "2028-12-12",
+    "2029-06-12"
+   ],
+   "strikes": [
+    0.75,
+    0.75,
+    0.7,
+    0.7,
+    0.65
+   ],
+   "amounts": [
+    105.2,
+    110.4,
+    115.6,
+    120.8,
+    126.0
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.65,
+   "final_amount": 131.2,
+   "ki": 0.35,
+   "ki_free_amount": 131.2,
+   "annual": "10.40%",
+   "raw_assets": [
+    "삼성전자 보통주",
+    "KOSPI200"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=128&offset=1569630&length=43537&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19293회 (매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19294회",
+   "short": "한투 19294회",
+   "no": "19294",
+   "issuer": "한국투자증권",
+   "assets": [
+    "삼성전자",
+    "KOSPI200"
+   ],
+   "underlying": "삼성전자 · KOSPI200",
+   "initial": [
+    171700.0,
+    765.87
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 35%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-06-10",
+    "2027-12-10",
+    "2028-06-12",
+    "2028-12-12",
+    "2029-06-12"
+   ],
+   "strikes": [
+    0.8,
+    0.8,
+    0.75,
+    0.75,
+    0.7
+   ],
+   "amounts": [
+    105.8,
+    111.6,
+    117.4,
+    123.2,
+    129.0
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.65,
+   "final_amount": 134.8,
+   "ki": 0.35,
+   "ki_free_amount": 134.8,
+   "annual": "11.60%",
+   "raw_assets": [
+    "삼성전자 보통주",
+    "KOSPI200"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=141&offset=1725687&length=43538&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19294회 (매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19295회",
+   "short": "한투 19295회",
+   "no": "19295",
+   "issuer": "한국투자증권",
+   "assets": [
+    "삼성전자",
+    "SK하이닉스"
+   ],
+   "underlying": "삼성전자 · SK하이닉스",
+   "initial": [
+    171700.0,
+    1155000.0
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 25%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-06-10",
+    "2027-12-10",
+    "2028-06-12",
+    "2028-12-12",
+    "2029-06-12"
+   ],
+   "strikes": [
+    0.75,
+    0.75,
+    0.7,
+    0.7,
+    0.65
+   ],
+   "amounts": [
+    105.4,
+    110.8,
+    116.2,
+    121.6,
+    127.0
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.5,
+   "final_amount": 132.4,
+   "ki": 0.25,
+   "ki_free_amount": 132.4,
+   "annual": "10.80%",
+   "raw_assets": [
+    "삼성전자 보통주",
+    "SK하이닉스 보통주"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=154&offset=1881740&length=43560&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19295회 (매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19296회",
+   "short": "한투 19296회",
+   "no": "19296",
+   "issuer": "한국투자증권",
+   "assets": [
+    "삼성전자",
+    "SK하이닉스"
+   ],
+   "underlying": "삼성전자 · SK하이닉스",
+   "initial": [
+    171700.0,
+    1155000.0
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 30%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-06-10",
+    "2027-12-10",
+    "2028-06-12",
+    "2028-12-12",
+    "2029-06-12"
+   ],
+   "strikes": [
+    0.75,
+    0.75,
+    0.7,
+    0.7,
+    0.65
+   ],
+   "amounts": [
+    106.9,
+    113.8,
+    120.7,
+    127.6,
+    134.5
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.5,
+   "final_amount": 141.4,
+   "ki": 0.3,
+   "ki_free_amount": 141.4,
+   "annual": "13.80%",
+   "raw_assets": [
+    "삼성전자 보통주",
+    "SK하이닉스 보통주"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=167&offset=2059458&length=43560&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19296회 (매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19297회",
+   "short": "한투 19297회",
+   "no": "19297",
+   "issuer": "한국투자증권",
+   "assets": [
+    "삼성전자",
+    "SK하이닉스"
+   ],
+   "underlying": "삼성전자 · SK하이닉스",
+   "initial": [
+    171700.0,
+    1155000.0
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 4개월마다 조기상환 평가, 낙인 35%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-04-12",
+    "2027-08-10",
+    "2027-12-10",
+    "2028-04-10",
+    "2028-08-09",
+    "2028-12-12",
+    "2029-04-10",
+    "2029-08-09"
+   ],
+   "strikes": [
+    0.8,
+    0.8,
+    0.8,
+    0.75,
+    0.75,
+    0.75,
+    0.7,
+    0.65
+   ],
+   "amounts": [
+    105.14,
+    110.28,
+    115.42,
+    120.56,
+    125.7,
+    130.84,
+    135.98,
+    141.12
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.6,
+   "final_amount": 146.26,
+   "ki": 0.35,
+   "ki_free_amount": 146.26,
+   "annual": "15.42%",
+   "raw_assets": [
+    "삼성전자 보통주",
+    "SK하이닉스 보통주"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=180&offset=2237176&length=47072&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19297회 (매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19299회",
+   "short": "한투 19299회",
+   "no": "19299",
+   "issuer": "한국투자증권",
+   "assets": [
+    "TSLA",
+    "NVDA"
+   ],
+   "underlying": "TSLA · NVDA",
+   "initial": [
+    376.07440185546875,
+    122.28500366210938
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 25%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-06-10",
+    "2027-12-10",
+    "2028-06-12",
+    "2028-12-12",
+    "2029-06-12"
+   ],
+   "strikes": [
+    0.75,
+    0.75,
+    0.7,
+    0.7,
+    0.65
+   ],
+   "amounts": [
+    106.05,
+    112.1,
+    118.15,
+    124.2,
+    130.25
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.5,
+   "final_amount": 136.3,
+   "ki": 0.25,
+   "ki_free_amount": 136.3,
+   "annual": "12.10%",
+   "raw_assets": [
+    "TESLA INC (TSLA)",
+    "NVIDIA CORP (NVDA)"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=206&offset=2608771&length=43672&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19299회 (매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19300회",
+   "short": "한투 19300회",
+   "no": "19300",
+   "issuer": "한국투자증권",
+   "assets": [
+    "AMD",
+    "NVDA"
+   ],
+   "underlying": "AMD · NVDA",
+   "initial": [
+    409.8033142089844,
+    122.28500366210938
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 6개월마다 조기상환 평가, 낙인 25%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-06-10",
+    "2027-12-10",
+    "2028-06-12",
+    "2028-12-12",
+    "2029-06-12"
+   ],
+   "strikes": [
+    0.75,
+    0.75,
+    0.7,
+    0.7,
+    0.65
+   ],
+   "amounts": [
+    108.25,
+    116.5,
+    124.75,
+    133.0,
+    141.25
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.5,
+   "final_amount": 149.5,
+   "ki": 0.25,
+   "ki_free_amount": 149.5,
+   "annual": "16.50%",
+   "raw_assets": [
+    "ADVANCED MICRO DEVICES INC (AMD)",
+    "NVIDIA CORP (NVDA)"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=219&offset=2770956&length=43762&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19300회 (매우높은위험,원금비보장형)"
+  },
+  {
+   "id": "한국투자증권 ELS 19304회",
+   "short": "한투 19304회",
+   "no": "19304",
+   "issuer": "한국투자증권",
+   "assets": [
+    "TSLA",
+    "NVDA"
+   ],
+   "underlying": "TSLA · NVDA",
+   "initial": [
+    376.07440185546875,
+    122.28500366210938
+   ],
+   "initial_source": "최초기준가격 결정일 종가(코스피200: 한국거래소 지수 사이트, 그 밖: Yahoo Finance)",
+   "kind": "3년 만기 · 4개월마다 조기상환 평가, 낙인 30%",
+   "initial_date": "2026-12-15",
+   "obs_dates": [
+    "2027-04-12",
+    "2027-08-10",
+    "2027-12-10",
+    "2028-04-10",
+    "2028-08-09",
+    "2028-12-12",
+    "2029-04-10",
+    "2029-08-09"
+   ],
+   "strikes": [
+    0.8,
+    0.8,
+    0.75,
+    0.75,
+    0.7,
+    0.7,
+    0.65,
+    0.6
+   ],
+   "amounts": [
+    105.54,
+    111.08,
+    116.62,
+    122.16,
+    127.7,
+    133.24,
+    138.78,
+    144.32
+   ],
+   "final_date": "2029-12-11",
+   "final_strike": 0.5,
+   "final_amount": 149.86,
+   "ki": 0.3,
+   "ki_free_amount": 149.86,
+   "annual": "16.62%",
+   "raw_assets": [
+    "TESLA INC (TSLA)",
+    "NVIDIA CORP (NVDA)"
+   ],
+   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000488",
+   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000488&dcmNo=11691239&eleId=271&offset=3410164&length=48053&dtd=dart4.xsd",
+   "name": "트루 파생결합증권(주가연계증권) 제19304회 (매우높은위험,원금비보장형)"
   }
  ]
 }
