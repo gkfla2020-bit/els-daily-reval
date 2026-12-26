@@ -7427,5 +7427,290 @@
   ],
   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000222",
   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261223000222&dcmNo=11718882&eleId=11&offset=45857&length=37927&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-07-05",
+   "2028-01-04",
+   "2028-07-04",
+   "2029-01-03",
+   "2029-07-03"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.85,
+   0.75,
+   0.75
+  ],
+  "amounts": [
+   103.5,
+   107.0,
+   110.5,
+   114.0,
+   117.5
+  ],
+  "final_date": "2030-01-03",
+  "final_strike": 0.55,
+  "final_amount": 121.0,
+  "ki": null,
+  "ki_free_amount": null,
+  "annual": "7.00%",
+  "name": "한화디럭스ELS 제10868호 파생결합증권(주가연계증권) (높은위험,원금비지급형)",
+  "raw_assets": [
+   "KOSPI200 지수"
+  ],
+  "series": "10868",
+  "rcp": "20261224000541",
+  "k": 2,
+  "key": "한화투자증권 10868회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000541",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261224000541&dcmNo=11722294&eleId=37&offset=377287&length=38799&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-07-02",
+   "2028-01-04",
+   "2028-07-03",
+   "2029-01-03",
+   "2029-07-02"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.85,
+   0.8,
+   0.8
+  ],
+  "amounts": [
+   105.1,
+   110.2,
+   115.3,
+   120.4,
+   125.5
+  ],
+  "final_date": "2030-01-03",
+  "final_strike": 0.6,
+  "final_amount": 130.6,
+  "ki": 0.35,
+  "ki_free_amount": 130.6,
+  "annual": "10.20%",
+  "name": "한화스마트ON ELS 제47호 파생결합증권(주가연계증권) (높은위험,원금비지급형)",
+  "raw_assets": [
+   "KOSPI200 지수",
+   "EuroStoxx50 지수",
+   "S&P500 지수"
+  ],
+  "series": "47",
+  "rcp": "20261224000541",
+  "k": 3,
+  "key": "한화투자증권 47회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "EUROSTOXX50",
+    "yahoo": "^STOXX50E",
+    "ccy": "EUR",
+    "div": 0.03,
+    "kind": "index"
+   },
+   {
+    "name": "S&P500",
+    "yahoo": "^GSPC",
+    "ccy": "USD",
+    "div": 0.013,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000541",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261224000541&dcmNo=11722294&eleId=50&offset=485346&length=40905&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-07-08",
+   "2028-01-07",
+   "2028-07-07",
+   "2029-01-08",
+   "2029-07-06"
+  ],
+  "strikes": [
+   0.85,
+   0.8,
+   0.8,
+   0.75,
+   0.75
+  ],
+  "amounts": [
+   112.5,
+   125.0,
+   137.5,
+   150.0,
+   162.5
+  ],
+  "final_date": "2030-01-08",
+  "final_strike": 0.6,
+  "final_amount": 175.0,
+  "ki": 0.4,
+  "ki_free_amount": 175.0,
+  "annual": "25.00%",
+  "name": "한화스마트ON ELS 제48호 파생결합증권(주가연계증권) (매우높은위험,원금비지급형)",
+  "raw_assets": [
+   "SK하이닉스 보통주",
+   "삼성전자 보통주"
+  ],
+  "series": "48",
+  "rcp": "20261224000541",
+  "k": 4,
+  "key": "한화투자증권 48회",
+  "res": [
+   {
+    "name": "SK하이닉스",
+    "yahoo": "000660.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "삼성전자",
+    "yahoo": "005930.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000541",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261224000541&dcmNo=11722294&eleId=63&offset=597472&length=44044&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-07-08",
+   "2028-01-07",
+   "2028-07-07",
+   "2029-01-05",
+   "2029-07-06"
+  ],
+  "strikes": [
+   0.85,
+   0.8,
+   0.8,
+   0.75,
+   0.75
+  ],
+  "amounts": [
+   112.65,
+   125.3,
+   137.95,
+   150.6,
+   163.25
+  ],
+  "final_date": "2030-01-08",
+  "final_strike": 0.55,
+  "final_amount": 175.9,
+  "ki": 0.35,
+  "ki_free_amount": 175.9,
+  "annual": "25.30%",
+  "name": "한화스마트ON ELS 제49호 파생결합증권(주가연계증권) (매우높은위험,원금비지급형)",
+  "raw_assets": [
+   "Palantir",
+   "Micron Technology Inc."
+  ],
+  "series": "49",
+  "rcp": "20261224000541",
+  "k": 5,
+  "key": "한화투자증권 49회",
+  "res": [
+   {
+    "name": "PLTR",
+    "yahoo": "PLTR",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "MU",
+    "yahoo": "MU",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000541",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261224000541&dcmNo=11722294&eleId=76&offset=803979&length=42283&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-07-08",
+   "2028-01-07",
+   "2028-07-07",
+   "2029-01-08",
+   "2029-07-06"
+  ],
+  "strikes": [
+   0.7,
+   0.7,
+   0.65,
+   0.65,
+   0.6
+  ],
+  "amounts": [
+   107.95,
+   115.9,
+   123.85,
+   131.8,
+   139.75
+  ],
+  "final_date": "2030-01-08",
+  "final_strike": 0.6,
+  "final_amount": 147.7,
+  "ki": 0.35,
+  "ki_free_amount": 147.7,
+  "annual": "15.90%",
+  "name": "한화스마트ELS 제9642호 파생결합증권(주가연계증권) (매우높은위험,원금비지급형)",
+  "raw_assets": [
+   "SK하이닉스 보통주",
+   "삼성전자 보통주"
+  ],
+  "series": "9642",
+  "rcp": "20261224000541",
+  "k": 7,
+  "key": "한화투자증권 9642회",
+  "res": [
+   {
+    "name": "SK하이닉스",
+    "yahoo": "000660.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "삼성전자",
+    "yahoo": "005930.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000541",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261224000541&dcmNo=11722294&eleId=102&offset=1162475&length=44036&dtd=dart4.xsd"
  }
 ]
