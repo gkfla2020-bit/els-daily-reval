@@ -263,55 +263,6 @@
    "2029-06-29"
   ],
   "strikes": [
-   0.7,
-   0.7,
-   0.7,
-   0.7,
-   0.6
-  ],
-  "amounts": [
-   104.5,
-   109.0,
-   113.5,
-   118.0,
-   122.5
-  ],
-  "final_date": "2029-12-28",
-  "final_strike": 0.6,
-  "final_amount": 127.0,
-  "ki": null,
-  "ki_free_amount": null,
-  "annual": "9.00%",
-  "name": "하나증권 제18051회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)",
-  "raw_assets": [
-   "KOSPI200 지수"
-  ],
-  "series": "18051",
-  "rcp": "20261208000259",
-  "k": 0,
-  "key": "하나증권 18051회",
-  "res": [
-   {
-    "name": "KOSPI200",
-    "yahoo": null,
-    "ccy": "KRW",
-    "div": null,
-    "kind": "index"
-   }
-  ],
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000259",
-  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261208000259&dcmNo=11694172&eleId=11&offset=88135&length=39038&dtd=dart4.xsd"
- },
- {
-  "initial_date": "2026-12-29",
-  "obs_dates": [
-   "2027-06-29",
-   "2027-12-29",
-   "2028-06-29",
-   "2028-12-28",
-   "2029-06-29"
-  ],
-  "strikes": [
    0.65,
    0.65,
    0.65,
@@ -7712,5 +7663,1261 @@
   ],
   "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000541",
   "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261224000541&dcmNo=11722294&eleId=102&offset=1162475&length=44036&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-07-06",
+   "2028-01-05",
+   "2028-07-05",
+   "2029-01-04",
+   "2029-07-03"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.8,
+   0.8,
+   0.75
+  ],
+  "amounts": [
+   105.0,
+   110.0,
+   115.0,
+   120.0,
+   125.0
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.65,
+  "final_amount": 130.0,
+  "ki": 0.4,
+  "ki_free_amount": 130.0,
+  "annual": "10.000%",
+  "name": "NH투자증권 제25402회 파생결합증권 (주가연계증권) 2등급(높은위험),원금비보장형",
+  "raw_assets": [
+   "KOSPI200 지수"
+  ],
+  "series": "25402",
+  "rcp": "20261228000145",
+  "k": 1,
+  "key": "NH투자증권 25402회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000145",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000145&dcmNo=11723073&eleId=24&offset=320043&length=39749&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-07-06",
+   "2028-01-05",
+   "2028-07-05",
+   "2029-01-04",
+   "2029-07-03"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.8,
+   0.8,
+   0.75
+  ],
+  "amounts": [
+   105.75,
+   111.5,
+   117.25,
+   123.0,
+   128.75
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.65,
+  "final_amount": 134.5,
+  "ki": 0.4,
+  "ki_free_amount": 134.5,
+  "annual": "11.500%",
+  "name": "NH투자증권 제25403회 파생결합증권 (주가연계증권) 2등급(높은위험),원금비보장형",
+  "raw_assets": [
+   "KOSPI200 지수",
+   "S&P500 지수",
+   "NIKKEI225 지수"
+  ],
+  "series": "25403",
+  "rcp": "20261228000145",
+  "k": 2,
+  "key": "NH투자증권 25403회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "S&P500",
+    "yahoo": "^GSPC",
+    "ccy": "USD",
+    "div": 0.013,
+    "kind": "index"
+   },
+   {
+    "name": "NKY225",
+    "yahoo": "^N225",
+    "ccy": "JPY",
+    "div": 0.018,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000145",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000145&dcmNo=11723073&eleId=37&offset=447887&length=40456&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-07-06",
+   "2028-01-05",
+   "2028-07-05",
+   "2029-01-04",
+   "2029-07-03"
+  ],
+  "strikes": [
+   0.8,
+   0.8,
+   0.8,
+   0.8,
+   0.75
+  ],
+  "amounts": [
+   109.1,
+   118.2,
+   127.3,
+   136.4,
+   145.5
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.6,
+  "final_amount": 154.6,
+  "ki": 0.35,
+  "ki_free_amount": 154.6,
+  "annual": "18.200%",
+  "name": "NH투자증권 제25404회 파생결합증권 (주가연계증권) 1등급(매우높은위험),원금비보장형",
+  "raw_assets": [
+   "KOSPI200 지수",
+   "SK하이닉스 보통주"
+  ],
+  "series": "25404",
+  "rcp": "20261228000145",
+  "k": 3,
+  "key": "NH투자증권 25404회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "SK하이닉스",
+    "yahoo": "000660.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000145",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000145&dcmNo=11723073&eleId=50&offset=578243&length=40925&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-05-04",
+   "2027-09-03",
+   "2028-01-05",
+   "2028-05-03",
+   "2028-09-06",
+   "2029-01-04",
+   "2029-05-03",
+   "2029-09-05"
+  ],
+  "strikes": [
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.7,
+   0.65
+  ],
+  "amounts": [
+   105.37,
+   110.74,
+   116.11,
+   121.48,
+   126.85,
+   132.22,
+   137.59,
+   142.96
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.55,
+  "final_amount": 148.33,
+  "ki": 0.35,
+  "ki_free_amount": 148.33,
+  "annual": "16.110%",
+  "name": "NH투자증권 제25406회 파생결합증권 (주가연계증권) 1등급(매우높은위험),원금비보장형",
+  "raw_assets": [
+   "삼성전자 보통주",
+   "SK하이닉스 보통주"
+  ],
+  "series": "25406",
+  "rcp": "20261228000145",
+  "k": 5,
+  "key": "NH투자증권 25406회",
+  "res": [
+   {
+    "name": "삼성전자",
+    "yahoo": "005930.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "SK하이닉스",
+    "yahoo": "000660.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000145",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000145&dcmNo=11723073&eleId=76&offset=894457&length=44716&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-05-04",
+   "2027-09-03",
+   "2028-01-05",
+   "2028-05-03",
+   "2028-09-06",
+   "2029-01-04",
+   "2029-05-03",
+   "2029-09-05"
+  ],
+  "strikes": [
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.7,
+   0.65
+  ],
+  "amounts": [
+   106.4,
+   112.8,
+   119.2,
+   125.6,
+   132.0,
+   138.4,
+   144.8,
+   151.2
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.55,
+  "final_amount": 157.6,
+  "ki": 0.3,
+  "ki_free_amount": 157.6,
+  "annual": "19.200%",
+  "name": "NH투자증권 제25407회 파생결합증권 (주가연계증권) 1등급(매우높은위험),원금비보장형",
+  "raw_assets": [
+   "삼성전자 보통주",
+   "Palantir Technologies Inc. Class A (블룸버그 티커: PLTR UW)",
+   "Advanced Micro Devices Inc. (블룸버그 티커: AMD UW)"
+  ],
+  "series": "25407",
+  "rcp": "20261228000145",
+  "k": 6,
+  "key": "NH투자증권 25407회",
+  "res": [
+   {
+    "name": "삼성전자",
+    "yahoo": "005930.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "PLTR",
+    "yahoo": "PLTR",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "AMD",
+    "yahoo": "AMD",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000145",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000145&dcmNo=11723073&eleId=89&offset=1082144&length=45264&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-05-04",
+   "2027-09-03",
+   "2028-01-05",
+   "2028-05-03",
+   "2028-09-06",
+   "2029-01-04",
+   "2029-05-03",
+   "2029-09-05"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.85,
+   0.8,
+   0.8,
+   0.8,
+   0.75,
+   0.7
+  ],
+  "amounts": [
+   105.17,
+   110.34,
+   115.51,
+   120.68,
+   125.85,
+   131.02,
+   136.19,
+   141.36
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.6,
+  "final_amount": 146.53,
+  "ki": 0.3,
+  "ki_free_amount": 146.53,
+  "annual": "15.510%",
+  "name": "NH투자증권 제25408회 파생결합증권 (주가연계증권) 1등급(매우높은위험),원금비보장형",
+  "raw_assets": [
+   "Intel Corporation (블룸버그 티커: INTC UW)"
+  ],
+  "series": "25408",
+  "rcp": "20261228000145",
+  "k": 7,
+  "key": "NH투자증권 25408회",
+  "res": [
+   {
+    "name": "INTC",
+    "yahoo": "INTC",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000145",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000145&dcmNo=11723073&eleId=102&offset=1256017&length=44189&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-05-04",
+   "2027-09-03",
+   "2028-01-05",
+   "2028-05-03",
+   "2028-09-06",
+   "2029-01-04",
+   "2029-05-03",
+   "2029-09-05"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.85,
+   0.8,
+   0.8,
+   0.8,
+   0.75,
+   0.7
+  ],
+  "amounts": [
+   106.67,
+   113.34,
+   120.01,
+   126.68,
+   133.35,
+   140.02,
+   146.69,
+   153.36
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.6,
+  "final_amount": 160.03,
+  "ki": 0.3,
+  "ki_free_amount": 160.03,
+  "annual": "20.010%",
+  "name": "NH투자증권 제25409회 파생결합증권 (주가연계증권) 1등급(매우높은위험),원금비보장형",
+  "raw_assets": [
+   "Advanced Micro Devices Inc. (블룸버그 티커: AMD UW)",
+   "Micron Technology Inc. (블룸버그 티커: MU UW)"
+  ],
+  "series": "25409",
+  "rcp": "20261228000145",
+  "k": 8,
+  "key": "NH투자증권 25409회",
+  "res": [
+   {
+    "name": "AMD",
+    "yahoo": "AMD",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "MU",
+    "yahoo": "MU",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000145",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000145&dcmNo=11723073&eleId=115&offset=1397818&length=44917&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-07-06",
+   "2028-01-05",
+   "2028-07-05",
+   "2029-01-04",
+   "2029-07-03"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.8,
+   0.8,
+   0.75
+  ],
+  "amounts": [
+   106.5,
+   113.0,
+   119.5,
+   126.0,
+   132.5
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.65,
+  "final_amount": 139.0,
+  "ki": 0.45,
+  "ki_free_amount": 139.0,
+  "annual": "13.000%",
+  "name": "N2 ELS 제527회 파생결합증권(주가연계증권) 2등급(높은위험),원금비보장형",
+  "raw_assets": [
+   "KOSPI200 지수",
+   "S&P500 지수",
+   "EuroStoxx50 지수"
+  ],
+  "series": "527",
+  "rcp": "20261228000332",
+  "k": 2,
+  "key": "NH투자증권 527회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "S&P500",
+    "yahoo": "^GSPC",
+    "ccy": "USD",
+    "div": 0.013,
+    "kind": "index"
+   },
+   {
+    "name": "EUROSTOXX50",
+    "yahoo": "^STOXX50E",
+    "ccy": "EUR",
+    "div": 0.03,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000332",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000332&dcmNo=11723734&eleId=37&offset=481699&length=40454&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-05-04",
+   "2027-09-03",
+   "2028-01-05",
+   "2028-05-03",
+   "2028-09-06",
+   "2029-01-04",
+   "2029-05-03",
+   "2029-09-05"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.85,
+   0.8,
+   0.8,
+   0.8,
+   0.75,
+   0.7
+  ],
+  "amounts": [
+   105.7,
+   111.4,
+   117.1,
+   122.8,
+   128.5,
+   134.2,
+   139.9,
+   145.6
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.6,
+  "final_amount": 151.3,
+  "ki": 0.35,
+  "ki_free_amount": 151.3,
+  "annual": "17.100%",
+  "name": "N2 ELS 제528회 파생결합증권(주가연계증권) 1등급(매우높은위험),원금비보장형",
+  "raw_assets": [
+   "KOSPI200 지수",
+   "Tesla Inc. (블룸버그 티커: TSLA UW)"
+  ],
+  "series": "528",
+  "rcp": "20261228000332",
+  "k": 3,
+  "key": "NH투자증권 528회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "TSLA",
+    "yahoo": "TSLA",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000332",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000332&dcmNo=11723734&eleId=50&offset=612047&length=44769&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-05-04",
+   "2027-09-03",
+   "2028-01-05",
+   "2028-05-03",
+   "2028-09-06",
+   "2029-01-04",
+   "2029-05-03",
+   "2029-09-05"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.85,
+   0.8,
+   0.8,
+   0.8,
+   0.75,
+   0.7
+  ],
+  "amounts": [
+   106.87,
+   113.74,
+   120.61,
+   127.48,
+   134.35,
+   141.22,
+   148.09,
+   154.96
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.6,
+  "final_amount": 161.83,
+  "ki": 0.35,
+  "ki_free_amount": 161.83,
+  "annual": "20.610%",
+  "name": "N2 ELS 제529회 파생결합증권(주가연계증권) 1등급(매우높은위험),원금비보장형",
+  "raw_assets": [
+   "KOSPI200 지수",
+   "Advanced Micro Devices Inc. (블룸버그 티커: AMD UW)"
+  ],
+  "series": "529",
+  "rcp": "20261228000332",
+  "k": 4,
+  "key": "NH투자증권 529회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "AMD",
+    "yahoo": "AMD",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000332",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000332&dcmNo=11723734&eleId=63&offset=760852&length=44849&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-05-04",
+   "2027-09-03",
+   "2028-01-05",
+   "2028-05-03",
+   "2028-09-06",
+   "2029-01-04",
+   "2029-05-03",
+   "2029-09-05"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.85,
+   0.8,
+   0.8,
+   0.8,
+   0.75,
+   0.7
+  ],
+  "amounts": [
+   106.67,
+   113.34,
+   120.01,
+   126.68,
+   133.35,
+   140.02,
+   146.69,
+   153.36
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.55,
+  "final_amount": 160.03,
+  "ki": 0.35,
+  "ki_free_amount": 160.03,
+  "annual": "20.010%",
+  "name": "N2 ELS 제530회 파생결합증권(주가연계증권) 1등급(매우높은위험),원금비보장형",
+  "raw_assets": [
+   "삼성전자 보통주",
+   "SK하이닉스 보통주"
+  ],
+  "series": "530",
+  "rcp": "20261228000332",
+  "k": 5,
+  "key": "NH투자증권 530회",
+  "res": [
+   {
+    "name": "삼성전자",
+    "yahoo": "005930.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "SK하이닉스",
+    "yahoo": "000660.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000332",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000332&dcmNo=11723734&eleId=76&offset=904439&length=44697&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-05-04",
+   "2027-09-03",
+   "2028-01-05",
+   "2028-05-03",
+   "2028-09-06",
+   "2029-01-04",
+   "2029-05-03",
+   "2029-09-05"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.85,
+   0.8,
+   0.8,
+   0.8,
+   0.75,
+   0.7
+  ],
+  "amounts": [
+   109.6,
+   119.2,
+   128.8,
+   138.4,
+   148.0,
+   157.6,
+   167.2,
+   176.8
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.55,
+  "final_amount": 186.4,
+  "ki": 0.35,
+  "ki_free_amount": 186.4,
+  "annual": "28.800%",
+  "name": "N2 ELS 제531회 파생결합증권(주가연계증권) 1등급(매우높은위험),원금비보장형",
+  "raw_assets": [
+   "SK하이닉스 보통주",
+   "Palantir Technologies Inc. Class A (블룸버그 티커: PLTR UW)"
+  ],
+  "series": "531",
+  "rcp": "20261228000332",
+  "k": 6,
+  "key": "NH투자증권 531회",
+  "res": [
+   {
+    "name": "SK하이닉스",
+    "yahoo": "000660.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "PLTR",
+    "yahoo": "PLTR",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000332",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000332&dcmNo=11723734&eleId=89&offset=1091368&length=45054&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-05-04",
+   "2027-09-03",
+   "2028-01-05",
+   "2028-05-03",
+   "2028-09-06",
+   "2029-01-04",
+   "2029-05-03",
+   "2029-09-05"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.85,
+   0.8,
+   0.8,
+   0.8,
+   0.75,
+   0.7
+  ],
+  "amounts": [
+   105.34,
+   110.68,
+   116.02,
+   121.36,
+   126.7,
+   132.04,
+   137.38,
+   142.72
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.6,
+  "final_amount": 148.06,
+  "ki": 0.3,
+  "ki_free_amount": 148.06,
+  "annual": "16.020%",
+  "name": "N2 ELS 제533회 파생결합증권(주가연계증권) 1등급(매우높은위험),원금비보장형",
+  "raw_assets": [
+   "NVIDIA Corp. (블룸버그 티커: NVDA UW)",
+   "Advanced Micro Devices Inc. (블룸버그 티커: AMD UW)"
+  ],
+  "series": "533",
+  "rcp": "20261228000332",
+  "k": 8,
+  "key": "NH투자증권 533회",
+  "res": [
+   {
+    "name": "NVDA",
+    "yahoo": "NVDA",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "AMD",
+    "yahoo": "AMD",
+    "ccy": "USD",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000332",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000332&dcmNo=11723734&eleId=115&offset=1423820&length=44849&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-07-06",
+   "2028-01-05",
+   "2028-07-05",
+   "2029-01-04",
+   "2029-07-03"
+  ],
+  "strikes": [
+   0.9,
+   0.9,
+   0.85,
+   0.85,
+   0.8
+  ],
+  "amounts": [
+   103.0,
+   106.0,
+   109.0,
+   112.0,
+   115.0
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.75,
+  "final_amount": 118.0,
+  "ki": 0.5,
+  "ki_free_amount": 118.0,
+  "annual": "6.000%",
+  "name": "N2 퇴직연금 ELS 제126회 파생결합증권(주가연계증권) 4등급(보통위험),원금부분지급형",
+  "raw_assets": [
+   "삼성전자 보통주",
+   "SK하이닉스 보통주"
+  ],
+  "series": "126",
+  "rcp": "20261228000363",
+  "k": 0,
+  "key": "NH투자증권 126회",
+  "res": [
+   {
+    "name": "삼성전자",
+    "yahoo": "005930.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "SK하이닉스",
+    "yahoo": "000660.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000363",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000363&dcmNo=11723809&eleId=11&offset=67060&length=38355&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-07-06",
+   "2028-01-05",
+   "2028-07-05",
+   "2029-01-04",
+   "2029-07-03"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.85,
+   0.85,
+   0.8
+  ],
+  "amounts": [
+   104.715,
+   109.43,
+   114.145,
+   118.86,
+   123.575
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.7,
+  "final_amount": 128.29,
+  "ki": 0.4,
+  "ki_free_amount": 128.29,
+  "annual": "9.430%",
+  "name": "N2 퇴직연금 ELS 제127회 파생결합증권(주가연계증권) 2등급(높은위험),원금부분지급형",
+  "raw_assets": [
+   "삼성전자 보통주",
+   "SK하이닉스 보통주"
+  ],
+  "series": "127",
+  "rcp": "20261228000363",
+  "k": 1,
+  "key": "NH투자증권 127회",
+  "res": [
+   {
+    "name": "삼성전자",
+    "yahoo": "005930.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "SK하이닉스",
+    "yahoo": "000660.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000363",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000363&dcmNo=11723809&eleId=24&offset=246973&length=38368&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-07-06",
+   "2028-01-05",
+   "2028-07-05",
+   "2029-01-04",
+   "2029-07-03"
+  ],
+  "strikes": [
+   0.8,
+   0.8,
+   0.8,
+   0.8,
+   0.8
+  ],
+  "amounts": [
+   106.525,
+   113.05,
+   119.575,
+   126.1,
+   132.625
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.7,
+  "final_amount": 139.15,
+  "ki": 0.4,
+  "ki_free_amount": 139.15,
+  "annual": "13.050%",
+  "name": "N2 퇴직연금 ELS 제128회 파생결합증권(주가연계증권) 1등급(매우높은위험),원금부분지급형",
+  "raw_assets": [
+   "삼성전자 보통주",
+   "SK하이닉스 보통주"
+  ],
+  "series": "128",
+  "rcp": "20261228000416",
+  "k": 0,
+  "key": "NH투자증권 128회",
+  "res": [
+   {
+    "name": "삼성전자",
+    "yahoo": "005930.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "SK하이닉스",
+    "yahoo": "000660.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000416",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000416&dcmNo=11723970&eleId=11&offset=73499&length=39701&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-08",
+  "obs_dates": [
+   "2027-07-06",
+   "2028-01-05",
+   "2028-07-05",
+   "2029-01-04",
+   "2029-07-03"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.85,
+   0.85,
+   0.8
+  ],
+  "amounts": [
+   104.55,
+   109.1,
+   113.65,
+   118.2,
+   122.75
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.7,
+  "final_amount": 127.3,
+  "ki": 0.5,
+  "ki_free_amount": 127.3,
+  "annual": "9.100%",
+  "name": "N2 퇴직연금 ELS 제129회 파생결합증권(주가연계증권) 2등급(높은위험),원금부분지급형",
+  "raw_assets": [
+   "KOSPI200 지수",
+   "S&P500 지수",
+   "EuroStoxx50 지수"
+  ],
+  "series": "129",
+  "rcp": "20261228000416",
+  "k": 1,
+  "key": "NH투자증권 129회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "S&P500",
+    "yahoo": "^GSPC",
+    "ccy": "USD",
+    "div": 0.013,
+    "kind": "index"
+   },
+   {
+    "name": "EUROSTOXX50",
+    "yahoo": "^STOXX50E",
+    "ccy": "EUR",
+    "div": 0.03,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000416",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000416&dcmNo=11723970&eleId=24&offset=256256&length=39139&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-05",
+  "obs_dates": [
+   "2027-04-29",
+   "2027-09-01",
+   "2028-01-03",
+   "2028-04-28",
+   "2028-09-01",
+   "2029-01-03",
+   "2029-05-02",
+   "2029-09-03"
+  ],
+  "strikes": [
+   0.8,
+   0.8,
+   0.8,
+   0.75,
+   0.75,
+   0.75,
+   0.7,
+   0.7
+  ],
+  "amounts": [
+   105.94,
+   111.88,
+   117.82,
+   123.76,
+   129.7,
+   135.64,
+   141.58,
+   147.52
+  ],
+  "final_date": "2030-01-02",
+  "final_strike": 0.55,
+  "final_amount": 153.46,
+  "ki": 0.35,
+  "ki_free_amount": 153.46,
+  "annual": "17.820%",
+  "name": "NH투자증권 제25397회 파생결합증권 (주가연계증권) 1등급(매우높은위험),원금비보장형",
+  "raw_assets": [
+   "삼성전자 보통주",
+   "SK하이닉스 보통주"
+  ],
+  "series": "25397",
+  "rcp": "20261228000496",
+  "k": 0,
+  "key": "NH투자증권 25397회",
+  "res": [
+   {
+    "name": "삼성전자",
+    "yahoo": "005930.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   },
+   {
+    "name": "SK하이닉스",
+    "yahoo": "000660.KS",
+    "ccy": "KRW",
+    "div": 0.0,
+    "kind": "stock"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000496",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261228000496&dcmNo=11724271&eleId=11&offset=62131&length=44720&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-05",
+  "obs_dates": [
+   "2027-04-05",
+   "2027-07-05",
+   "2027-10-05"
+  ],
+  "strikes": [
+   0.85,
+   0.75,
+   0.7
+  ],
+  "amounts": [
+   102.95,
+   105.9,
+   108.85
+  ],
+  "final_date": "2028-01-05",
+  "final_strike": 0.65,
+  "final_amount": 111.8,
+  "ki": null,
+  "ki_free_amount": null,
+  "annual": "11.80%",
+  "name": "하나증권 제18081회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)",
+  "raw_assets": [
+   "KOSPI200 지수",
+   "EURO STOXX50 지수",
+   "NIKKEI225 지수"
+  ],
+  "series": "18081",
+  "rcp": "20261224000364",
+  "k": 1,
+  "key": "하나증권 18081회",
+  "res": [
+   {
+    "name": "KOSPI200",
+    "yahoo": null,
+    "ccy": "KRW",
+    "div": null,
+    "kind": "index"
+   },
+   {
+    "name": "EUROSTOXX50",
+    "yahoo": "^STOXX50E",
+    "ccy": "EUR",
+    "div": 0.03,
+    "kind": "index"
+   },
+   {
+    "name": "NKY225",
+    "yahoo": "^N225",
+    "ccy": "JPY",
+    "div": 0.018,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000364",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261224000364&dcmNo=11721719&eleId=24&offset=256719&length=40221&dtd=dart4.xsd"
+ },
+ {
+  "initial_date": "2027-01-05",
+  "obs_dates": [
+   "2027-07-02",
+   "2028-01-05",
+   "2028-07-05",
+   "2029-01-05",
+   "2029-07-05"
+  ],
+  "strikes": [
+   0.85,
+   0.85,
+   0.8,
+   0.75,
+   0.7
+  ],
+  "amounts": [
+   103.65,
+   107.3,
+   110.95,
+   114.6,
+   118.25
+  ],
+  "final_date": "2030-01-04",
+  "final_strike": 0.65,
+  "final_amount": 121.9,
+  "ki": null,
+  "ki_free_amount": null,
+  "annual": "7.30%",
+  "name": "하나증권 제18082회 파생결합증권(주가연계증권)(매우높은위험,원금비보장형)",
+  "raw_assets": [
+   "EURO STOXX50 지수",
+   "NIKKEI225 지수",
+   "S&P500 지수"
+  ],
+  "series": "18082",
+  "rcp": "20261224000364",
+  "k": 2,
+  "key": "하나증권 18082회",
+  "res": [
+   {
+    "name": "EUROSTOXX50",
+    "yahoo": "^STOXX50E",
+    "ccy": "EUR",
+    "div": 0.03,
+    "kind": "index"
+   },
+   {
+    "name": "NKY225",
+    "yahoo": "^N225",
+    "ccy": "JPY",
+    "div": 0.018,
+    "kind": "index"
+   },
+   {
+    "name": "S&P500",
+    "yahoo": "^GSPC",
+    "ccy": "USD",
+    "div": 0.013,
+    "kind": "index"
+   }
+  ],
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000364",
+  "dart_section": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261224000364&dcmNo=11721719&eleId=37&offset=388604&length=42403&dtd=dart4.xsd"
  }
 ]
